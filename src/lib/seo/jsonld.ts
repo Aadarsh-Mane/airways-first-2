@@ -1,0 +1,73 @@
+import { company, faqs, offices, services } from "@/data/site";
+import { siteUrl } from "./metadata";
+
+export function organizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        name: company.name,
+        url: siteUrl,
+        logo: `${siteUrl}/icon.svg`,
+        description: company.description,
+        email: company.email,
+        telephone: company.phoneDisplay.replace(/\s/g, ""),
+        sameAs: [company.social.instagram],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: company.name,
+        publisher: { "@id": `${siteUrl}/#organization` },
+      },
+      ...offices.map((o) => ({
+        "@type": "LocalBusiness",
+        "@id": `${siteUrl}/#office-${o.id}`,
+        name: `${company.name} — ${o.city}`,
+        parentOrganization: { "@id": `${siteUrl}/#organization` },
+        telephone: company.phoneDisplay.replace(/\s/g, ""),
+        email: company.email,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: o.lines.slice(0, 2).join(", "),
+          addressLocality: o.city,
+          postalCode: o.postalCode,
+          addressRegion: "Maharashtra",
+          addressCountry: "IN",
+        },
+      })),
+      {
+        "@type": "ItemList",
+        name: "Logistics services",
+        itemListElement: services.map((s, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "Service",
+            name: s.title,
+            description: s.summary,
+            provider: { "@id": `${siteUrl}/#organization` },
+            areaServed: "Worldwide",
+          },
+        })),
+      },
+    ],
+  };
+}
+
+export function faqJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+export const jsonLdScript = (data: object) => ({ __html: JSON.stringify(data).replace(/</g, "\\u003c") });
