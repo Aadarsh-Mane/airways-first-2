@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
-import { ArrowRight, Box, Check, ChevronDown, Document, Mail, Search, WhatsApp } from "@/components/ui/icons";
-import { company, countryOptions } from "@/data/site";
+import { CountrySelect } from "@/components/forms/CountrySelect";
+import { ArrowRight, Box, Check, Document, Mail, Search, WhatsApp } from "@/components/ui/icons";
+import { company } from "@/data/site";
 import { whatsappLink } from "@/lib/constants/navigation";
 
 type Tab = "quote" | "track";
@@ -139,22 +140,13 @@ export function ShipmentConsole() {
                 <label htmlFor={`${id}-dest`} className={label}>
                   Destination country
                 </label>
-                <div className="relative">
-                <select
+                <CountrySelect
                   id={`${id}-dest`}
-                  className={`${field} appearance-none pr-10`}
                   value={data.destination}
-                  onChange={(e) => setData({ ...data, destination: e.target.value })}
-                  aria-invalid={!!errors.destination}
-                  aria-describedby={errors.destination ? `${id}-dest-err` : undefined}
-                >
-                  <option value="">Select country</option>
-                  {countryOptions.map((c) => (
-                    <option key={c}>{c}</option>
-                  ))}
-                </select>
-                  <ChevronDown width={16} height={16} className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-charcoal" />
-                </div>
+                  onChange={(v) => setData({ ...data, destination: v })}
+                  invalid={!!errors.destination}
+                  describedBy={errors.destination ? `${id}-dest-err` : undefined}
+                />
                 {errors.destination && (
                   <p id={`${id}-dest-err`} className="mt-1 text-[0.78rem] text-brand">
                     {errors.destination}

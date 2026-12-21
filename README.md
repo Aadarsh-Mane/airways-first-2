@@ -43,22 +43,21 @@ Set `NEXT_PUBLIC_SITE_URL` (for example `https://www.airwaysfirst.com`) so canon
 - **Quick Quote** validates the details, then lets the customer send them to the team on WhatsApp or by email, with the message prefilled. It never shows a price.
 - **Track** checks the AWB format and opens `/track-shipment?awb=…`. That page says plainly that live tracking isn't connected yet, and offers a WhatsApp status request.
 
-## Roadmap — pages marked "Soon"
+## Pages (all live)
 
-Every route in the site architecture already exists, so no navigation link is broken. Each one shows a "Page in progress" layout and is set to `noindex` until its real content ships.
-The small **SOON** labels in the navigation are controlled by `SHOW_ROADMAP_BADGES` in `src/lib/constants/navigation.ts`. Set it to `false` before a client demo.
+Every route is built and indexable, and listed in `src/app/sitemap.ts`:
 
-Suggested build order:
-1. `/request-a-quote`: full enquiry form, plus an API route or email service for submissions
-2. `/track-shipment`: carrier tracking API integration
-3. `/services/[slug]`: 10 service pages
-4. `/contact-us`: offices, map and form
-5. `/about-us`
-6. `/countries` and `/countries/[usa|uk|canada|uae]`
-7. `/industries`, `/resources`, `/documents`, `/blog`
-8. `/privacy-policy`, `/terms-and-conditions`
+- `/request-a-quote`: export / import / domestic enquiry form with a live consignment label and volumetric / chargeable weight. Accepts `?service=`, `?to=` and `?from=` (ISO code) to prefill. Sends the enquiry by WhatsApp or email (no backend yet).
+- `/track-shipment`: AWB search (plain GET form), honest status-on-request panel, "where to find your AWB" receipt and a status glossary. Connect the carrier API here when it is supplied.
+- `/services` and 10 `/services/[slug]` pages (content in `src/data/service-pages.ts`)
+- `/countries` with a searchable, filterable directory of all 197 countries, plus guides for the USA, UK, Canada and UAE (`src/data/country-pages.ts`)
+- `/contact-us`, `/about-us`, `/industries`, `/resources` (weight calculator, packing, prohibited items, glossary), `/documents`, `/blog` + 3 articles, `/privacy-policy`, `/terms-and-conditions`
 
-When a page goes live, remove `comingSoonMetadata` (or its noindex) and add the page to `src/app/sitemap.ts`.
+**Country list:** `src/data/countries.ts` holds the 197 countries (193 UN members + Vatican City, Palestine, Kosovo, Taiwan; Hong Kong is listed but not counted). The searchable `CountrySelect` is used in the homepage Quick Quote and the quotation form; it also matches cities and short names (Dubai, UK, Toronto).
+
+**Prices:** no prices are shown anywhere. To show real prices, the client must supply a rate card (e.g. per-kg rates by zone and weight slab); the country data is ready to be mapped to zones.
+
+**Before launch:** have the privacy policy and terms reviewed by the client's legal advisor; add approved PDFs to `public/documents/` and set `file` in `src/data/documents.ts` to switch "Request template" to "Download".
 
 ## Content to verify with the client before launch
 

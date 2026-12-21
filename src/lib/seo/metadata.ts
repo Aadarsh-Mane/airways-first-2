@@ -12,3 +12,13 @@ export function comingSoonMetadata(title: string, description: string, path: str
     robots: { index: false, follow: true },
   };
 }
+
+/** Metadata for a live, indexable page. */
+export function pageMetadata(title: string, description: string, path: string, absoluteTitle = false): Metadata {
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title, description, url: path },
+  };
+}

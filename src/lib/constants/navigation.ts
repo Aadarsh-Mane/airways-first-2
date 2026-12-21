@@ -5,24 +5,24 @@ import { serviceGroups, services } from "@/data/site";
  * Useful while the site is in development — set to false before a client demo
  * or launch.
  */
-export const SHOW_ROADMAP_BADGES = true;
+export const SHOW_ROADMAP_BADGES = false;
 
 export type NavLink = { label: string; href: string; live: boolean };
 
 export const primaryNav: NavLink[] = [
-  { label: "About Us", href: "/about-us", live: false },
-  { label: "Services", href: "/services", live: false },
-  { label: "Industries", href: "/industries", live: false },
-  { label: "Countries", href: "/countries", live: false },
-  { label: "Resources", href: "/resources", live: false },
-  { label: "Contact", href: "/contact-us", live: false },
+  { label: "About Us", href: "/about-us", live: true },
+  { label: "Services", href: "/services", live: true },
+  { label: "Industries", href: "/industries", live: true },
+  { label: "Countries", href: "/countries", live: true },
+  { label: "Resources", href: "/resources", live: true },
+  { label: "Contact", href: "/contact-us", live: true },
 ];
 
 export const serviceMenu = serviceGroups.map((group) => ({
   group,
   items: services
     .filter((s) => s.group === group)
-    .map((s) => ({ label: s.title, href: `/services/${s.slug}`, live: false })),
+    .map((s) => ({ label: s.title, href: `/services/${s.slug}`, live: true })),
 }));
 
 export const whatsappLink = (number: string, text: string) =>

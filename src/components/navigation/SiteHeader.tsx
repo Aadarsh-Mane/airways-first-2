@@ -170,7 +170,7 @@ export function SiteHeader() {
             >
               <Search width={18} height={18} className="text-brand" /> Track Shipment
             </Link>
-            <Link href="/#quote" className={buttonClass("primary", "!hidden !h-11 !px-5 text-[0.88rem] whitespace-nowrap sm:!inline-flex")}>
+            <Link href="/request-a-quote" className={buttonClass("primary", "!hidden !h-11 !px-5 text-[0.88rem] whitespace-nowrap sm:!inline-flex")}>
               Get a Quote
             </Link>
             <button
@@ -227,7 +227,7 @@ export function SiteHeader() {
                 Not sure which service fits your shipment?
               </p>
               <Link
-                href="/#quote"
+                href="/request-a-quote"
                 tabIndex={megaOpen ? 0 : -1}
                 className="mt-4 inline-flex items-center gap-2 text-[0.9rem] font-semibold text-brand hover:text-brand-dark"
               >
@@ -336,7 +336,7 @@ export function SiteHeader() {
             >
               <WhatsApp width={17} height={17} /> WhatsApp
             </a>
-            <Link href="/#quote" className={buttonClass("primary", "col-span-2 !h-12")}>
+            <Link href="/request-a-quote" className={buttonClass("primary", "col-span-2 !h-12")}>
               Get a Quote
             </Link>
           </div>

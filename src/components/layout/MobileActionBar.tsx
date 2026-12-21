@@ -23,7 +23,7 @@ export function MobileActionBar() {
           <WhatsApp width={17} height={17} className="text-brand" /> WhatsApp
         </a>
         <Link
-          href="/#quote"
+          href="/request-a-quote"
           className="inline-flex h-11 items-center justify-center rounded-[7px] bg-brand text-[0.88rem] font-semibold text-white"
         >
           Get a Quote

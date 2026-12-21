@@ -273,12 +273,3 @@ export const faqs = [
     a: "Use the quote form on this page or contact us by phone or WhatsApp. Pricing depends on destination, actual and volumetric weight, service level and the nature of the goods, so we confirm every quotation individually.",
   },
 ];
-
-export const countryOptions = [
-  "United States", "United Kingdom", "Canada", "United Arab Emirates", "Australia", "Germany",
-  "Singapore", "New Zealand", "Saudi Arabia", "Malaysia", "Sri Lanka", "Kenya", "Qatar", "Oman",
-  "Kuwait", "Bahrain", "France", "Italy", "Netherlands", "Spain", "Ireland", "Switzerland",
-  "Sweden", "Belgium", "Japan", "South Korea", "China", "Hong Kong", "Thailand", "Indonesia",
-  "Philippines", "Vietnam", "Nepal", "Bangladesh", "South Africa", "Nigeria", "Tanzania",
-  "Uganda", "Mauritius", "Brazil", "Mexico", "Other country",
-];

@@ -21,7 +21,7 @@ export function CorporateCta() {
             Share what you are sending and where. We will recommend the right service and confirm a quotation.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="#quote" tone="white">
+            <ButtonLink href="/request-a-quote" tone="white">
               Get a Quote <ArrowRight width={18} height={18} />
             </ButtonLink>
             <a

@@ -277,3 +277,173 @@ html.splash-active body {
     visibility: hidden;
   }
 }
+
+/* ---------- Hero banner carousel ---------- */
+.banner-slide {
+  grid-area: 1 / 1;
+  position: relative;
+  visibility: hidden;
+  z-index: 0;
+}
+.banner-slide[data-state="active"],
+.banner-slide[data-state="enter"] {
+  visibility: visible;
+  z-index: 2;
+}
+.banner-slide[data-state="leave"] {
+  visibility: visible;
+  z-index: 1;
+}
+/* Shutter wipe with a red leading edge */
+.banner-slide[data-state="enter"] {
+  animation: banner-wipe 950ms cubic-bezier(0.77, 0, 0.18, 1) both;
+}
+.banner-slide[data-state="enter"]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 6px;
+  z-index: 40;
+  background: var(--color-brand);
+  box-shadow: 0 0 24px rgb(227 27 35 / 0.45);
+  pointer-events: none;
+  animation: banner-edge 950ms cubic-bezier(0.77, 0, 0.18, 1) both;
+}
+.banner-carousel[data-dir="-1"] .banner-slide[data-state="enter"] {
+  animation-name: banner-wipe-rev;
+}
+.banner-carousel[data-dir="-1"] .banner-slide[data-state="enter"]::after {
+  animation-name: banner-edge-rev;
+}
+@keyframes banner-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes banner-wipe-rev {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes banner-edge {
+  from { left: -6px; opacity: 1; }
+  80% { opacity: 1; }
+  to { left: calc(100% - 6px); opacity: 0; }
+}
+@keyframes banner-edge-rev {
+  from { left: 100%; opacity: 1; }
+  80% { opacity: 1; }
+  to { left: 0; opacity: 0; }
+}
+
+/* Entrances — only when a slide is wiped in, so the first paint is never delayed */
+.banner-slide[data-state="enter"] .b-rise {
+  animation: b-rise 750ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(380ms + var(--d, 0ms));
+}
+.banner-slide[data-state="enter"] .b-pop {
+  animation: b-pop 500ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  animation-delay: calc(450ms + var(--d, 0ms));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.banner-slide[data-state="enter"] .b-drive {
+  animation: b-drive 1500ms cubic-bezier(0.25, 0.8, 0.3, 1) both;
+  animation-delay: 350ms;
+}
+.banner-slide[data-state="enter"] .b-arc {
+  animation: b-arc 1300ms cubic-bezier(0.6, 0, 0.3, 1) both;
+  animation-delay: 300ms;
+}
+.banner-slide[data-state="enter"] .b-stamp {
+  animation: b-stamp 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  animation-delay: var(--d, 0ms);
+}
+.banner-slide[data-state="enter"] .b-fly {
+  animation: b-fly 1600ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation-delay: 300ms;
+}
+.banner-slide[data-state="enter"] .b-fly-r {
+  animation: b-fly-r 1500ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation-delay: 500ms;
+}
+.banner-slide[data-state="enter"] .b-sail {
+  animation: b-sail 1800ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+  animation-delay: 300ms;
+}
+@keyframes b-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes b-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes b-drive {
+  from { opacity: 0; translate: -150% 0; }
+  25% { opacity: 1; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes b-arc {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes b-stamp {
+  from { opacity: 0; scale: 1.8; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes b-fly {
+  from { opacity: 0; translate: 26% 34%; scale: 0.82; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes b-fly-r {
+  from { opacity: 0; translate: -30% 14%; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes b-sail {
+  from { opacity: 0; translate: -18% 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Banner progress bar doubles as the autoplay timer */
+.banner-fill {
+  width: 100%;
+  transform-origin: left;
+  animation: banner-progress var(--dur, 7000ms) linear both;
+}
+@keyframes banner-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner-carousel .banner-fill {
+    animation-duration: var(--dur, 7000ms) !important;
+  }
+}
+
+/* Same-day: lane markings + moving road dashes */
+.banner-lanes {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgb(255 255 255 / 0.05) 0 1px,
+    transparent 1px 120px
+  );
+  mask-image: linear-gradient(to left, black, transparent 75%);
+}
+.banner-road {
+  background-image: repeating-linear-gradient(to right, var(--color-brand) 0 28px, transparent 28px 52px);
+  background-size: 52px 3px;
+}
+.banner-slide[data-state="enter"] .banner-road,
+.banner-slide[data-state="active"] .banner-road {
+  animation: road-dash 900ms linear infinite;
+}
+@keyframes road-dash {
+  to { background-position: -52px 0; }
+}
+/* Freight: sea swell bands */
+.banner-sea {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 14px,
+    rgb(0 0 0 / 0.12) 14px 16px
+  );
+}

@@ -71,3 +71,41 @@ export function faqJsonLd() {
 }
 
 export const jsonLdScript = (data: object) => ({ __html: JSON.stringify(data).replace(/</g, "\\u003c") });
+
+export function breadcrumbJsonLd(trail: { label: string; href: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.label,
+      item: `${siteUrl}${c.href === "/" ? "/" : c.href}`,
+    })),
+  };
+}
+
+export function faqListJsonLd(items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+export function serviceJsonLd(s: { title: string; description: string; path: string; areaServed?: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.title,
+    serviceType: s.title,
+    description: s.description,
+    url: `${siteUrl}${s.path}`,
+    areaServed: s.areaServed ?? "Worldwide",
+    provider: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: company.name, url: siteUrl },
+  };
+}

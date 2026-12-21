@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const TILES = 9;
 const CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-function pad(word: string) {
-  return word.toUpperCase().padEnd(TILES, " ").slice(0, TILES).split("");
+function pad(word: string, tiles: number) {
+  return word.toUpperCase().padEnd(tiles, " ").slice(0, tiles).split("");
 }
 
 /** One flap. Flicks through a few letters before settling, like a departures board. */
@@ -46,7 +45,7 @@ function Tile({ target, delay }: { target: string; delay: number }) {
   );
 }
 
-export function SplitFlap({ words, hold = 2600 }: { words: string[]; hold?: number }) {
+export function SplitFlap({ words, hold = 2600, tiles = 9 }: { words: string[]; hold?: number; tiles?: number }) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -59,7 +58,7 @@ export function SplitFlap({ words, hold = 2600 }: { words: string[]; hold?: numb
     return () => clearTimeout(id);
   }, [index, words.length, hold]);
 
-  const letters = pad(words[index]);
+  const letters = pad(words[index], tiles);
   return (
     <span className={`flap-board${index === 0 ? " is-home" : ""}`} aria-hidden="true">
       {letters.map((ch, i) => (
