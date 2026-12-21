@@ -129,11 +129,11 @@ export function HeroCarousel({ slides, interval = 7000 }: { slides: BannerSlide[
         <SideArrow label="Next banner" onClick={() => go(index + 1, 1)} d="M9 6l6 6-6 6" />
       </div>
 
-      {/* Progress tabs under the artwork */}
-      <div className="bg-mist">
-        <div className="wrap flex items-center gap-4 py-3 sm:gap-8 sm:py-4">
+      {/* Progress tabs: under the artwork on desktop, floating just above the red band on phones */}
+      <div className="bg-mist max-md:pointer-events-none max-md:absolute max-md:inset-x-0 max-md:top-[calc(84.4%-46px)] max-md:z-20 max-md:bg-transparent">
+        <div className="wrap flex items-center gap-4 py-3 max-md:justify-center max-md:gap-3 sm:gap-8 sm:py-4">
           <ol
-            className="flex flex-1 gap-2 sm:gap-5"
+            className="flex flex-1 gap-2 max-md:pointer-events-auto max-md:max-w-[150px] max-md:rounded-full max-md:bg-white/85 max-md:px-3 max-md:shadow-sm max-md:backdrop-blur sm:gap-5"
             onKeyDown={(e) => {
               if (e.key === "ArrowRight") {
                 e.preventDefault();
@@ -184,14 +184,14 @@ export function HeroCarousel({ slides, interval = 7000 }: { slides: BannerSlide[
             ))}
           </ol>
 
-          <div className="flex shrink-0 gap-1.5 text-charcoal">
-            <CtrlButton label="Previous banner" onClick={() => go(index - 1, -1)} className="md:hidden">
+          <div className="flex shrink-0 gap-1.5 text-charcoal max-md:pointer-events-auto">
+            <CtrlButton label="Previous banner" onClick={() => go(index - 1, -1)} className="hidden">
               <path d="M15 6l-6 6 6 6" />
             </CtrlButton>
             <CtrlButton label={userPaused ? "Play banners" : "Pause banners"} onClick={() => setUserPaused((p) => !p)}>
               {userPaused ? <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /> : <path d="M9 5.5v13M15 5.5v13" />}
             </CtrlButton>
-            <CtrlButton label="Next banner" onClick={() => go(index + 1, 1)} className="md:hidden">
+            <CtrlButton label="Next banner" onClick={() => go(index + 1, 1)} className="hidden">
               <path d="M9 6l6 6-6 6" />
             </CtrlButton>
           </div>
@@ -232,7 +232,7 @@ function CtrlButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`grid size-9 place-items-center rounded-[7px] border border-current/20 transition-colors hover:border-brand hover:bg-brand hover:text-white sm:size-10 ${className}`}
+      className={`grid size-9 place-items-center rounded-[7px] border border-current/20 max-md:size-8 max-md:rounded-full max-md:border-0 max-md:bg-white/85 max-md:shadow-sm max-md:backdrop-blur transition-colors hover:border-brand hover:bg-brand hover:text-white sm:size-10 ${className}`}
     >
       <svg
         viewBox="0 0 24 24"

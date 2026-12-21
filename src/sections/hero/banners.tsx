@@ -3,7 +3,7 @@ import { getImageProps } from "next/image";
 
 /*
  * Hero banner artwork lives in /public/images/banners as finished images —
- * a 8:3 desktop cut and a 4:5 mobile cut of every banner.
+ * an 8:3 desktop cut and a 9:16 full-screen mobile cut of every banner (`-mobile-tall`).
  * The headline is repeated as hidden text so search engines and screen readers get it.
  */
 export type ImageBannerData = {
@@ -54,7 +54,7 @@ export function ImageBanner({ b, priority = false }: { b: ImageBannerData; prior
   const common = { alt: b.alt, sizes: "100vw", quality: 82 };
   const {
     props: { srcSet: mobileSet },
-  } = getImageProps({ ...common, src: `/images/banners/${b.file}-mobile.webp`, width: 1080, height: 1350 });
+  } = getImageProps({ ...common, src: `/images/banners/${b.file}-mobile-tall.webp`, width: 1080, height: 1920 });
   const {
     props: { srcSet: desktopSet, ...img },
   } = getImageProps({
@@ -69,7 +69,7 @@ export function ImageBanner({ b, priority = false }: { b: ImageBannerData; prior
     <Link href={b.href} className="block bg-mist" draggable={false}>
       <span className="sr-only">{b.title}</span>
       <picture>
-        <source media="(max-width: 767px)" srcSet={mobileSet} width={1080} height={1350} />
+        <source media="(max-width: 767px)" srcSet={mobileSet} width={1080} height={1920} />
         <source media="(min-width: 768px)" srcSet={desktopSet} width={2400} height={900} />
         {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
         <img {...img} className="block h-auto w-full select-none" draggable={false} />
