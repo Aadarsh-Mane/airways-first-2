@@ -6,9 +6,11 @@ import { CountrySelect } from "@/components/forms/CountrySelect";
 import { ArrowRight, Box, Check, Document, Mail, Search, WhatsApp } from "@/components/ui/icons";
 import { company } from "@/data/site";
 import { whatsappLink } from "@/lib/constants/navigation";
+import { submitLead } from "@/lib/leads";
+import { cleanMobileInput, mobileError, normaliseMobile } from "@/lib/utils/phone";
 
 type Tab = "quote" | "track";
-type QuoteData = { type: "Document" | "Parcel"; origin: string; destination: string; weight: string };
+type QuoteData = { type: "Document" | "Parcel"; origin: string; destination: string; weight: string; mobile: string };
 
 const field =
   "h-12 w-full rounded-[7px] border border-line bg-mist px-3.5 text-[0.95rem] text-charcoal placeholder:text-ink-3 transition-colors focus:border-charcoal focus:bg-white focus:outline-none aria-[invalid=true]:border-brand";
@@ -18,22 +20,39 @@ export function ShipmentConsole() {
   const id = useId();
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("quote");
-  const [data, setData] = useState<QuoteData>({ type: "Parcel", origin: "Mumbai, India", destination: "", weight: "" });
+  const [data, setData] = useState<QuoteData>({ type: "Parcel", origin: "Mumbai, India", destination: "", weight: "", mobile: "" });
+  const [sending, setSending] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof QuoteData, string>>>({});
   const [submitted, setSubmitted] = useState<QuoteData | null>(null);
   const [awb, setAwb] = useState("");
   const [awbError, setAwbError] = useState("");
 
-  const onQuote = (e: FormEvent) => {
+  const onQuote = async (e: FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     const next: typeof errors = {};
     if (!data.origin.trim()) next.origin = "Enter a pickup city.";
     if (!data.destination) next.destination = "Choose a destination country.";
     const w = Number(data.weight);
     if (!data.weight || Number.isNaN(w) || w <= 0) next.weight = "Enter the weight in kg.";
     else if (w > 100000) next.weight = "For cargo above 100 tonnes, contact our team.";
+    const m = mobileError(data.mobile);
+    if (m) next.mobile = m;
     setErrors(next);
-    if (Object.keys(next).length === 0) setSubmitted(data);
+    if (Object.keys(next).length) {
+      document.getElementById(`${id}-${Object.keys(next)[0] === "destination" ? "dest" : Object.keys(next)[0]}`)?.focus();
+      return;
+    }
+    const clean = { ...data, mobile: normaliseMobile(data.mobile) ?? data.mobile };
+    setSending(true);
+    await submitLead("home-quick-quote", clean.mobile, {
+      shipmentType: clean.type,
+      origin: clean.origin,
+      destination: clean.destination,
+      weightKg: clean.weight,
+    });
+    setSending(false);
+    setSubmitted(clean);
   };
 
   const onTrack = (e: FormEvent) => {
@@ -48,7 +67,7 @@ export function ShipmentConsole() {
   };
 
   const summary = submitted
-    ? `Hello AIRWAYS FIRST, I would like a quotation.\n\nShipment: ${submitted.type}\nFrom: ${submitted.origin}\nTo: ${submitted.destination}\nWeight: ${submitted.weight} kg`
+    ? `Hello AIRWAYS FIRST, I would like a quotation.\n\nShipment: ${submitted.type}\nFrom: ${submitted.origin}\nTo: ${submitted.destination}\nWeight: ${submitted.weight} kg\nMobile: ${submitted.mobile}`
     : "";
 
   const tabBtn = (t: Tab, text: string, short: string, Icon: typeof Box) => (
@@ -90,7 +109,7 @@ export function ShipmentConsole() {
       >
         {!submitted ? (
           <form noValidate onSubmit={onQuote}>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[auto_1fr_1fr_0.7fr_auto] lg:items-end">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:items-end xl:grid-cols-[auto_1fr_1fr_0.7fr_1fr_auto]">
               <fieldset>
                 <legend className={label}>Shipment type</legend>
                 <div className="grid h-12 grid-cols-2 rounded-[7px] border border-line bg-mist p-1">
@@ -175,16 +194,42 @@ export function ShipmentConsole() {
                 )}
               </div>
 
+              <div>
+                <label htmlFor={`${id}-mobile`} className={label}>
+                  Mobile number <span className="text-brand" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id={`${id}-mobile`}
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  required
+                  aria-required="true"
+                  className={field}
+                  placeholder="10-digit mobile"
+                  value={data.mobile}
+                  onChange={(e) => setData({ ...data, mobile: cleanMobileInput(e.target.value) })}
+                  aria-invalid={!!errors.mobile}
+                  aria-describedby={errors.mobile ? `${id}-mobile-err` : undefined}
+                />
+                {errors.mobile && (
+                  <p id={`${id}-mobile-err`} className="mt-1 text-[0.78rem] text-brand">
+                    {errors.mobile}
+                  </p>
+                )}
+              </div>
+
               <button
                 type="submit"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-[7px] bg-brand px-7 text-[0.95rem] font-semibold text-white transition-colors hover:bg-brand-dark md:col-span-2 lg:col-span-1"
+                disabled={sending}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-[7px] bg-brand px-7 text-[0.95rem] font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-70 md:col-span-2 lg:col-span-1"
               >
-                Get Price <ArrowRight width={18} height={18} />
+                {sending ? "Sending…" : "Get Price"} <ArrowRight width={18} height={18} />
               </button>
             </div>
             <p className="mt-4 text-[0.8rem] text-ink-3">
-              Prices depend on actual and volumetric weight, service level and contents — every quotation is
-              confirmed by our team.
+              <span className="text-brand">*</span> Mobile number is required so our team can call you with the
+              quote. Prices depend on actual and volumetric weight, service level and contents.
             </p>
           </form>
         ) : (
@@ -194,10 +239,11 @@ export function ShipmentConsole() {
                 <Check width={20} height={20} />
               </span>
               <div>
-                <p className="font-display text-lg font-semibold text-charcoal">Your shipment details are ready</p>
+                <p className="font-display text-lg font-semibold text-charcoal">Enquiry received — we&apos;ll call you</p>
                 <p className="mt-1 text-[0.92rem] text-ink-2">
-                  {submitted.type} · {submitted.origin} → {submitted.destination} · {submitted.weight} kg. Send them to
-                  our desk and we will confirm the price, service and transit time.
+                  {submitted.type} · {submitted.origin} → {submitted.destination} · {submitted.weight} kg. Our team will
+                  call you on <strong className="text-charcoal">{submitted.mobile}</strong> with the price, service and
+                  transit time. For a faster reply, send the details on WhatsApp too.
                 </p>
                 <button
                   type="button"

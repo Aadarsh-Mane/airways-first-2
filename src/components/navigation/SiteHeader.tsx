@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { legalEntity } from "@/data/legal";
 import { buttonClass } from "@/components/ui/Button";
 import { ArrowRight, ChevronDown, Close, Menu, Phone, Search, WhatsApp } from "@/components/ui/icons";
 import { company } from "@/data/site";
@@ -76,7 +77,13 @@ export function SiteHeader() {
       {/* Utility strip */}
       <div className="hidden bg-charcoal text-[0.8rem] text-white/75 md:block">
         <div className="wrap flex h-10 items-center justify-between gap-6">
-          <p className="truncate">International courier &amp; freight forwarding from Mumbai, India</p>
+          <p className="truncate">
+            A brand of{" "}
+            <Link href="/company-information" className="font-medium text-white hover:underline hover:underline-offset-4">
+              {legalEntity.name}
+            </Link>
+            <span className="hidden xl:inline"> · International courier &amp; freight forwarding from Mumbai</span>
+          </p>
           <ul className="flex shrink-0 items-center gap-6">
             <li>
               <Link href="/track-shipment" className="inline-flex items-center gap-2 font-medium text-white hover:text-white/80">

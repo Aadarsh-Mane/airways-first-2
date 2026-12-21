@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 import { CountrySelect } from "@/components/forms/CountrySelect";
 import { ArrowRight } from "@/components/ui/icons";
+import { submitLead } from "@/lib/leads";
+import { cleanMobileInput, mobileError, normaliseMobile } from "@/lib/utils/phone";
 
 type Kind = "export" | "import" | "domestic";
 
@@ -19,13 +21,35 @@ export function QuickEnquiry({ service, kind, title }: { service: string; kind: 
   const [fromCity, setFromCity] = useState(kind === "domestic" ? "Mumbai" : "");
   const [toCity, setToCity] = useState("");
   const [weight, setWeight] = useState("");
+  const [mobile, setMobile] = useState("");
   const [err, setErr] = useState("");
+  const [mobileErr, setMobileErr] = useState("");
+  const [sending, setSending] = useState(false);
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (kind !== "domestic" && !country) return setErr("Choose a country to continue.");
-    if (kind === "domestic" && (!fromCity.trim() || !toCity.trim())) return setErr("Enter both cities to continue.");
-    setErr("");
+    if (sending) return;
+    const routeErr =
+      kind !== "domestic" && !country
+        ? "Choose a country to continue."
+        : kind === "domestic" && (!fromCity.trim() || !toCity.trim())
+          ? "Enter both cities to continue."
+          : "";
+    const mErr = mobileError(mobile);
+    setErr(routeErr);
+    setMobileErr(mErr);
+    if (routeErr || mErr) {
+      if (!routeErr && mErr) document.getElementById(`${id}-m`)?.focus();
+      return;
+    }
+    const phone = normaliseMobile(mobile) ?? mobile;
+    setSending(true);
+    await submitLead("service-quick-enquiry", phone, {
+      service,
+      direction: kind,
+      ...(kind === "domestic" ? { route: `${fromCity.trim()} → ${toCity.trim()}` } : { [kind === "import" ? "originCountry" : "destination"]: country }),
+      ...(Number(weight) > 0 ? { weightKg: weight } : {}),
+    });
     const q = new URLSearchParams({ service });
     if (kind === "import") q.set("direction", "import");
     if (kind === "domestic") q.set("direction", "domestic");
@@ -36,6 +60,7 @@ export function QuickEnquiry({ service, kind, title }: { service: string; kind: 
       q.set("toCity", toCity.trim());
     }
     if (Number(weight) > 0) q.set("weight", weight);
+    q.set("phone", phone);
     router.push(`/request-a-quote?${q.toString()}`);
   };
 
@@ -72,11 +97,35 @@ export function QuickEnquiry({ service, kind, title }: { service: string; kind: 
           </label>
           <input id={`${id}-w`} inputMode="decimal" className={field} placeholder="e.g. 25" value={weight} onChange={(e) => setWeight(e.target.value.replace(/[^0-9.]/g, ""))} />
         </div>
+        <div>
+          <label htmlFor={`${id}-m`} className={lbl}>
+            Mobile number <span className="text-brand" aria-hidden="true">*</span>
+          </label>
+          <input
+            id={`${id}-m`}
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            required
+            aria-required="true"
+            className={field}
+            placeholder="10-digit mobile"
+            value={mobile}
+            onChange={(e) => setMobile(cleanMobileInput(e.target.value))}
+            aria-invalid={!!mobileErr}
+            aria-describedby={mobileErr ? `${id}-m-err` : undefined}
+          />
+          {mobileErr && (
+            <p id={`${id}-m-err`} className="mt-1 text-[0.78rem] text-brand">
+              {mobileErr}
+            </p>
+          )}
+        </div>
         {err && <p className="text-[0.8rem] text-brand" role="alert">{err}</p>}
-        <button type="submit" className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[7px] bg-brand px-5 font-semibold text-white transition-colors hover:bg-brand-dark">
-          Continue <ArrowRight width={18} height={18} />
+        <button type="submit" disabled={sending} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[7px] bg-brand px-5 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-70">
+          {sending ? "Please wait…" : "Continue"} <ArrowRight width={18} height={18} />
         </button>
-        <p className="text-center text-[0.75rem] text-ink-3">Next: cargo details and contact. Takes about two minutes.</p>
+        <p className="text-center text-[0.75rem] text-ink-3">Next: cargo details. Our team calls you back on this number.</p>
       </div>
     </form>
   );

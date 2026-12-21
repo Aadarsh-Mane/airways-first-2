@@ -23,6 +23,7 @@ export default async function QuotePage({ searchParams }: Props) {
     fromCity: sp.fromCity?.replace(/[^\p{L}\s.'-]/gu, "").slice(0, 40) || undefined,
     toCity: sp.toCity?.replace(/[^\p{L}\s.'-]/gu, "").slice(0, 40) || undefined,
     weight: sp.weight && /^\d{1,6}(\.\d{1,2})?$/.test(sp.weight) ? sp.weight : undefined,
+    phone: sp.phone?.replace(/[^\d+]/g, "").slice(0, 16) || undefined,
     direction: sp.direction === "import" || sp.direction === "domestic" || sp.direction === "export" ? sp.direction : undefined,
   };
 

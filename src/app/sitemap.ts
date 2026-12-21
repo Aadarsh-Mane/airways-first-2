@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/documents", 0.6),
     entry("/blog", 0.5, "weekly"),
     ...articles.map((a) => ({ ...entry(`/blog/${a.slug}`, 0.5), lastModified: new Date(a.date) })),
+    entry("/company-information", 0.3, "yearly"),
     entry("/privacy-policy", 0.2, "yearly"),
     entry("/terms-and-conditions", 0.2, "yearly"),
   ];

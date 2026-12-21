@@ -1,4 +1,5 @@
 import { company, faqs, offices, services } from "@/data/site";
+import { legalEntity } from "@/data/legal";
 import { siteUrl } from "./metadata";
 
 export function organizationJsonLd() {
@@ -8,7 +9,24 @@ export function organizationJsonLd() {
       {
         "@type": "Organization",
         "@id": `${siteUrl}/#organization`,
-        name: company.name,
+        name: legalEntity.name,
+        legalName: legalEntity.name,
+        alternateName: company.name,
+        brand: { "@type": "Brand", name: company.name },
+        foundingDate: legalEntity.incorporatedIso,
+        taxID: legalEntity.gstin,
+        identifier: [
+          { "@type": "PropertyValue", propertyID: "CIN", value: legalEntity.cin },
+          { "@type": "PropertyValue", propertyID: "GSTIN", value: legalEntity.gstin },
+        ],
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: legalEntity.registeredOffice.street,
+          addressLocality: legalEntity.registeredOffice.locality,
+          addressRegion: legalEntity.registeredOffice.region,
+          postalCode: legalEntity.registeredOffice.postalCode,
+          addressCountry: legalEntity.registeredOffice.country,
+        },
         url: siteUrl,
         logo: `${siteUrl}/icon.svg`,
         description: company.description,
@@ -106,6 +124,6 @@ export function serviceJsonLd(s: { title: string; description: string; path: str
     description: s.description,
     url: `${siteUrl}${s.path}`,
     areaServed: s.areaServed ?? "Worldwide",
-    provider: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: company.name, url: siteUrl },
+    provider: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: legalEntity.name, url: siteUrl },
   };
 }

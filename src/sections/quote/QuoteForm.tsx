@@ -6,10 +6,12 @@ import { CountrySelect } from "@/components/forms/CountrySelect";
 import { ArrowRight, Check, Mail, WhatsApp } from "@/components/ui/icons";
 import { company } from "@/data/site";
 import { whatsappLink } from "@/lib/constants/navigation";
+import { submitLead } from "@/lib/leads";
+import { cleanMobileInput, mobileError, normaliseMobile } from "@/lib/utils/phone";
 
 type Direction = "export" | "import" | "domestic";
 
-export type QuoteInitial = { service?: string; to?: string; from?: string; direction?: Direction; fromCity?: string; toCity?: string; weight?: string };
+export type QuoteInitial = { service?: string; to?: string; from?: string; direction?: Direction; fromCity?: string; toCity?: string; weight?: string; phone?: string };
 
 const intlModes = [
   { id: "international-courier", label: "International Courier", hint: "Documents & parcels" },
@@ -114,7 +116,7 @@ export function QuoteForm({ initial }: { initial: QuoteInitial }) {
     name: "",
     company: "",
     email: "",
-    phone: "",
+    phone: initial.phone ?? "",
     direction: initialDirection,
     originCity: initial.fromCity ?? (initialDirection === "import" ? "" : "Mumbai"),
     originCountry: initialDirection === "import" ? (initial.from ?? "") : "India",
@@ -132,6 +134,8 @@ export function QuoteForm({ initial }: { initial: QuoteInitial }) {
   });
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [recorded, setRecorded] = useState(true);
 
   const set = <K extends keyof Data>(k: K, v: Data[K]) => setD((p) => ({ ...p, [k]: v }));
 
@@ -167,7 +171,8 @@ export function QuoteForm({ initial }: { initial: QuoteInitial }) {
     const e: Errors = {};
     if (d.name.trim().length < 2) e.name = "Enter your full name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) e.email = "Enter a valid email address.";
-    if (d.phone.replace(/\D/g, "").length < 8) e.phone = "Enter a mobile number with country code.";
+    const m = mobileError(d.phone);
+    if (m) e.phone = m;
     if (!d.originCity.trim()) e.originCity = "Enter the pickup city.";
     if (!d.originCountry) e.originCountry = "Choose the origin country.";
     if (!d.destCity.trim() && d.direction !== "export") e.destCity = "Enter the delivery city.";
@@ -178,8 +183,9 @@ export function QuoteForm({ initial }: { initial: QuoteInitial }) {
     return e;
   };
 
-  const onSubmit = (ev: FormEvent) => {
+  const onSubmit = async (ev: FormEvent) => {
     ev.preventDefault();
+    if (sending) return;
     const e = validate();
     setErrors(e);
     if (Object.keys(e).length) {
@@ -187,6 +193,24 @@ export function QuoteForm({ initial }: { initial: QuoteInitial }) {
       document.getElementById(`${id}-${first}`)?.focus();
       return;
     }
+    const phone = normaliseMobile(d.phone) ?? d.phone;
+    setD((p) => ({ ...p, phone }));
+    setSending(true);
+    const ok = await submitLead("request-a-quote", phone, {
+      name: d.name,
+      company: d.company,
+      email: d.email,
+      direction: d.direction,
+      route,
+      service: modeLabel(d.mode),
+      cargo: d.cargo,
+      weightKg: d.weight,
+      packages: String(calc.pk),
+      dimensionsCm: dims,
+      notes: d.notes,
+    });
+    setSending(false);
+    setRecorded(ok);
     setSent(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -227,12 +251,22 @@ export function QuoteForm({ initial }: { initial: QuoteInitial }) {
           <span className="inline-grid size-8 place-items-center rounded-full bg-brand">
             <Check width={18} height={18} />
           </span>
-          <p className="font-display font-semibold">Your enquiry is ready to send</p>
+          <p className="font-display font-semibold">{recorded ? "Enquiry received" : "Your enquiry is ready to send"}</p>
         </div>
         <div className="p-6 sm:p-8">
           <p className="max-w-xl leading-relaxed text-ink-2">
-            Send it to our logistics desk on WhatsApp or by email. A team member reviews every enquiry and replies with
-            the recommended service, price and transit time — usually within the same working day.
+            {recorded ? (
+              <>
+                Thank you. Our logistics desk will call you on <strong className="text-charcoal">{d.phone}</strong> with
+                the recommended service, price and transit time — usually within the same working day. For a faster
+                reply, you can also send the details on WhatsApp.
+              </>
+            ) : (
+              <>
+                Send it to our logistics desk on WhatsApp or by email. A team member reviews every enquiry and replies
+                with the recommended service, price and transit time — usually within the same working day.
+              </>
+            )}
           </p>
           <dl className="mt-7 grid grid-cols-1 border-t border-line text-[0.93rem] sm:grid-cols-2">
             {[
@@ -312,7 +346,7 @@ export function QuoteForm({ initial }: { initial: QuoteInitial }) {
           ))}
         </div>
 
-        <Box code="01" title="Your details" note="We reply to the email or mobile number you give.">
+        <Box code="01" title="Your details" note="Mobile number is required — our team calls you with the quote.">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor={`${id}-name`} className={lbl}>
@@ -336,17 +370,19 @@ export function QuoteForm({ initial }: { initial: QuoteInitial }) {
             </div>
             <div>
               <label htmlFor={`${id}-phone`} className={lbl}>
-                Mobile number
+                Mobile number <span className="text-brand" aria-hidden="true">*</span>
               </label>
               <input
                 {...errProps("phone")}
                 type="tel"
                 inputMode="tel"
-                placeholder="+91"
+                placeholder="10-digit mobile"
+                required
+                aria-required="true"
                 className={field}
                 autoComplete="tel"
                 value={d.phone}
-                onChange={(e) => set("phone", e.target.value.replace(/[^\d+\s-]/g, ""))}
+                onChange={(e) => set("phone", cleanMobileInput(e.target.value))}
               />
               <Err id={`${id}-phone-err`} msg={errors.phone} />
             </div>
@@ -550,9 +586,10 @@ export function QuoteForm({ initial }: { initial: QuoteInitial }) {
           </p>
           <button
             type="submit"
-            className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[7px] bg-brand px-7 font-semibold text-white transition-colors hover:bg-brand-dark"
+            disabled={sending}
+            className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[7px] bg-brand px-7 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-70"
           >
-            Review enquiry <ArrowRight width={18} height={18} />
+            {sending ? "Sending…" : "Submit enquiry"} <ArrowRight width={18} height={18} />
           </button>
         </div>
       </form>

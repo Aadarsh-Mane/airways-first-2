@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LegalDoc } from "@/components/layout/LegalDoc";
 import { company } from "@/data/site";
+import { legalEntity } from "@/data/legal";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 // Draft terms — to be reviewed by the client's legal advisor before launch.
@@ -16,7 +17,7 @@ export default function TermsPage() {
       title="Terms & Conditions"
       path="/terms-and-conditions"
       updated="21 December 2026"
-      intro={`These terms apply to quotations given and shipments booked with ${company.name}. Shipments are also carried under the terms of the carrier, airline or shipping line that moves them; where those terms conflict with these, the carrier's terms apply to that part of the journey.`}
+      intro={`These terms apply to quotations given and shipments booked with ${company.name}, a brand owned and operated by ${legalEntity.name} (CIN ${legalEntity.cin}, GSTIN ${legalEntity.gstin}). In these terms, “we”, “us” and “our” mean ${legalEntity.name}. Shipments are also carried under the terms of the carrier, airline or shipping line that moves them; where those terms conflict with these, the carrier's terms apply to that part of the journey.`}
       sections={[
         {
           id: "quotes",
@@ -86,6 +87,18 @@ export default function TermsPage() {
           id: "payment",
           title: "Payment",
           body: <p>Charges are payable as agreed at the time of booking. Additional charges raised by carriers or authorities for the shipment are payable by the customer.</p>,
+        },
+        {
+          id: "ip",
+          title: "Brand, content and intellectual property",
+          body: (
+            <p>
+              {legalEntity.brand} is a brand of {legalEntity.name}. The {legalEntity.brand} name, the AF monogram and
+              logo, and all content on this website — including text, photographs, graphics, layout and design — are
+              owned by {legalEntity.name}, and all rights in them are reserved. They may not be copied, reproduced,
+              republished or used, in whole or in part, without our prior written permission.
+            </p>
+          ),
         },
         {
           id: "law",

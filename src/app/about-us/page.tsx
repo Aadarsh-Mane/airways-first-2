@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRight, Pin } from "@/components/ui/icons";
 import { COUNTRY_COUNT } from "@/data/countries";
 import { company, differentiators, offices } from "@/data/site";
+import { legalEntity } from "@/data/legal";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { CorporateCta } from "@/sections/contact/CorporateCta";
 import { ShippingProcess } from "@/sections/process/ShippingProcess";
@@ -44,6 +45,14 @@ export default function AboutPage() {
             <p className="max-w-xl text-[1.08rem] leading-relaxed text-ink-2 lg:col-span-6">
               {company.name} is an international courier and freight-forwarding company based in Mumbai. We arrange
               the movement of shipments by air, sea, road and rail — and handle the paperwork that goes with them.
+            </p>
+            <p className="max-w-md text-[0.95rem] leading-relaxed text-ink-2 lg:col-span-5 lg:col-start-8">
+              {legalEntity.brand} is a brand owned and operated by{" "}
+              <strong className="font-semibold text-charcoal">{legalEntity.name}</strong>, incorporated in India on{" "}
+              {legalEntity.incorporated} (CIN {legalEntity.cin}).{" "}
+              <Link href="/company-information" className="font-semibold whitespace-nowrap text-brand hover:text-brand-dark">
+                Company information →
+              </Link>
             </p>
           </div>
         </div>

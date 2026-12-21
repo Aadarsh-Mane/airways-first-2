@@ -1,5 +1,6 @@
 import { LegalDoc } from "@/components/layout/LegalDoc";
-import { company, offices } from "@/data/site";
+import { company } from "@/data/site";
+import { legalEntity } from "@/data/legal";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 // Draft policy — to be reviewed by the client's legal advisor before launch.
@@ -15,7 +16,7 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       path="/privacy-policy"
       updated="21 December 2026"
-      intro={`This policy explains how ${company.name} (“we”, “us”) handles personal information when you visit this website, request a quotation, or ship with us. We process personal data in line with India's Digital Personal Data Protection Act, 2023 and other applicable law.`}
+      intro={`This policy explains how ${legalEntity.name}, which owns and operates the ${company.name} brand (“we”, “us”), handles personal information when you visit this website, request a quotation, or ship with us. We process personal data in line with India's Digital Personal Data Protection Act, 2023 and other applicable law.`}
       sections={[
         {
           id: "collect",
@@ -65,8 +66,10 @@ export default function PrivacyPage() {
           title: "Website forms and WhatsApp",
           body: (
             <p>
-              The quotation and contact forms on this website prepare a message that you send to us yourself by
-              WhatsApp or email. WhatsApp and email providers process those messages under their own privacy policies.
+              When you submit a quotation or contact form, the details you enter — including your name, mobile
+              number, email and shipment details — are sent to us so our team can prepare a quotation and follow up
+              with you by phone, WhatsApp or email. You can also choose to send the same details to us on WhatsApp or
+              by email; those providers process messages under their own privacy policies.
             </p>
           ),
         },
@@ -105,7 +108,7 @@ export default function PrivacyPage() {
               <a href={`mailto:${company.email}`} className="font-semibold text-brand">
                 {company.email}
               </a>{" "}
-              or write to us at {offices[0].lines.join(", ")}.
+              or write to {legalEntity.name}, {legalEntity.registeredOffice.lines.join(", ")}.
             </p>
           ),
         },

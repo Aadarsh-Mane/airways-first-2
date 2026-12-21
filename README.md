@@ -104,3 +104,18 @@ public/images/         brand imagery (optimised WebP) + world-dots.svg
 - Unique title and meta description on every page, with canonical URLs and Open Graph (`/og-image.jpg`)
 - JSON-LD for Organization, WebSite, LocalBusiness (one per office), Service list and FAQPage
 - `sitemap.xml` and `robots.txt`, semantic HTML with one H1 per page, a skip link, and alt text on every image
+
+## Legal entity & lead capture (added 21 Dec 2026)
+
+- **Ownership:** AIRWAYS FIRST is a brand owned and operated by **Airways International Private Limited**
+  (CIN U52292MH2024PTC420505, GSTIN 27ABACA2753Q1ZB). All legal details live in `src/data/legal.ts` and are shown
+  in the header strip, footer, About Us, Terms, Privacy Policy, structured data and `/company-information`.
+- **Certificates:** `public/legal/` (Certificate of Incorporation, GST REG-06). PAN card, TAN and bank/cheque
+  details are deliberately **not** published.
+- **Mandatory mobile number** on every enquiry form (home quick quote, service quick enquiry, request-a-quote,
+  contact). Every submission is POSTed to `/api/enquiry` *before* the WhatsApp/email hand-off, so the lead is
+  captured even if the customer never presses send.
+- **Set at least one of these on the host (e.g. Vercel → Environment Variables):**
+  - `LEAD_WEBHOOK_URL` — receives each lead as JSON (Google Apps Script → Google Sheet, Zapier, CRM)
+  - `RESEND_API_KEY` + `LEAD_EMAIL_TO` (+ optional `LEAD_EMAIL_FROM`) — emails each lead
+  Without them, leads are only written to the server logs.

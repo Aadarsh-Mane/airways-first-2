@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { Facebook, Instagram, LinkedIn, Mail, Phone, Pin } from "@/components/ui/icons";
 import { company, offices, services } from "@/data/site";
+import { legalEntity } from "@/data/legal";
 
 const companyLinks = [
   { label: "About Us", href: "/about-us" },
@@ -9,6 +10,7 @@ const companyLinks = [
   { label: "Countries", href: "/countries" },
   { label: "Resources", href: "/resources" },
   { label: "Blog", href: "/blog" },
+  { label: "Company Information", href: "/company-information" },
   { label: "Contact", href: "/contact-us" },
 ];
 const supportLinks = [
@@ -44,6 +46,13 @@ export function SiteFooter() {
           <p className="mt-6 max-w-sm text-[0.93rem] leading-relaxed text-white/65">
             International courier, air and sea freight, import shipments, domestic road and rail freight, same-day
             delivery and warehousing — from Mumbai to the world.
+          </p>
+          <p className="mt-4 max-w-sm text-[0.85rem] leading-relaxed text-white/55">
+            {legalEntity.brand} is a brand owned and operated by{" "}
+            <Link href="/company-information" className="font-semibold text-white/85 underline-offset-4 hover:text-white hover:underline">
+              {legalEntity.name}
+            </Link>
+            .
           </p>
           <ul className="mt-6 flex gap-2">
             {[
@@ -103,10 +112,37 @@ export function SiteFooter() {
         </div>
       </div>
 
+      {/* Legal entity strip */}
       <div className="border-t border-line-dark">
-        <div className="wrap flex flex-col gap-3 py-6 text-[0.82rem] text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} AIRWAYS FIRST. All rights reserved.</p>
-          <ul className="flex gap-6">
+        <div className="wrap py-6">
+          <dl className="grid grid-cols-1 gap-x-10 gap-y-3 text-[0.8rem] sm:grid-cols-2 lg:grid-cols-[auto_auto_auto_1fr]">
+            {[
+              ["Legal entity", legalEntity.name],
+              ["CIN", legalEntity.cin],
+              ["GSTIN", legalEntity.gstin],
+              ["Registered office", legalEntity.registeredOffice.lines.join(", ")],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-[0.68rem] font-semibold tracking-[0.14em] text-white/40 uppercase">{k}</dt>
+                <dd className={`mt-0.5 text-white/75 ${k === "CIN" || k === "GSTIN" ? "font-mono tracking-wide" : ""}`}>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      <div className="border-t border-line-dark">
+        <div className="wrap flex flex-col gap-3 py-6 text-[0.82rem] text-white/50 lg:flex-row lg:items-center lg:justify-between">
+          <p className="max-w-3xl leading-relaxed">
+            © {new Date().getFullYear()} {legalEntity.name}. All rights reserved. {legalEntity.brand}, the AF monogram
+            and all website content are the property of {legalEntity.name}.
+          </p>
+          <ul className="flex shrink-0 flex-wrap gap-x-6 gap-y-2">
+            <li>
+              <Link href="/company-information" className="hover:text-white">
+                Company Information
+              </Link>
+            </li>
             <li>
               <Link href="/privacy-policy" className="hover:text-white">
                 Privacy Policy
