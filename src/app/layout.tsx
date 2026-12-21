@@ -7,6 +7,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { Splash } from "@/components/layout/Splash";
 import { company } from "@/data/site";
 import { siteUrl } from "@/lib/seo/metadata";
 
@@ -35,8 +36,17 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
+      <head>
+        {/* Decide before first paint whether the splash should show (once per session, never for reduced motion) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("af-splash-seen")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-splash")}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="min-h-dvh">
+        <Splash />
         <a
           href="#main"
           className="sr-only z-[100] rounded-md bg-charcoal px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

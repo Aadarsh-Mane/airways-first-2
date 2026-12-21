@@ -183,3 +183,97 @@ details[open] .faq-icon {
   color: var(--color-brand);
   transition: color 300ms ease 500ms;
 }
+
+/* ---------- First-visit splash: AWB scan + roller-shutter exit ---------- */
+html.no-splash .splash {
+  display: none;
+}
+html.splash-active body {
+  overflow: hidden;
+}
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background-color: var(--color-charcoal);
+  /* shutter slats */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 30px,
+    rgb(255 255 255 / 0.035) 30px 31px,
+    rgb(0 0 0 / 0.35) 31px 33px
+  );
+  transition: transform 800ms cubic-bezier(0.7, 0, 0.2, 1);
+  /* failsafe: if scripts never run, the splash still gets out of the way */
+  animation: splash-failsafe 0s linear 6s forwards;
+}
+.splash.is-leaving {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+.splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+.splash.is-leaving .splash-inner {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+.splash-laser {
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-brand);
+  box-shadow:
+    0 0 10px 2px rgb(227 27 35 / 0.75),
+    0 0 28px 6px rgb(227 27 35 / 0.35);
+  transition: opacity 200ms ease;
+}
+.splash-rail {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 14px;
+  background: var(--color-brand);
+  box-shadow: 0 -6px 18px rgb(0 0 0 / 0.35);
+}
+.splash-rail > span {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  width: 64px;
+  height: 10px;
+  margin-left: -32px;
+  border-radius: 3px 3px 0 0;
+  background: var(--color-brand-dark);
+}
+.splash-skip {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 2rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.55);
+  transition: color 150ms ease;
+}
+.splash-skip:hover {
+  color: #fff;
+}
+@keyframes splash-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
