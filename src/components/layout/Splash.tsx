@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LogoMark } from "@/components/brand/Logo";
+import { LogoLockup } from "@/components/brand/Logo";
 
 // Fixed barcode pattern (width of each bar in px; gaps alternate in CSS).
 const BARS = [3, 1, 2, 4, 1, 1, 3, 2, 1, 4, 2, 1, 1, 3, 1, 2, 4, 1, 2, 1, 3, 1, 1, 2, 3, 1, 4, 1, 2, 1, 3, 2, 1, 1, 4, 2, 1, 3, 1, 2, 1, 4, 1, 1, 3, 2];
@@ -87,12 +87,7 @@ export function Splash() {
       aria-label="Loading AIRWAYS FIRST"
     >
       <div className="splash-inner">
-        <div className="flex items-center gap-3">
-          <LogoMark className="size-11" />
-          <span className="font-display text-[1.25rem] leading-none font-bold tracking-[0.02em] text-white">
-            AIRWAYS <span className="text-brand">FIRST</span>
-          </span>
-        </div>
+        <LogoLockup variant="on-dark" className="h-16" />
 
         {/* Air waybill being scanned */}
         <div className="mt-10 w-[min(20rem,78vw)]">
