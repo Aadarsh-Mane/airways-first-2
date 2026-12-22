@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ArrowRight, ArrowUpRight, Clock, Mail, Phone, Pin, WhatsApp } from "@/components/ui/icons";
+import { socialProfiles } from "@/components/ui/SocialLinks";
 import { company, offices } from "@/data/site";
 import { whatsappLink } from "@/lib/constants/navigation";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -71,6 +72,24 @@ export default function ContactPage() {
                 </span>
               </li>
             </ul>
+
+            <div className="border-t border-line pt-6">
+              <h2 className="text-[0.72rem] font-semibold tracking-[0.14em] text-ink-3 uppercase">Follow us</h2>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {socialProfiles.map(({ href, label, Icon }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-11 items-center gap-2.5 rounded-[7px] border border-charcoal/25 px-4 text-[0.9rem] font-semibold transition-colors hover:border-brand hover:bg-brand hover:text-white"
+                    >
+                      <Icon width={17} height={17} /> {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="lg:col-span-5 lg:col-start-8">

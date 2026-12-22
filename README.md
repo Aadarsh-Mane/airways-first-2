@@ -55,7 +55,7 @@ Every route is built and indexable, and listed in `src/app/sitemap.ts`:
 
 **Country list:** `src/data/countries.ts` holds the 197 countries (193 UN members + Vatican City, Palestine, Kosovo, Taiwan; Hong Kong is listed but not counted). The searchable `CountrySelect` is used in the homepage Quick Quote and the quotation form; it also matches cities and short names (Dubai, UK, Toronto).
 
-**Prices:** no prices are shown anywhere. To show real prices, the client must supply a rate card (e.g. per-kg rates by zone and weight slab); the country data is ready to be mapped to zones.
+**Prices:** the only price shown is the client's airport-to-airport rate on `/terms-and-conditions` (`airportRate` in that page). To show real prices, the client must supply a rate card (e.g. per-kg rates by zone and weight slab); the country data is ready to be mapped to zones.
 
 **Before launch:** have the privacy policy and terms reviewed by the client's legal advisor; add approved PDFs to `public/documents/` and set `file` in `src/data/documents.ts` to switch "Request template" to "Download".
 
@@ -68,7 +68,8 @@ All business content is in **`src/data/site.ts`**. It was taken from the existin
 - [ ] The "imports from 220 countries" claim
 - [ ] The Google rating ("Excellent", 174 reviews) and the review link (currently a Google search URL)
 - [ ] Destination list and the industry and cargo categories, especially Dangerous Goods and Oil & Petroleum
-- [ ] Social media URLs (LinkedIn and Facebook are placeholders)
+- [x] Social media URLs (Instagram, LinkedIn and Facebook supplied by the client, set in `src/data/site.ts`)
+- [ ] Terms: the PAN India airport-to-airport rate (0.5 kg, ₹6,900 + 18% GST, within 6 hours), the “AL” trademark, and whether the ₹1,000 liability limit should cover the website only
 - [ ] Individual testimonials: none are shown until approved quotes are supplied
 
 No company history, years of experience, shipment counts, prices or certifications are claimed anywhere on the site.

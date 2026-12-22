@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { Facebook, Instagram, LinkedIn, Mail, Phone, Pin } from "@/components/ui/icons";
+import { Mail, Phone, Pin } from "@/components/ui/icons";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { company, offices, services } from "@/data/site";
 import { legalEntity } from "@/data/legal";
 
@@ -54,25 +55,7 @@ export function SiteFooter() {
             </Link>
             .
           </p>
-          <ul className="mt-6 flex gap-2">
-            {[
-              { href: company.social.instagram, label: "Instagram", Icon: Instagram },
-              { href: company.social.linkedin, label: "LinkedIn", Icon: LinkedIn },
-              { href: company.social.facebook, label: "Facebook", Icon: Facebook },
-            ].map(({ href, label, Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="inline-grid size-10 place-items-center rounded-[7px] border border-line-dark text-white/75 transition-colors hover:border-brand hover:bg-brand hover:text-white"
-                >
-                  <Icon width={18} height={18} />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <SocialLinks className="mt-6" />
         </div>
 
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-5">

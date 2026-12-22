@@ -8,6 +8,7 @@ import { Logo } from "@/components/brand/Logo";
 import { legalEntity } from "@/data/legal";
 import { buttonClass } from "@/components/ui/Button";
 import { ArrowRight, ChevronDown, Close, Menu, Phone, Search, WhatsApp } from "@/components/ui/icons";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { company } from "@/data/site";
 import { primaryNav, serviceMenu, SHOW_ROADMAP_BADGES, whatsappLink } from "@/lib/constants/navigation";
 
@@ -346,6 +347,7 @@ export function SiteHeader() {
             <Link href="/request-a-quote" className={buttonClass("primary", "col-span-2 !h-12")}>
               Get a Quote
             </Link>
+            <SocialLinks tone="light" className="col-span-2 justify-center pt-1" />
           </div>
         </div>
       </div>

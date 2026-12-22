@@ -84,8 +84,12 @@ export default function CompanyInformationPage() {
             </ol>
             <p className="mt-10 max-w-2xl leading-relaxed text-ink-2">
               The {legalEntity.brand} name, the AF monogram and logo, this website and all of its content — text,
-              photographs, graphics and design — are the property of {legalEntity.name}. They may not be copied,
-              reproduced or used without the company&apos;s prior written permission.
+              photographs, graphics and design — are the property of {legalEntity.name}. Apart from the limited
+              non-commercial use allowed in our{" "}
+              <Link href="/terms-and-conditions#copyright" className="underline underline-offset-2 hover:text-charcoal">
+                terms
+              </Link>
+              , they may not be copied, reproduced or used without the company&apos;s prior written permission.
             </p>
           </div>
         </div>

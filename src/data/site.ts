@@ -20,9 +20,10 @@ export const company = {
   email: "india@airwaysindia.in", // verify: new-brand email address
   hours: "Mon – Sat, 10:00 – 19:00", // verify: office timings
   social: {
-    instagram: "https://www.instagram.com/airwaysipl/", // verify: new-brand handles
-    linkedin: "https://www.linkedin.com/",
-    facebook: "https://www.facebook.com/",
+    // Supplied by the client, 23 Dec 2026
+    instagram: "https://www.instagram.com/airwaysindia_/",
+    linkedin: "https://www.linkedin.com/company/airwaysindia/",
+    facebook: "https://www.facebook.com/airwaysindiaa",
   },
   reviews: {
     // verify: current count & rating before publishing

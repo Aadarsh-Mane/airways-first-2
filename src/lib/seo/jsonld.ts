@@ -32,7 +32,7 @@ export function organizationJsonLd() {
         description: company.description,
         email: company.email,
         telephone: company.phoneDisplay.replace(/\s/g, ""),
-        sameAs: [company.social.instagram],
+        sameAs: Object.values(company.social),
       },
       {
         "@type": "WebSite",
