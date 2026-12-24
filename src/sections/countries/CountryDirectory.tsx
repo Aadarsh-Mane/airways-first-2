@@ -88,8 +88,8 @@ export function CountryDirectory({ guides }: Props) {
 
       {list.length === 0 ? (
         <div className="mt-8 rounded-[var(--radius-panel)] border border-dashed border-line p-10 text-center">
-          <p className="font-display text-lg font-semibold">No destination matches “{q}”.</p>
-          <p className="mt-2 text-ink-2">Check the spelling or try the country&apos;s two-letter code. You can also ask our team directly.</p>
+          <p className="font-display text-lg font-semibold">No country found for “{q}”.</p>
+          <p className="mt-2 text-ink-2">Check the spelling or call us to ask.</p>
         </div>
       ) : (
         <div className="mt-6 columns-1 gap-10 sm:columns-2 lg:columns-3 xl:columns-4">

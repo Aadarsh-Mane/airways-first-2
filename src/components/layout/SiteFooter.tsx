@@ -45,8 +45,7 @@ export function SiteFooter() {
         <div className="lg:col-span-4">
           <Logo variant="on-dark" />
           <p className="mt-6 max-w-sm text-[0.93rem] leading-relaxed text-white/65">
-            International courier, air and sea freight, import shipments, domestic road and rail freight, same-day
-            delivery and warehousing — from Mumbai to the world.
+            International courier and cargo company, in business since {company.foundedYear}. We handle courier, air freight, sea freight, imports, road, rail, same day delivery and warehousing.
           </p>
           <p className="mt-4 max-w-sm text-[0.85rem] leading-relaxed text-white/55">
             {legalEntity.brand} is a brand owned and operated by{" "}

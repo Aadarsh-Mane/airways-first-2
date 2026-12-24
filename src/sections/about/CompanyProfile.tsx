@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { ButtonLink, SectionLabel } from "@/components/ui/Button";
 import { ArrowRight } from "@/components/ui/icons";
-import { company, offices } from "@/data/site";
+import { company, offices, yearsInBusiness } from "@/data/site";
 
 const facts = [
   { k: "Offices", v: offices.map((o) => o.city).join(" · ") },
-  { k: "We carry", v: "Documents, parcels & commercial cargo" },
-  { k: "Modes", v: "Air · Sea · Road · Rail" },
-  { k: "Imports", v: `Inbound shipments from ${company.importCountries} countries` },
+  { k: "In business since", v: `${company.foundedYear} (${yearsInBusiness} years)` },
+  { k: "Services", v: "Air · Sea · Road · Rail" },
+  { k: "Imports", v: `From ${company.importCountries} countries` },
 ];
 
 export function CompanyProfile() {
@@ -38,9 +38,9 @@ export function CompanyProfile() {
               className="pointer-events-none absolute top-[34%] -left-[14%] w-[128%] max-w-none drop-shadow-[0_26px_24px_rgb(0_0_0/0.35)]"
             />
             <div className="absolute -bottom-6 left-0 max-w-[16rem] rounded-[8px] bg-brand p-5 text-white shadow-xl sm:-left-6">
-              <p className="eyebrow text-white/80">End to end</p>
+              <p className="font-display text-[1.8rem] leading-none font-semibold">{yearsInBusiness} years</p>
               <p className="mt-2 text-[0.95rem] leading-snug font-medium">
-                Pickup, documentation, transportation and delivery — handled by one team.
+                in courier and cargo business, since {company.foundedYear}.
               </p>
             </div>
           </div>
@@ -50,18 +50,14 @@ export function CompanyProfile() {
         <div className="reveal lg:col-span-7 lg:pl-6">
           <SectionLabel>About AIRWAYS FIRST</SectionLabel>
           <h2 id="about-title" className="mt-5 text-[1.9rem] leading-tight font-semibold sm:text-[2.5rem]">
-            Your Partner in International Logistics.
+            {yearsInBusiness} years of experience in courier and cargo.
           </h2>
           <div className="mt-6 max-w-2xl space-y-4 text-[1.02rem] leading-relaxed text-ink-2">
             <p>
-              AIRWAYS FIRST is an international courier and freight-forwarding company based in Mumbai. We arrange the
-              movement of documents, parcels and commercial cargo from India to destinations worldwide, bring import
-              shipments into India, and move goods across the country by road and rail.
+              We started in {company.foundedYear} as Airways Logistics. In 2024 we became Airways International Private Limited. AIRWAYS FIRST is our brand.
             </p>
             <p>
-              Customers come to us for the details that usually slow a shipment down: choosing the right service for
-              the weight and deadline, preparing the paperwork that goes with it, and knowing who to call until it is
-              delivered.
+              We send documents, parcels and commercial cargo from India to other countries, bring imports into India and move goods within India by air, road and rail.
             </p>
           </div>
 

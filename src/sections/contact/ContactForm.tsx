@@ -7,7 +7,7 @@ import { whatsappLink } from "@/lib/constants/navigation";
 import { submitLead } from "@/lib/leads";
 import { cleanMobileInput, mobileError, normaliseMobile } from "@/lib/utils/phone";
 
-const topics = ["A new shipment or quotation", "Status of a shipment", "Documents or customs", "A business account", "Something else"];
+const topics = ["New shipment or price", "Status of my shipment", "Documents or customs", "Business account", "Other"];
 
 const field =
   "h-12 w-full rounded-[7px] border border-line bg-mist px-3.5 text-[0.95rem] text-charcoal placeholder:text-ink-3 transition-colors focus:border-charcoal focus:bg-white focus:outline-none aria-[invalid=true]:border-brand";
@@ -28,7 +28,7 @@ export function ContactForm() {
     const m = mobileError(d.phone);
     if (m) n.phone = m;
     if (d.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) n.email = "Enter a valid email address.";
-    if (d.message.trim().length < 5) n.message = "Tell us briefly how we can help.";
+    if (d.message.trim().length < 5) n.message = "Please write your message.";
     setErr(n);
     if (Object.keys(n).length) return;
     const phone = normaliseMobile(d.phone) ?? d.phone;
@@ -39,7 +39,7 @@ export function ContactForm() {
     setReady(true);
   };
 
-  const text = `Hello AIRWAYS FIRST,\n\nTopic: ${d.topic}\n\n${d.message.trim()}\n\n— ${d.name}${d.phone ? `, ${d.phone}` : ""}${d.email ? `, ${d.email}` : ""}`;
+  const text = `Hello AIRWAYS FIRST,\n\nTopic: ${d.topic}\n\n${d.message.trim()}\n\n${d.name}${d.phone ? `, ${d.phone}` : ""}${d.email ? `, ${d.email}` : ""}`;
 
   if (ready)
     return (
@@ -51,8 +51,7 @@ export function ContactForm() {
           <p className="font-display text-[1.1rem] font-semibold">Message received</p>
         </div>
         <p className="mt-3 text-[0.94rem] leading-relaxed text-ink-2">
-          Our team will get back to you on <strong className="text-charcoal">{d.phone}</strong>. You can also send the
-          message on WhatsApp or by email for a faster reply.
+          We will contact you on <strong className="text-charcoal">{d.phone}</strong>. For a faster reply, send the same message on WhatsApp or email.
         </p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <a
@@ -101,7 +100,7 @@ export function ContactForm() {
       {err.email && <p className="-mt-2 text-[0.78rem] text-brand sm:col-span-2">{err.email}</p>}
       <div className="sm:col-span-2">
         <label htmlFor={`${id}-t`} className={lbl}>
-          I&apos;m getting in touch about
+          Subject
         </label>
         <select id={`${id}-t`} className={field} value={d.topic} onChange={(e) => setD({ ...d, topic: e.target.value })}>
           {topics.map((t) => (
@@ -117,7 +116,7 @@ export function ContactForm() {
         {err.message && <p id={`${id}-m-e`} className="mt-1 text-[0.78rem] text-brand">{err.message}</p>}
       </div>
       <button type="submit" disabled={sending} className="inline-flex h-12 items-center justify-center gap-2 rounded-[7px] bg-brand px-6 font-semibold text-white hover:bg-brand-dark disabled:opacity-70 sm:col-span-2 sm:justify-self-start">
-        Continue <ArrowRight width={18} height={18} />
+        Send message <ArrowRight width={18} height={18} />
       </button>
     </form>
   );

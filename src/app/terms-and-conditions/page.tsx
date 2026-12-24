@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Check } from "@/components/ui/icons";
+import { expressRate, expressTerms } from "@/data/express-rate";
 import { legalEntity } from "@/data/legal";
 import { company } from "@/data/site";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -20,30 +21,30 @@ type Part = { id: string; title: string; intro: string; clauses: Clause[] };
 const link = "font-semibold text-brand underline-offset-4 hover:text-brand-dark hover:underline";
 
 const shipperDuties = [
-  ["Describe it honestly", "State what is inside and what it is worth, accurately and completely."],
-  ["Send the paperwork", "Provide the documents and KYC the shipment needs."],
-  ["Pack it for the journey", "Pack the goods well enough to be handled, stacked and moved."],
-  ["Leave out what can't travel", "No prohibited items, and no restricted items without the approvals and declarations they need."],
+  ["Give correct details", "State what is inside and what it is worth, accurately and completely."],
+  ["Give the documents", "Provide the documents and KYC the shipment needs."],
+  ["Pack it properly", "Pack the goods well enough to be handled, stacked and moved."],
+  ["Do not send prohibited items", "No prohibited items, and no restricted items without the approvals and declarations they need."],
 ];
 
-/** Client's published PAN India airport-to-airport rate. Update here if the rate changes. */
+/** PAN India airport-to-airport rate. The figures live in src/data/express-rate.ts. */
 const airportRate: [string, string][] = [
-  ["Weight", "0.5 kg"],
-  ["Rate", "₹6,900"],
+  ["Weight", expressRate.weight],
+  ["Rate", expressRate.price],
   ["GST", "18% extra"],
-  ["Transit time", "Within 6 hours"],
+  ["Transit time", expressRate.transit],
 ];
 
 const parts: Part[] = [
   {
     id: "shipping",
     title: "Shipping with us",
-    intro: "From the first quotation to a claim, if you ever need to make one.",
+    intro: "Quotations, booking, customs, payment and claims.",
     clauses: [
       {
         id: "quotes",
         title: "Quotations",
-        short: "The price follows the parcel. If the details change, so can the quote.",
+        short: "If the shipment details change, the price can change.",
         body: (
           <>
             <p>
@@ -61,7 +62,7 @@ const parts: Part[] = [
       {
         id: "airport-rate",
         title: "PAN India airport-to-airport rate",
-        short: "This rate covers the airport-to-airport leg only.",
+        short: "For airport to airport service within India only.",
         body: (
           <>
             <dl className="grid grid-cols-2 overflow-hidden rounded-[8px] border-2 border-charcoal sm:grid-cols-4">
@@ -76,20 +77,24 @@ const parts: Part[] = [
               ))}
             </dl>
             <p>
-              Pickup from your door and delivery beyond the destination airport are not part of this rate. For any other
-              weight or service,{" "}
+              This rate does not include pickup from your address or delivery from the destination airport. For any other weight or service,{" "}
               <Link href="/request-a-quote?service=airport-to-airport" className={link}>
                 ask us for a quotation
               </Link>
               .
             </p>
+            <ul className="list-disc space-y-2 pl-5">
+              {expressTerms.map((t) => (
+                <li key={t.label}>{t.text}</li>
+              ))}
+            </ul>
           </>
         ),
       },
       {
         id: "shipper",
         title: "What we need from you",
-        short: "Four things that keep a shipment moving.",
+        short: "The sender must do these four things.",
         body: (
           <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
             {shipperDuties.map(([t, d]) => (
@@ -108,8 +113,8 @@ const parts: Part[] = [
       },
       {
         id: "prohibited",
-        title: "What we can't carry",
-        short: "If the law, the carrier or the destination says no, so do we.",
+        title: "Prohibited items",
+        short: "Items not allowed by law, the carrier or the destination country.",
         body: (
           <p>
             We do not accept anything prohibited by law, by the carrier or by the destination country. Restricted items
@@ -124,7 +129,7 @@ const parts: Part[] = [
       {
         id: "customs",
         title: "Customs, duties and taxes",
-        short: "The recipient normally pays import charges.",
+        short: "The receiver normally pays import charges.",
         body: (
           <p>
             Duties, taxes and other charges raised by the destination country are payable by the recipient, unless we
@@ -139,7 +144,7 @@ const parts: Part[] = [
         short: "Estimates, unless we have guaranteed them in writing.",
         body: (
           <p>
-            The transit times we share are our best estimate, not a promise. They are guaranteed only where a guaranteed
+            The transit times we give are estimates. They are guaranteed only where a guaranteed
             service has been agreed in writing.
           </p>
         ),
@@ -178,12 +183,12 @@ const parts: Part[] = [
   {
     id: "website",
     title: "Using this website",
-    intro: "What you may do with what you find here, and how far you can rely on it.",
+    intro: "Copyright, use of the website and our liability.",
     clauses: [
       {
         id: "copyright",
         title: "Copyright, and what you may copy",
-        short: "Share our pages for non-commercial use, unchanged and credited.",
+        short: "Non-commercial use is allowed if you do not change the content and you give credit.",
         body: (
           <>
             <p>
@@ -200,7 +205,7 @@ const parts: Part[] = [
       },
       {
         id: "trademarks",
-        title: "Our names and marks",
+        title: "Our names and trademarks",
         short: "The permission above does not extend to our brand.",
         body: (
           <>
@@ -216,7 +221,7 @@ const parts: Part[] = [
       {
         id: "feedback",
         title: "Ideas and feedback",
-        short: "We like hearing from you, and we may act on what you say.",
+        short: "You can send us feedback and we may use it.",
         body: (
           <p>
             Tell us what works and what doesn&apos;t. We can&apos;t promise a reply to every comment. When you send us
@@ -227,7 +232,7 @@ const parts: Part[] = [
       {
         id: "tools",
         title: "Tracking, quote forms and other tools",
-        short: "Use them for what they are for.",
+        short: "Use them only for their purpose.",
         body: (
           <p>
             Interactive features on this website, such as shipment tracking, enquiry forms and comments, are there for
@@ -238,7 +243,7 @@ const parts: Part[] = [
       {
         id: "accuracy",
         title: "Accuracy",
-        short: "We check our pages, but mistakes can slip through.",
+        short: "There may be mistakes on the website.",
         body: (
           <p>
             We work to keep this website correct and current. Even so, it may contain errors or typing mistakes, and
@@ -250,7 +255,7 @@ const parts: Part[] = [
       {
         id: "viruses",
         title: "Viruses",
-        short: "We take precautions. Please take yours.",
+        short: "Please protect your own device.",
         body: (
           <p>
             We take reasonable steps to keep this website free of viruses but cannot guarantee that it is. Protect your
@@ -326,7 +331,7 @@ const parts: Part[] = [
       {
         id: "questions",
         title: "Questions about these terms",
-        short: "Ask before you book. It is easier for everyone.",
+        short: "Please ask before you book.",
         body: (
           <p>
             Write to{" "}
@@ -376,7 +381,7 @@ export default function TermsPage() {
             <Breadcrumbs items={[{ label: "Terms & Conditions", href: "/terms-and-conditions" }]} />
             <h1 className="mt-8 text-[2.3rem] leading-[1.08] font-semibold sm:text-[3.2rem]">Terms &amp; Conditions</h1>
             <p className="mt-6 max-w-xl text-[1.15rem] leading-relaxed text-charcoal">
-              Every air waybill has small print. We have set ours at a size you can read.
+              Please read these terms before you book a shipment with us.
             </p>
             <p className="mt-4 max-w-xl leading-relaxed text-ink-2">
               These terms cover quotations, shipments and the use of this website. Shipments also travel under the terms
@@ -396,7 +401,7 @@ export default function TermsPage() {
                 {legalEntity.brand}
               </Box>
               <Box label="Last updated" className="border-b border-charcoal/20">
-                23 December 2026
+                24 December 2026
               </Box>
               <Box label="“We”, “us” and “our”" className="border-r border-charcoal/20">
                 {legalEntity.name}

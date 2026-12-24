@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 // If analytics, advertising tags or online payments are added, update "On this website" below.
 export const metadata = pageMetadata(
   "Privacy Policy",
-  "What personal information AIRWAYS FIRST collects when you ship with us, why we need it, who handles it along the way, and how to see, correct or delete it.",
+  "What personal information AIRWAYS FIRST collects, why we need it, who we share it with, and how to see, correct or delete it.",
   "/privacy-policy",
 );
 
@@ -85,8 +85,7 @@ export default function PrivacyPage() {
             <Breadcrumbs light items={[{ label: "Privacy Policy", href: "/privacy-policy" }]} />
             <h1 className="mt-8 text-[2.3rem] leading-[1.08] font-semibold sm:text-[3.2rem]">Privacy Policy</h1>
             <p className="mt-6 max-w-xl text-[1.15rem] leading-relaxed">
-              A shipment travels with a manifest, so everyone knows what is on board. This is the manifest for your
-              personal information.
+              This page explains what personal information we collect, why we need it and who we share it with.
             </p>
           </div>
           <p className="max-w-md leading-relaxed text-white/75 lg:col-span-4 lg:col-start-9 lg:self-end">
@@ -136,7 +135,7 @@ export default function PrivacyPage() {
       <section id="share" aria-labelledby="share-title" className="bg-white py-20 lg:py-28">
         <div className="wrap">
           <h2 id="share-title" className="max-w-2xl text-[1.8rem] leading-tight font-semibold sm:text-[2.3rem]">
-            Who handles it along the way
+            Who we share it with
           </h2>
           <ul className="mt-12 grid grid-cols-1 lg:grid-cols-4">
             {route.map((r) => (
@@ -169,7 +168,7 @@ export default function PrivacyPage() {
       <section className="border-t border-line bg-white py-20 lg:py-24" aria-labelledby="care-title">
         <div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-12">
           <h2 id="care-title" className="text-[1.8rem] leading-tight font-semibold sm:text-[2.3rem] lg:col-span-4">
-            How we look after it
+            How we protect it
           </h2>
           <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 lg:col-span-8">
             <Note title="Keeping it safe">
@@ -210,7 +209,7 @@ export default function PrivacyPage() {
         <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="rights-title" className="text-[1.8rem] leading-tight font-semibold sm:text-[2.3rem]">
-              It is still yours. Tell us what to do with it.
+              Your rights over your information
             </h2>
             <p className="mt-5 leading-relaxed text-ink-2">
               You have the right to see and correct the information we hold about you. You may also have the right to

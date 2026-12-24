@@ -7,8 +7,8 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { QuoteForm, type QuoteInitial } from "@/sections/quote/QuoteForm";
 
 export const metadata = pageMetadata(
-  "Request a Shipping Quote — Courier, Air & Sea Freight",
-  `Get a quotation for international courier, air freight, sea freight, import and domestic shipments. ${COUNTRY_COUNT} destination countries. Reply from our Mumbai logistics desk.`,
+  "Get a Shipping Quote for Courier, Air and Sea Freight",
+  `Get a price for international courier, air freight, sea freight, import and domestic shipments. ${COUNTRY_COUNT} destination countries. Offices in Mumbai and Dombivli.`,
   "/request-a-quote",
 );
 
@@ -35,18 +35,17 @@ export default async function QuotePage({ searchParams }: Props) {
           <div className="lg:col-span-7">
             <Breadcrumbs items={[{ label: "Request a Quote", href: "/request-a-quote" }]} />
             <h1 className="mt-8 text-[2.1rem] leading-[1.12] font-semibold sm:text-[2.9rem]">
-              Request a detailed quotation.
+              Get a quote
             </h1>
             <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-ink-2">
-              Tell us what you are sending, where, and how. We recommend the service that suits the cargo and confirm
-              the price, transit time and documents before you book.
+              Fill in the shipment details. We will call you with the price, delivery time and documents required.
             </p>
           </div>
           <ol className="grid grid-cols-3 gap-0 self-end border-t-2 border-charcoal lg:col-span-5">
             {[
-              ["Share", "Fill in the shipment details"],
-              ["Review", "Our desk checks route & cargo"],
-              ["Confirm", "Price, transit & documents"],
+              ["Fill the form", "Shipment details"],
+              ["We check", "Route, weight and cargo"],
+              ["We call you", "Price, time and documents"],
             ].map(([t, s], i) => (
               <li key={t} className={`pt-4 pr-3 ${i ? "border-l border-line pl-3 sm:pl-5" : ""}`}>
                 <p className="text-[0.7rem] font-semibold text-brand tabular-nums">Step {i + 1}</p>
@@ -67,7 +66,7 @@ export default async function QuotePage({ searchParams }: Props) {
       <section className="border-t border-line bg-white">
         <div className="wrap flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-display text-[1.15rem] font-semibold">
-            Prefer to talk it through? <span className="font-normal text-ink-2">Our desk is open {company.hours}.</span>
+            Want to talk to us? <span className="font-normal text-ink-2">We are open {company.hours}.</span>
           </p>
           <div className="flex flex-wrap gap-3">
             <a href={company.phoneHref} className="inline-flex h-12 items-center gap-2 rounded-[7px] border border-charcoal/25 px-5 font-semibold hover:border-charcoal">

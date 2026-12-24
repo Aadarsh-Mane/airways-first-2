@@ -3,10 +3,10 @@ import { ButtonLink, SectionLabel } from "@/components/ui/Button";
 import { ArrowRight } from "@/components/ui/icons";
 
 const capabilities = [
-  { title: "International air cargo", text: "Commercial consignments booked on scheduled air services from Indian airports." },
-  { title: "Express air freight", text: "Priority uplift for samples, spares and shipments with a fixed deadline." },
-  { title: "Airport-to-airport", text: "Terminal-to-terminal movement when you arrange pickup and final delivery." },
-  { title: "Cargo documentation", text: "Air waybill, invoice, packing list and declarations prepared with you." },
+  { title: "International air cargo", text: "Commercial cargo from Indian airports to other countries." },
+  { title: "Express air freight", text: "For samples, spare parts and shipments with a fixed date." },
+  { title: "Airport-to-airport", text: "You drop at one airport, the receiver collects at the other." },
+  { title: "Documents", text: "Air waybill, invoice, packing list and declarations." },
 ];
 
 export function AirFreight() {
@@ -17,16 +17,15 @@ export function AirFreight() {
           <div className="lg:col-span-7">
             <SectionLabel index="01">Air Freight</SectionLabel>
             <h2 id="air-title" className="mt-5 text-[1.9rem] leading-tight font-semibold sm:text-[2.6rem]">
-              Air Freight Solutions for Time-Sensitive Cargo.
+              Air freight for urgent cargo
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="leading-relaxed text-ink-2">
-              International air cargo for businesses that need efficient shipment coordination and dependable
-              logistics support — from booking and documentation to arrival at the destination airport.
+              Use air freight when your cargo has to reach quickly. We book the flight, prepare the documents and follow up until it reaches the destination airport.
             </p>
             <ButtonLink href="/services/air-freight" tone="primary" className="mt-6">
-              Explore Air Freight <ArrowRight width={18} height={18} />
+              Air freight details <ArrowRight width={18} height={18} />
             </ButtonLink>
           </div>
         </div>

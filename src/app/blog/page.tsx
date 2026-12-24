@@ -5,8 +5,8 @@ import { articles, fmtDate } from "@/data/blog";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata(
-  "Logistics Insights — International Shipping Guides",
-  "Practical articles on international courier, air and sea freight, customs documents and shipping costs from India.",
+  "Articles on Courier and Cargo",
+  "Articles on international courier, air and sea freight, customs documents and shipping cost from India.",
   "/blog",
 );
 
@@ -18,8 +18,8 @@ export default function BlogPage() {
         <div className="wrap pt-12 pb-12 lg:pt-16">
           <Breadcrumbs items={[{ label: "Blog", href: "/blog" }]} />
           <div className="mt-8 flex flex-wrap items-end justify-between gap-6 border-b-2 border-charcoal pb-6">
-            <h1 className="text-[2.1rem] leading-[1.1] font-semibold sm:text-[3rem]">Logistics insights</h1>
-            <p className="max-w-md text-ink-2">Plain-language guides to shipping internationally from India, written by our logistics desk.</p>
+            <h1 className="text-[2.1rem] leading-[1.1] font-semibold sm:text-[3rem]">Articles</h1>
+            <p className="max-w-md text-ink-2">Answers to common questions about sending shipments from India.</p>
           </div>
         </div>
       </section>

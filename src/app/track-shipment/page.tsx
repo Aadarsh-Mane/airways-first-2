@@ -6,18 +6,18 @@ import { whatsappLink } from "@/lib/constants/navigation";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata(
-  "Track Your Shipment — AWB Tracking",
-  "Track your AIRWAYS FIRST courier or cargo shipment with your AWB or tracking number, or ask our team for a status update on WhatsApp.",
+  "Track Your Shipment by AWB Number",
+  "Track your AIRWAYS FIRST courier or cargo shipment by AWB number, or ask us for the status on WhatsApp.",
   "/track-shipment",
 );
 
 const statuses = [
-  ["Booked", "The shipment is registered and an AWB number has been issued."],
-  ["Picked up", "The package has been collected from the sender."],
-  ["In transit", "Moving between hubs, airports or ports on the way to the destination country."],
-  ["Customs clearance", "Being processed by customs at origin or destination. Duties or documents may be requested."],
-  ["Out for delivery", "With the local delivery team for handover to the recipient."],
-  ["Delivered", "Handed over to the recipient, with the name of the person who signed for it."],
+  ["Booked", "Booking is done and the AWB number is given."],
+  ["Picked up", "We have collected the shipment."],
+  ["In transit", "The shipment is on the way."],
+  ["Customs clearance", "Customs is checking the shipment. They may ask for duty or documents."],
+  ["Out for delivery", "It will be delivered to the receiver soon."],
+  ["Delivered", "The receiver has received it."],
 ];
 
 type Props = { searchParams: Promise<{ awb?: string }> };
@@ -40,9 +40,9 @@ export default async function TrackPage({ searchParams }: Props) {
           <Breadcrumbs light items={[{ label: "Track Shipment", href: "/track-shipment" }]} />
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h1 className="text-[2.1rem] leading-[1.12] font-semibold sm:text-[2.9rem]">Track your shipment.</h1>
+              <h1 className="text-[2.1rem] leading-[1.12] font-semibold sm:text-[2.9rem]">Track your shipment</h1>
               <p className="mt-5 max-w-md leading-relaxed text-white/70">
-                Enter the AWB or tracking number printed on your booking receipt.
+                Enter the AWB or tracking number given on your booking receipt.
               </p>
             </div>
             <div className="lg:col-span-7 lg:pt-2">
@@ -110,10 +110,9 @@ export default async function TrackPage({ searchParams }: Props) {
                 </p>
               </div>
               <div className="p-6 sm:p-8 lg:col-span-7">
-                <h2 className="font-display text-[1.2rem] font-semibold">Get the latest status from our desk</h2>
+                <h2 className="font-display text-[1.2rem] font-semibold">Ask us for the status</h2>
                 <p className="mt-3 max-w-xl leading-relaxed text-ink-2">
-                  Online tracking is being connected to our carrier systems. Until then, send us this AWB number and a
-                  team member will reply with the current status and the next scan — no need to retype anything.
+                  Online tracking is not active yet. Send us this AWB number on WhatsApp or email and we will reply with the current status.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <a
@@ -145,16 +144,13 @@ export default async function TrackPage({ searchParams }: Props) {
         <div className="wrap grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 id="find-title" className="text-[1.8rem] leading-tight font-semibold sm:text-[2.2rem]">
-              Where to find your AWB number.
+              Where is my AWB number?
             </h2>
             <p className="mt-5 leading-relaxed text-ink-2">
-              AWB stands for air waybill — the transport document issued for every shipment. Its number is printed
-              above the barcode on the booking receipt we give you at pickup, and in the confirmation we send on
-              WhatsApp or email.
+              The AWB (air waybill) number is printed above the barcode on your booking receipt. It is also in the confirmation we send on WhatsApp or email.
             </p>
             <p className="mt-4 leading-relaxed text-ink-2">
-              Sea freight shipments are tracked with the bill of lading (B/L) or container number instead. Share
-              either with our team for an update.
+              For sea freight, send us the bill of lading (B/L) number or container number.
             </p>
           </div>
 
@@ -200,10 +196,10 @@ export default async function TrackPage({ searchParams }: Props) {
         <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="status-title" className="text-[1.8rem] leading-tight font-semibold sm:text-[2.2rem]">
-              What each tracking status means.
+              What the status means
             </h2>
             <p className="mt-5 leading-relaxed text-ink-2">
-              The exact wording varies by carrier, but international shipments move through the same stages.
+              The words may be different for each carrier, but the steps are the same.
             </p>
           </div>
           <ol className="relative lg:col-span-7 lg:col-start-6">
@@ -229,10 +225,9 @@ export default async function TrackPage({ searchParams }: Props) {
       <section className="bg-white py-14">
         <div className="wrap grid grid-cols-1 gap-6 rounded-[var(--radius-panel)] border border-line p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <h2 className="font-display text-[1.2rem] font-semibold">Shipment held up or showing an exception?</h2>
+            <h2 className="font-display text-[1.2rem] font-semibold">Is your shipment delayed?</h2>
             <p className="mt-2 max-w-2xl text-ink-2">
-              Customs queries, address issues and duty payments are resolved faster with a person on the line. Call us
-              with the AWB number ready — we are available {company.hours}.
+              Call us and keep the AWB number ready. We are open {company.hours}.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -240,7 +235,7 @@ export default async function TrackPage({ searchParams }: Props) {
               <Phone width={18} height={18} /> {company.phoneDisplay}
             </a>
             <Link href="/contact-us" className="inline-flex h-12 items-center gap-2 rounded-[7px] border border-charcoal/25 px-5 font-semibold hover:border-charcoal">
-              Contact options <ArrowRight width={18} height={18} />
+              Contact us <ArrowRight width={18} height={18} />
             </Link>
           </div>
         </div>

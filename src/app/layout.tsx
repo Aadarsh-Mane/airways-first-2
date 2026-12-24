@@ -14,7 +14,7 @@ import { siteUrl } from "@/lib/seo/metadata";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "AIRWAYS FIRST | International Courier & Freight Forwarding from India",
+    default: "AIRWAYS FIRST | International Courier and Cargo Services from India",
     template: "%s | AIRWAYS FIRST",
   },
   description: company.description,
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: company.name,
     locale: "en_IN",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "AIRWAYS FIRST — Send parcels worldwide" }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "AIRWAYS FIRST: send parcels worldwide" }],
   },
   twitter: { card: "summary_large_image" },
 };

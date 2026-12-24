@@ -83,7 +83,7 @@ export function SiteHeader() {
             <Link href="/company-information" className="font-medium text-white hover:underline hover:underline-offset-4">
               {legalEntity.name}
             </Link>
-            <span className="hidden xl:inline"> · International courier &amp; freight forwarding from Mumbai</span>
+            <span className="hidden xl:inline"> · International courier and cargo since {company.foundedYear}</span>
           </p>
           <ul className="flex shrink-0 items-center gap-6">
             <li>
@@ -230,16 +230,16 @@ export function SiteHeader() {
               ))}
             </div>
             <div className="relative col-span-4 min-h-[190px] overflow-hidden rounded-[var(--radius-panel)] bg-mist p-6">
-              <p className="eyebrow text-brand">Freight planning</p>
+              <p className="eyebrow text-brand">Need help?</p>
               <p className="mt-2 max-w-[14rem] font-display text-lg leading-snug font-semibold text-charcoal">
-                Not sure which service fits your shipment?
+                Not sure which service you need?
               </p>
               <Link
                 href="/request-a-quote"
                 tabIndex={megaOpen ? 0 : -1}
                 className="mt-4 inline-flex items-center gap-2 text-[0.9rem] font-semibold text-brand hover:text-brand-dark"
               >
-                Ask our logistics desk <ArrowRight width={16} height={16} />
+                Send us the details <ArrowRight width={16} height={16} />
               </Link>
               <Image
                 src="/images/road.webp"

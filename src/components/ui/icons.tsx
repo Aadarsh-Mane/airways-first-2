@@ -118,3 +118,10 @@ export const Facebook = (p: P) => (
     <path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.6 2 11 3.8 11 5.9V8H9v3h2v11h3V11h2.6l.4-3z" />
   </svg>
 );
+/** Generic chat mark used for the Arattai profile link. */
+export const Arattai = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M4 5h16v11H11l-5 4v-4H4z" />
+    <path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" strokeWidth={2.4} />
+  </svg>
+);

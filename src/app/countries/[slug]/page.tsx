@@ -57,7 +57,7 @@ export default async function CountryPage({ params }: Params) {
                 Get a quote to {c.short} <ArrowRight width={18} height={18} />
               </ButtonLink>
               <a href={company.phoneHref} className="inline-flex h-12 items-center gap-2 rounded-[var(--radius-btn)] border border-charcoal/25 px-5 font-semibold hover:border-charcoal">
-                <Phone width={18} height={18} /> Call our desk
+                <Phone width={18} height={18} /> Call us
               </a>
             </div>
           </div>
@@ -88,7 +88,7 @@ export default async function CountryPage({ params }: Params) {
               <div className="relative border-t border-dashed border-line px-6 py-5">
                 <span className="absolute -top-3 -left-3 size-6 rounded-full bg-mist ring-1 ring-line" aria-hidden="true" />
                 <span className="absolute -top-3 -right-3 size-6 rounded-full bg-mist ring-1 ring-line" aria-hidden="true" />
-                <p className="text-[0.66rem] font-semibold tracking-[0.16em] text-ink-3 uppercase">Services on this route</p>
+                <p className="text-[0.66rem] font-semibold tracking-[0.16em] text-ink-3 uppercase">Services available</p>
                 <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
                   {modes.map((m) => (
                     <li key={m.t}>
@@ -108,9 +108,9 @@ export default async function CountryPage({ params }: Params) {
       <section className="bg-white py-20 lg:py-24">
         <div className="wrap grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
-            <h2 className="text-[1.7rem] leading-tight font-semibold sm:text-[2.1rem]">Delivered across {c.short}</h2>
+            <h2 className="text-[1.7rem] leading-tight font-semibold sm:text-[2.1rem]">Delivery in {c.short}</h2>
             <p className="mt-4 max-w-md leading-relaxed text-ink-2">
-              Door-to-door delivery to homes and businesses, including the cities our customers ship to most.
+              We deliver to homes and offices. These are the main cities.
             </p>
             <ul className="mt-8 flex flex-wrap gap-2">
               {c.cities.map((city) => (
@@ -118,7 +118,7 @@ export default async function CountryPage({ params }: Params) {
                   {city}
                 </li>
               ))}
-              <li className="rounded-[6px] bg-mist px-3 py-1.5 text-[0.9rem] text-ink-2">and every other postcode</li>
+              <li className="rounded-[6px] bg-mist px-3 py-1.5 text-[0.9rem] text-ink-2">and other cities</li>
             </ul>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
@@ -142,8 +142,7 @@ export default async function CountryPage({ params }: Params) {
               Before you ship to {c.short}
             </h2>
             <p className="leading-relaxed text-white/65 lg:col-span-5 lg:col-start-8 lg:self-end">
-              General guidance on customs in {c.name}. Rules change, so we confirm the current requirements for your
-              exact shipment when we quote.
+              General customs information for {c.name}. Rules can change, so we check again for your shipment before booking.
             </p>
           </div>
           <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line-dark md:grid-cols-3">
@@ -157,7 +156,7 @@ export default async function CountryPage({ params }: Params) {
           </ul>
 
           <div className="mt-12 grid grid-cols-1 gap-6 border-t border-line-dark pt-10 lg:grid-cols-12">
-            <h3 className="font-display text-[1.15rem] font-semibold lg:col-span-4">Check with us before sending</h3>
+            <h3 className="font-display text-[1.15rem] font-semibold lg:col-span-4">Ask us before sending these items</h3>
             <ul className="flex flex-wrap gap-2 lg:col-span-8">
               {c.checkFirst.map((x) => (
                 <li key={x} className="rounded-[6px] border border-white/20 px-3 py-1.5 text-[0.88rem] text-white/85">
@@ -194,7 +193,7 @@ export default async function CountryPage({ params }: Params) {
               ))}
           </ul>
           <Link href="/countries#directory" className="inline-flex items-center gap-2 font-semibold text-brand hover:text-brand-dark">
-            All destinations <ArrowRight width={18} height={18} />
+            All countries <ArrowRight width={18} height={18} />
           </Link>
         </div>
       </section>

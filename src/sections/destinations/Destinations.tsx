@@ -14,17 +14,16 @@ export function Destinations() {
         <div className="reveal lg:col-span-4">
           <SectionLabel>Popular destinations</SectionLabel>
           <h2 id="dest-title" className="mt-5 text-[1.9rem] leading-tight font-semibold sm:text-[2.3rem]">
-            Courier from India to the countries you ship to most.
+            Courier from India to USA, UK, Canada, UAE and more
           </h2>
           <p className="mt-5 max-w-md leading-relaxed text-ink-2">
-            Documents, parcels and commercial shipments to the USA, UK, Canada, the Gulf, Europe and Asia Pacific —
-            with guidance on the paperwork each destination requires.
+            These are the countries our customers send to most. Click on a country to see the details and documents required.
           </p>
           <Link
             href="/countries"
             className="mt-7 inline-flex items-center gap-2 font-semibold text-brand hover:text-brand-dark"
           >
-            View all destinations <ArrowRight width={18} height={18} />
+            See all countries <ArrowRight width={18} height={18} />
           </Link>
         </div>
 
@@ -45,7 +44,7 @@ export function Destinations() {
                   <span className="block font-display text-[1.05rem] font-semibold text-charcoal">
                     Courier to {d.name === "United States" ? "USA" : d.name === "United Kingdom" ? "UK" : d.name}
                   </span>
-                  <span className="mt-0.5 block text-[0.84rem] text-ink-3">Documents &amp; parcels, door-to-door</span>
+                  <span className="mt-0.5 block text-[0.84rem] text-ink-3">Documents and parcels, door to door</span>
                 </span>
                 <ArrowRight
                   width={18}

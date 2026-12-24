@@ -26,7 +26,7 @@ export function Reviews() {
           </div>
           <div className="lg:col-span-5 lg:border-l lg:border-line lg:pl-10">
             <p className="font-display text-[1.15rem] leading-snug font-medium text-charcoal sm:text-[1.3rem]">
-              Individuals and businesses across Mumbai and Thane trust us with their documents, parcels and cargo.
+              Read what our customers in Mumbai and Thane have written about us on Google.
             </p>
           </div>
           <div className="lg:col-span-3 lg:text-right">

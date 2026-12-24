@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { FaqList } from "@/components/ui/FaqList";
 import { ArrowRight, ArrowUpRight, Check, Document, Phone } from "@/components/ui/icons";
 import { company, services } from "@/data/site";
+import { ExpressRateCard, UrgentShipmentBand } from "@/sections/express/ExpressRate";
 import { getServicePage, servicePages } from "@/data/service-pages";
 import { faqListJsonLd, jsonLdScript, serviceJsonLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -30,6 +31,7 @@ export default async function ServicePage({ params }: Params) {
   const p = getServicePage(slug);
   const s = services.find((x) => x.slug === slug);
   if (!p || !s) notFound();
+  const urgent = p.slug === "same-day-delivery";
   const wide = p.image.w / p.image.h > 1.6;
   const n = services.indexOf(s) + 1;
   const quoteHref = `/request-a-quote?service=${p.slug}`;
@@ -51,13 +53,13 @@ export default async function ServicePage({ params }: Params) {
             <Breadcrumbs items={[{ label: "Services", href: "/services" }, { label: s.title, href: `/services/${p.slug}` }]} />
             <p className="mt-8 flex items-center gap-3 text-[0.75rem] font-semibold tracking-[0.14em] uppercase">
               <span className="rounded-[4px] bg-brand px-2 py-1 text-white tabular-nums">S{String(n).padStart(2, "0")}</span>
-              <span className="text-ink-2">{s.group}</span>
+              <span className="text-ink-2">{urgent ? "Urgent shipment" : s.group}</span>
             </p>
             <h1 className="mt-5 text-[2.1rem] leading-[1.08] font-semibold sm:text-[3rem] xl:text-[3.3rem]">{p.h1}</h1>
             <p className="mt-5 max-w-xl text-[1.08rem] leading-relaxed text-ink-2">{p.lead}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <ButtonLink href={quoteHref}>
-                Get a quote for {s.title} <ArrowRight width={18} height={18} />
+                Get a quote <ArrowRight width={18} height={18} />
               </ButtonLink>
               <a href={company.phoneHref} className="inline-flex h-12 items-center gap-2 rounded-[var(--radius-btn)] border border-charcoal/25 px-5 font-semibold hover:border-charcoal">
                 <Phone width={18} height={18} /> {company.phoneDisplay}
@@ -100,7 +102,7 @@ export default async function ServicePage({ params }: Params) {
                     <p className="text-[0.82rem] font-semibold text-brand tabular-nums">S{String(n).padStart(2, "0")}</p>
                   </div>
                   <div>
-                    <p className="text-[0.58rem] font-semibold tracking-[0.14em] text-ink-3 uppercase">Scope</p>
+                    <p className="text-[0.58rem] font-semibold tracking-[0.14em] text-ink-3 uppercase">Area</p>
                     <p className="text-[0.82rem] font-semibold">{s.group === "Domestic" ? "India" : "Worldwide"}</p>
                   </div>
                 </div>
@@ -129,17 +131,20 @@ export default async function ServicePage({ params }: Params) {
         </dl>
       </section>
 
+      {urgent && <ExpressRateCard />}
+      {p.slug === "airport-to-airport" && <UrgentShipmentBand />}
+
       {/* OVERVIEW + QUICK ENQUIRY */}
-      <section className="bg-white py-20 lg:py-24">
+      <section className={`py-20 lg:py-24 ${urgent ? "border-t border-line bg-white" : "bg-white"}`}>
         <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <h2 className="text-[1.7rem] leading-tight font-semibold sm:text-[2.1rem]">How it works for your shipment</h2>
+            <h2 className="text-[1.7rem] leading-tight font-semibold sm:text-[2.1rem]">About this service</h2>
             <div className="mt-6 space-y-4 text-[1.03rem] leading-relaxed text-ink-2">
               {p.body.map((t) => (
                 <p key={t.slice(0, 24)}>{t}</p>
               ))}
             </div>
-            <h3 className="mt-12 text-[0.78rem] font-semibold tracking-[0.14em] text-brand uppercase">Suited to</h3>
+            <h3 className="mt-12 text-[0.78rem] font-semibold tracking-[0.14em] text-brand uppercase">Used for</h3>
             <ul className="mt-4 grid grid-cols-1 border-t border-line sm:grid-cols-2">
               {p.goodFor.map((g, i) => (
                 <li key={g} className={`flex items-start gap-3 border-b border-line py-4 text-charcoal ${i % 2 === 0 ? "sm:pr-6" : "sm:border-l sm:pl-6"}`}>
@@ -161,7 +166,7 @@ export default async function ServicePage({ params }: Params) {
       <section className="bg-mist py-20 lg:py-24" aria-labelledby="inc-title">
         <div className="wrap">
           <h2 id="inc-title" className="max-w-xl text-[1.7rem] leading-tight font-semibold sm:text-[2.1rem]">
-            What we take care of
+            What we do
           </h2>
           <ul className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {p.includes.map((c) => (
@@ -179,14 +184,13 @@ export default async function ServicePage({ params }: Params) {
         <div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 id="docs-title" className="text-[1.7rem] leading-tight font-semibold sm:text-[2.1rem]">
-              Documents you&apos;ll usually need
+              Documents required
             </h2>
             <p className="mt-5 max-w-md leading-relaxed text-ink-2">
-              Requirements change with the goods and the destination. We confirm the exact list with your quotation, so
-              nothing is held up at customs.
+              The list can change depending on the goods and destination. We confirm it when we send the quote.
             </p>
             <Link href="/documents" className="mt-6 inline-flex items-center gap-2 font-semibold text-brand hover:text-brand-dark">
-              Shipping documents library <ArrowRight width={18} height={18} />
+              See all shipping documents <ArrowRight width={18} height={18} />
             </Link>
           </div>
           <ul className="rounded-[var(--radius-panel)] border border-line lg:col-span-6 lg:col-start-7">
@@ -204,7 +208,7 @@ export default async function ServicePage({ params }: Params) {
       <section className="border-t border-line bg-mist py-20 lg:py-24" aria-labelledby="sfaq-title">
         <div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-12">
           <h2 id="sfaq-title" className="text-[1.7rem] leading-tight font-semibold sm:text-[2.1rem] lg:col-span-4">
-            {s.title}: common questions
+            {s.title} questions
           </h2>
           <div className="lg:col-span-8">
             <FaqList items={p.faqs} />
@@ -216,7 +220,7 @@ export default async function ServicePage({ params }: Params) {
       <section className="bg-white py-16 lg:py-20" aria-labelledby="rel-title">
         <div className="wrap">
           <h2 id="rel-title" className="text-[0.78rem] font-semibold tracking-[0.14em] text-ink-3 uppercase">
-            Related services
+            Other services
           </h2>
           <ul className="mt-5 grid grid-cols-1 border-t-2 border-charcoal md:grid-cols-3">
             {p.related.map((r, i) => {

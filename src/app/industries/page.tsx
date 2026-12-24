@@ -7,8 +7,8 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { CorporateCta } from "@/sections/contact/CorporateCta";
 
 export const metadata = pageMetadata(
-  "Industries & Cargo We Handle — Engineering, Chemicals, Textiles, Pharma",
-  "Logistics for engineering goods, chemicals, textiles and garments, iron and steel, pharmaceuticals, food and agricultural products, electronics and automobile parts from India.",
+  "Types of Cargo We Handle: Engineering, Chemicals, Textiles, Healthcare",
+  "We ship engineering goods, chemicals, textiles, iron and steel, healthcare products, food, electronics and automobile parts from India. See documents needed for each.",
   "/industries",
 );
 
@@ -32,8 +32,8 @@ const groups: { name: string; items: Cat[] }[] = [
   {
     name: "Chemicals & energy",
     items: [
-      { id: "chemicals", title: "Chemicals", cargo: "Industrial and speciality chemicals, non-hazardous and hazardous", modes: ["Air", "Sea", "Road"], docs: "MSDS, Non-DG or DG declaration", controlled: true },
-      { id: "dg", title: "Dangerous goods", cargo: "Classified hazardous materials, by UN number and class", modes: ["Air", "Sea", "Road"], docs: "MSDS, DG declaration, approved UN packaging", controlled: true },
+      { id: "chemicals", title: "Chemicals", cargo: "Industrial chemicals, hazardous and non-hazardous", modes: ["Air", "Sea", "Road"], docs: "MSDS, Non-DG or DG declaration", controlled: true },
+      { id: "dg", title: "Dangerous goods", cargo: "Hazardous materials, by UN number and class", modes: ["Air", "Sea", "Road"], docs: "MSDS, DG declaration, approved UN packaging", controlled: true },
       { id: "petroleum", title: "Oil & petroleum products", cargo: "Lubricants, oils and petroleum-based products", modes: ["Sea", "Road", "Rail"], docs: "MSDS, carrier-specific declarations", controlled: true },
     ],
   },
@@ -42,7 +42,7 @@ const groups: { name: string; items: Cat[] }[] = [
     items: [
       { id: "textiles", title: "Textiles & readymade garments", cargo: "Fabric rolls, yarn, garments and fashion samples", modes: ["Courier", "Air", "Sea", "Road"], docs: "Invoice, packing list, certificate of origin if requested" },
       { id: "electronics", title: "Electronic goods", cargo: "Devices, components and accessories", modes: ["Courier", "Air", "Sea"], docs: "Invoice; battery declaration for lithium batteries", controlled: true },
-      { id: "pharma", title: "Pharmaceuticals", cargo: "Finished medicines, APIs and healthcare products", modes: ["Courier", "Air", "Sea"], docs: "Invoice, licences and destination approvals as applicable", controlled: true },
+      { id: "healthcare", title: "Healthcare & wellness products", cargo: "Packed healthcare, wellness and personal care products", modes: ["Courier", "Air", "Sea"], docs: "Invoice, licence and approval of the destination country if required", controlled: true },
     ],
   },
   {
@@ -67,11 +67,10 @@ export default function IndustriesPage() {
           <div className="lg:col-span-6">
             <Breadcrumbs items={[{ label: "Industries", href: "/industries" }]} />
             <h1 className="mt-8 text-[2.1rem] leading-[1.08] font-semibold sm:text-[3rem] xl:text-[3.3rem]">
-              Cargo we move for <span className="text-brand">Indian industry.</span>
+              Types of cargo we handle
             </h1>
             <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-ink-2">
-              Each category has its own packaging, documents and carrier rules. Find yours below to see how it usually
-              travels and what paperwork to prepare.
+              Find your cargo below. You can see how it is usually sent and which documents to keep ready.
             </p>
 
             {/* Jump to a cargo group */}
@@ -105,14 +104,14 @@ export default function IndustriesPage() {
               />
               <div className="absolute inset-0 bg-[linear-gradient(115deg,rgb(31_35_40/0.55)_0%,rgb(31_35_40/0.05)_45%,transparent_70%)]" aria-hidden="true" />
               <p className="absolute top-5 left-6 rounded-[4px] bg-charcoal/85 px-2.5 py-1 text-[0.66rem] font-semibold tracking-[0.18em] text-white uppercase" aria-hidden="true">
-                Bay 01 · Mixed cargo
+                Warehouse
               </p>
               <span className="absolute inset-x-0 bottom-0 h-[3px] bg-brand" aria-hidden="true" />
             </div>
 
             <div className="relative -mt-12 ml-4 w-[15.5rem] rounded-[8px] bg-white shadow-[0_24px_48px_-20px_rgb(31_35_40/0.5)] ring-1 ring-line sm:ml-0 lg:absolute lg:bottom-8 lg:-left-6 lg:mt-0">
               <div className="flex items-center justify-between border-b-2 border-charcoal px-4 py-2.5">
-                <span className="text-[0.66rem] font-semibold tracking-[0.18em] uppercase">Cargo manifest</span>
+                <span className="text-[0.66rem] font-semibold tracking-[0.18em] uppercase">Cargo list</span>
                 <span className="size-2 rounded-full bg-brand" aria-hidden="true" />
               </div>
               <dl className="divide-y divide-line text-[0.86rem]">
@@ -122,14 +121,14 @@ export default function IndustriesPage() {
                 </div>
                 <div className="flex items-baseline justify-between px-4 py-2.5">
                   <dt className="flex items-center gap-2 text-ink-2">
-                    <span className="size-2.5 rotate-45 border-2 border-brand" aria-hidden="true" /> Controlled
+                    <span className="size-2.5 rotate-45 border-2 border-brand" aria-hidden="true" /> Restricted
                   </dt>
                   <dd className="font-display text-[1.1rem] font-semibold tabular-nums">
                     {groups.reduce((t, g) => t + g.items.filter((c) => c.controlled).length, 0)}
                   </dd>
                 </div>
                 <div className="px-4 py-2.5">
-                  <dt className="text-ink-2">Modes</dt>
+                  <dt className="text-ink-2">Sent by</dt>
                   <dd className="mt-1.5 flex flex-wrap gap-1">
                     {allModes.map((m) => (
                       <span key={m} className="rounded-[4px] bg-charcoal px-1.5 py-0.5 text-[0.68rem] font-semibold text-white">
@@ -170,10 +169,10 @@ export default function IndustriesPage() {
             {/* Legend */}
             <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.82rem] text-ink-3">
               <span className="flex items-center gap-2">
-                <span className="size-2.5 rounded-[2px] bg-charcoal" /> Usual mode
+                <span className="size-2.5 rounded-[2px] bg-charcoal" /> Usually sent by
               </span>
               <span className="flex items-center gap-2">
-                <span className="size-3 rotate-45 border-2 border-brand" /> Controlled cargo — check with us before booking
+                <span className="size-3 rotate-45 border-2 border-brand" /> Restricted cargo. Check with us before booking.
               </span>
             </div>
 
@@ -233,18 +232,15 @@ export default function IndustriesPage() {
               </span>
             </span>
             <h2 className="mt-6 text-[1.8rem] leading-tight font-semibold sm:text-[2.3rem]">
-              Shipping chemicals or dangerous goods?
+              Sending chemicals or dangerous goods?
             </h2>
           </div>
           <div className="space-y-4 leading-relaxed text-white/75 lg:col-span-6 lg:col-start-7">
             <p>
-              Hazardous cargo can only move when it is correctly classified, packed in approved packaging, labelled and
-              declared — and when the carrier on that route accepts it. Lithium batteries, perfumes, aerosols and many
-              chemicals fall under these rules.
+              Hazardous cargo must be classified, packed in approved packaging, labelled and declared correctly. The carrier must also accept it. These rules apply to lithium batteries, perfumes, aerosols and many chemicals.
             </p>
             <p>
-              Send us the MSDS (material safety data sheet) before you book. We check the classification and tell you
-              which modes are possible, what packaging is needed and which declarations to prepare.
+              Send us the MSDS before you book. We will tell you how it can be sent, what packing is needed and which declaration to prepare.
             </p>
             <div className="flex flex-wrap gap-3 pt-3">
               <ButtonLink href="/request-a-quote?service=not-sure" tone="white">

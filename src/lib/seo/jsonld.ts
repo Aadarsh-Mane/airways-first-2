@@ -44,7 +44,7 @@ export function organizationJsonLd() {
       ...offices.map((o) => ({
         "@type": "LocalBusiness",
         "@id": `${siteUrl}/#office-${o.id}`,
-        name: `${company.name} — ${o.city}`,
+        name: `${company.name}, ${o.city}`,
         parentOrganization: { "@id": `${siteUrl}/#organization` },
         telephone: company.phoneDisplay.replace(/\s/g, ""),
         email: company.email,

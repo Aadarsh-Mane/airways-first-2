@@ -13,12 +13,12 @@ export function CorporateCta() {
       />
       <div className="wrap relative grid grid-cols-1 items-center gap-10 py-16 lg:grid-cols-12 lg:py-20">
         <div className="lg:col-span-6">
-          <p className="eyebrow text-white/75">Business enquiries</p>
-          <h2 id="cta-title" className="mt-4 text-[1.9rem] leading-tight font-semibold sm:text-[2.6rem]">
-            Planning a shipment? Speak to our logistics desk.
+          
+          <h2 id="cta-title" className="text-[1.9rem] leading-tight font-semibold sm:text-[2.6rem]">
+            Want to send a shipment? Call us.
           </h2>
           <p className="mt-4 max-w-lg leading-relaxed text-white/85">
-            Share what you are sending and where. We will recommend the right service and confirm a quotation.
+            Tell us what you want to send and where. We will give you the price and delivery time.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/request-a-quote" tone="white">

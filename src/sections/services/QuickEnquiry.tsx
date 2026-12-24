@@ -73,7 +73,7 @@ export function QuickEnquiry({ service, kind, title }: { service: string; kind: 
         </span>
       </div>
       <div className="space-y-4 p-5">
-        <p className="font-display text-[1.05rem] leading-snug font-semibold">Price your {title.toLowerCase()} shipment</p>
+        <p className="font-display text-[1.05rem] leading-snug font-semibold">Get a price for {title.toLowerCase()}</p>
         {kind === "domestic" ? (
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -125,7 +125,7 @@ export function QuickEnquiry({ service, kind, title }: { service: string; kind: 
         <button type="submit" disabled={sending} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[7px] bg-brand px-5 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-70">
           {sending ? "Please wait…" : "Continue"} <ArrowRight width={18} height={18} />
         </button>
-        <p className="text-center text-[0.75rem] text-ink-3">Next: cargo details. Our team calls you back on this number.</p>
+        <p className="text-center text-[0.75rem] text-ink-3">Next step: cargo details. We will call you on this number.</p>
       </div>
     </form>
   );

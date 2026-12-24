@@ -11,11 +11,11 @@ export function Faq() {
           <div className="lg:sticky lg:top-32">
             <SectionLabel>FAQ</SectionLabel>
             <h2 id="faq-title" className="mt-5 text-[1.9rem] leading-tight font-semibold sm:text-[2.5rem]">
-              Questions customers ask before they ship.
+              Common questions
             </h2>
 
             <div className="mt-10 rounded-[var(--radius-panel)] bg-white p-6">
-              <p className="font-display text-[1.05rem] font-semibold">Speak to our team</p>
+              <p className="font-display text-[1.05rem] font-semibold">Call or message us</p>
               <ul className="mt-4 space-y-3 text-[0.93rem]">
                 <li>
                   <a href={company.phoneHref} className="flex items-center gap-3 text-charcoal hover:text-brand">

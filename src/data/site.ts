@@ -12,8 +12,9 @@ export const company = {
   shortName: "Airways First",
   tagline: "International Courier & Freight Forwarding",
   description:
-    "AIRWAYS FIRST is a Mumbai-based international courier and freight-forwarding company offering international courier, air freight, sea freight, import shipments, domestic road and rail freight, same-day delivery and warehousing.",
+    "AIRWAYS FIRST is an international courier and cargo company in Mumbai. We handle international courier, air freight, sea freight, imports, road and rail transport, same day delivery and warehousing.",
   url: "https://www.airwaysfirst.com", // verify: final production domain
+  foundedYear: 2000, // Started as Airways Logistics (confirmed by the client, 24 Dec 2026)
   phoneDisplay: "+91 98209 50235", // verify
   phoneHref: "tel:+919820950235",
   whatsappNumber: "919820950235", // verify
@@ -24,6 +25,9 @@ export const company = {
     instagram: "https://www.instagram.com/airwaysindia_/",
     linkedin: "https://www.linkedin.com/company/airwaysindia/",
     facebook: "https://www.facebook.com/airwaysindiaa",
+    // Added 24 Dec 2026
+    whatsappChannel: "https://whatsapp.com/channel/0029VaX3wSq6buMLLmXiZi0M",
+    arattai: "https://aratt.ai/@airways_international_pvt_ltd",
   },
   reviews: {
     // verify: current count & rating before publishing
@@ -34,6 +38,9 @@ export const company = {
   },
   importCountries: 220, // verify
 } as const;
+
+/** Years in business, counted from 2000. */
+export const yearsInBusiness = new Date().getFullYear() - company.foundedYear;
 
 export type Office = {
   id: string;
@@ -47,7 +54,7 @@ export type Office = {
 export const offices: Office[] = [
   {
     id: "mumbai",
-    name: "Mumbai — Andheri East",
+    name: "Mumbai, Andheri East",
     lines: [
       "Shop No. 1-B, Ground Floor, Antu Singh Chawl",
       "Opp. Kanara Jewellers, Sahar Road",
@@ -60,7 +67,7 @@ export const offices: Office[] = [
   },
   {
     id: "dombivli",
-    name: "Dombivli — Thane District",
+    name: "Dombivli, Thane District",
     lines: [
       "403, 4th Floor, B-Wing, Navare Plaza",
       "Ramnagar, near Dombivli Station",
@@ -87,71 +94,61 @@ export const services: Service[] = [
     slug: "international-courier",
     title: "International Courier",
     group: "International Courier",
-    summary:
-      "Documents and parcels from India to destinations worldwide, with the service level matched to weight, value and urgency.",
+    summary: "Documents and parcels from India to all major countries.",
   },
   {
     slug: "door-to-door-courier",
     title: "Door-to-Door Delivery",
     group: "International Courier",
-    summary:
-      "Collection from your home or office and delivery to the recipient's address — one booking, one point of contact.",
+    summary: "We collect from your home or office and deliver to the receiver's address.",
   },
   {
     slug: "air-freight",
     title: "Air Freight",
     group: "Freight",
-    summary:
-      "Air cargo for commercial and time-sensitive consignments, coordinated from booking to arrival.",
+    summary: "For commercial cargo that has to reach quickly.",
   },
   {
     slug: "sea-freight",
     title: "Sea Freight",
     group: "Freight",
-    summary:
-      "Ocean freight for heavier and high-volume export and import cargo, with documentation support.",
+    summary: "For heavy or large export and import cargo.",
   },
   {
     slug: "airport-to-airport",
     title: "Airport-to-Airport",
     group: "Freight",
-    summary:
-      "Cargo moved between origin and destination airports for customers who manage their own pickup and final delivery.",
+    summary: "You drop the cargo at one airport and your receiver collects it at the other.",
   },
   {
     slug: "road-freight",
     title: "Road Freight",
     group: "Domestic",
-    summary:
-      "Truck transportation for domestic cargo between cities, industrial areas and warehouses across India.",
+    summary: "Cargo by truck between cities, factories, ports and warehouses.",
   },
   {
     slug: "railway-freight",
     title: "Railway Freight",
     group: "Domestic",
-    summary:
-      "Rail-based transportation for longer domestic routes where cost efficiency matters more than speed.",
+    summary: "Cargo by train for long distances within India. Slower than air, but costs less.",
   },
   {
     slug: "same-day-delivery",
     title: "Same-Day Delivery",
     group: "Domestic",
-    summary:
-      "Urgent documents and parcels delivered within the same day, pan-India, where the route allows.",
+    summary: "Urgent documents and parcels in 6-10 hours, PAN India, airport to airport.",
   },
   {
     slug: "import-shipment",
     title: "Import Shipment",
     group: "Additional",
-    summary:
-      "Inbound shipments into India from overseas suppliers, family and partners, handled through to delivery.",
+    summary: "We bring shipments into India from your supplier or family abroad.",
   },
   {
     slug: "warehousing",
     title: "Warehousing",
     group: "Additional",
-    summary:
-      "Secure storage for cargo awaiting dispatch, consolidation or onward domestic delivery.",
+    summary: "Storage for your cargo before dispatch or delivery.",
   },
 ];
 
@@ -192,85 +189,82 @@ export const origin = { name: "Mumbai", code: "BOM", map: { x: 70.24, y: 43.97 }
 export const featuredDestinations = ["US", "GB", "CA", "AE", "AU", "DE", "SG", "NZ"];
 
 export const industries = [
-  { title: "Engineering Goods", note: "Machined parts, tools, components and assemblies." },
-  { title: "Chemicals", note: "Shipped with the required MSDS and declarations." },
-  {
-    title: "Dangerous Goods",
-    note: "Subject to classification, approved packaging and DG declaration.",
-  },
+  { title: "Engineering Goods", note: "Machine parts, tools and components." },
+  { title: "Chemicals", note: "Sent with MSDS and the required declaration." },
+  { title: "Dangerous Goods", note: "Need proper classification, approved packing and a DG declaration." },
   { title: "Textiles & Garments", note: "Fabric rolls, readymade garments and samples." },
-  { title: "Iron & Steel", note: "Heavy and bulk consignments moved by sea, road or rail." },
-  { title: "Oil & Petroleum Products", note: "Moved in line with carrier and regulatory requirements." },
-  { title: "Foodstuffs", note: "Packaged food, spices and agricultural produce." },
-  { title: "Automobile & Parts", note: "Automobile accessories, spares and mechanical equipment." },
+  { title: "Iron & Steel", note: "Heavy loads by sea, road or rail." },
+  { title: "Oil & Petroleum Products", note: "Subject to carrier approval and safety rules." },
+  { title: "Foodstuffs", note: "Packed food, spices and farm products." },
+  { title: "Automobile & Parts", note: "Spare parts, accessories and mechanical equipment." },
 ];
 
 export const differentiators = [
   {
-    title: "Every mode under one desk",
-    text: "Courier, air, sea, road and rail are arranged by the same team, so the mode is chosen for your shipment — not for our convenience.",
+    title: "All services in one place",
+    text: "Courier, air, sea, road and rail. You deal with one company for all of them.",
   },
   {
-    title: "International reach from India",
-    text: "Documents, parcels and cargo to major destinations worldwide, and import shipments brought into India.",
+    title: "Export and import",
+    text: "We send shipments from India to other countries and bring shipments into India.",
   },
   {
-    title: "Documentation assistance",
-    text: "Guidance on invoices, packing lists, declarations and KYC so shipments are not held up at customs.",
+    title: "Help with documents",
+    text: "We tell you which invoice, packing list, KYC and declarations are needed before you book.",
   },
   {
-    title: "Freight planned around your cargo",
-    text: "Weight, dimensions, value and deadline decide the route — we explain the options before you book.",
+    title: "Price before booking",
+    text: "Give us the weight, size and destination. We confirm the price and delivery time first.",
   },
   {
-    title: "A person to speak to",
-    text: "Reach our offices in Mumbai and Dombivli by phone, WhatsApp or email for updates on your shipment.",
+    title: "Direct contact",
+    text: "Call, WhatsApp or visit our Mumbai and Dombivli offices for any update.",
   },
   {
-    title: "Domestic onward delivery",
-    text: "Same-day, road and rail services connect international shipments with destinations across India.",
+    title: "Urgent shipments",
+    text: "Same day airport to airport service within India for documents and parcels.",
   },
 ];
 
 export const processSteps = [
-  { title: "Share shipment details", text: "Tell us the origin, destination, weight, dimensions and contents." },
-  { title: "Receive a quotation", text: "We recommend the right service and confirm the price and transit." },
-  { title: "Booking & documentation", text: "Confirm the booking and complete invoices, declarations and KYC." },
-  { title: "Pickup & transportation", text: "Your shipment is collected and moved by air, sea, road or rail." },
-  { title: "Tracking & delivery", text: "Follow progress with your AWB number until it is delivered." },
+  { title: "Send us the details", text: "Pickup city, destination, weight, size and what you are sending." },
+  { title: "Get the price", text: "We share the rate, delivery time and documents required." },
+  { title: "Confirm the booking", text: "Give us the invoice, KYC and any declaration needed." },
+  { title: "We ship it", text: "Your shipment moves by air, sea, road or rail." },
+  { title: "Track and receive", text: "Use your AWB number to check the status until delivery." },
 ];
 
 export const faqs = [
   {
-    q: "Which countries can I send a courier to from India?",
-    a: "We send documents and parcels to most countries, including the USA, UK, Canada, UAE, Australia, Germany, Singapore and New Zealand. Share the destination city and postcode and our team will confirm service availability, transit options and the documents required.",
+    q: "Which countries do you send courier to?",
+    a: "We send documents and parcels to most countries, including the USA, UK, Canada, UAE, Australia, Germany, Singapore and New Zealand. Give us the city and postcode and we will confirm the service.",
   },
   {
-    q: "Do you offer door-to-door international delivery?",
-    a: "Yes. We can collect from your home or office and deliver to the recipient's address. For commercial cargo, we can also arrange airport-to-airport or port-to-port movement if you manage pickup and delivery yourself.",
+    q: "Do you collect from home or office?",
+    a: "Yes. For door to door courier we collect from your address and deliver to the receiver's address. For cargo, you can also choose airport to airport or port to port.",
   },
   {
-    q: "Should I choose air freight or sea freight?",
-    a: "Air freight suits urgent, high-value or lighter consignments. Sea freight is usually more economical for heavy or high-volume cargo where transit time is less critical. We recommend a mode once we know the weight, dimensions, value and deadline.",
+    q: "Air freight or sea freight, which is better?",
+    a: "Air is faster and suits urgent or lighter cargo. Sea takes longer but costs less for heavy or large cargo. Tell us the weight, size and delivery date and we will give you the price.",
   },
   {
-    q: "Can you handle import shipments into India?",
-    a: "Yes. We coordinate inbound shipments from overseas suppliers, partners and family members, and arrange onward delivery within India.",
+    q: "Do you handle imports into India?",
+    a: "Yes. We arrange pickup from your supplier or family abroad, help with customs documents and deliver within India.",
   },
   {
     q: "How do I track my shipment?",
-    a: "Enter your AWB or tracking number on the Track Shipment page. You can also call or WhatsApp our team with the AWB number for an update.",
+    a: "Enter your AWB number on the Track Shipment page. You can also send us the AWB number on WhatsApp or call us.",
   },
   {
-    q: "Which documents are required for an international shipment?",
-    a: "Typically a commercial or proforma invoice, a packing list and KYC documents of the sender. Some goods — such as chemicals or dangerous goods — need additional declarations like an MSDS. We tell you exactly what is required when we quote.",
+    q: "Which documents are required?",
+    a: "Usually an invoice, a packing list and KYC of the sender. Chemicals and dangerous goods also need an MSDS and a declaration. We confirm the full list with your quote.",
   },
   {
-    q: "Do you provide same-day delivery?",
-    a: "Yes, for urgent documents and parcels on routes where same-day delivery is possible. Contact us with the pickup and delivery locations to confirm.",
+    q: "Do you have same day delivery?",
+    a: "Yes. We deliver urgent documents and parcels in 6-10 hours, PAN India. This service is airport to airport only. The shipment must be booked at the airport three hours before the flight.",
   },
   {
-    q: "How do I get a price for my shipment?",
-    a: "Use the quote form on this page or contact us by phone or WhatsApp. Pricing depends on destination, actual and volumetric weight, service level and the nature of the goods, so we confirm every quotation individually.",
+    q: "How is the price calculated?",
+    a: "By destination, service and weight. We charge on actual weight or volume weight, whichever is higher. Volume weight is length × width × height in cm ÷ 5,000.",
   },
 ];

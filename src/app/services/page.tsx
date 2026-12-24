@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { CorporateCta } from "@/sections/contact/CorporateCta";
 
 export const metadata = pageMetadata(
-  "Logistics Services — Courier, Air & Sea Freight, Road, Rail & Warehousing",
+  "Our Services: Courier, Air and Sea Freight, Road, Rail and Warehousing",
   "International courier, door-to-door delivery, air freight, sea freight, airport-to-airport, import shipments, same-day delivery, road and rail freight, and warehousing from Mumbai.",
   "/services",
 );
@@ -17,25 +17,25 @@ const groupInfo: Record<ServiceGroup, { slug: string; title: string; text: strin
   "International Courier": {
     slug: "courier",
     title: "International courier",
-    text: "Documents and parcels from India to the world, from a single envelope to a multi-box shipment.",
+    text: "Documents and parcels from India to other countries. One envelope or many boxes.",
     img: { src: "/images/courier-hero.webp", w: 883, h: 1048, alt: "Courier holding a parcel" },
   },
   Freight: {
     slug: "freight",
     title: "Air & sea freight",
-    text: "Commercial cargo by air when time matters, and by sea when volume does.",
+    text: "Air for urgent cargo. Sea for heavy cargo.",
     img: { src: "/images/ship.webp", w: 1749, h: 859, alt: "Container ship carrying cargo" },
   },
   Domestic: {
     slug: "domestic",
-    title: "Across India",
-    text: "Same-day delivery, road and rail freight connecting cities, ports and warehouses.",
+    title: "Within India",
+    text: "Same day delivery, road transport and rail transport.",
     img: { src: "/images/rail.webp", w: 1800, h: 826, alt: "Freight train carrying containers" },
   },
   Additional: {
     slug: "additional",
     title: "Imports & storage",
-    text: "Shipments brought into India, and storage while cargo waits for its next move.",
+    text: "We bring shipments into India and store cargo when required.",
     img: { src: "/images/warehouse.webp", w: 1500, h: 1500, alt: "Warehouse with stored cargo" },
   },
 };
@@ -44,10 +44,10 @@ const groupInfo: Record<ServiceGroup, { slug: string; title: string; text: strin
 const matrix: { slug: string; scope: string; size: number; speed: number; bestFor: string }[] = [
   { slug: "international-courier", scope: "International", size: 1, speed: 3, bestFor: "Documents, parcels, samples" },
   { slug: "air-freight", scope: "International", size: 2, speed: 3, bestFor: "Urgent commercial cargo" },
-  { slug: "sea-freight", scope: "International", size: 3, speed: 1, bestFor: "Heavy, high-volume cargo" },
+  { slug: "sea-freight", scope: "International", size: 3, speed: 1, bestFor: "Heavy or large cargo" },
   { slug: "same-day-delivery", scope: "India", size: 1, speed: 3, bestFor: "Urgent documents & parcels" },
   { slug: "road-freight", scope: "India", size: 3, speed: 2, bestFor: "City-to-city cargo" },
-  { slug: "railway-freight", scope: "India", size: 3, speed: 1, bestFor: "Long-haul heavy cargo" },
+  { slug: "railway-freight", scope: "India", size: 3, speed: 1, bestFor: "Heavy cargo, long distance" },
 ];
 
 function Scale({ v, label }: { v: number; label: string }) {
@@ -68,11 +68,10 @@ export default function ServicesPage() {
           <div className="lg:col-span-7">
             <Breadcrumbs items={[{ label: "Services", href: "/services" }]} />
             <h1 className="mt-8 text-[2.2rem] leading-[1.08] font-semibold sm:text-[3.2rem]">
-              From a single envelope to a <span className="text-brand">full container.</span>
+              Our courier and cargo services
             </h1>
             <p className="mt-6 max-w-xl text-[1.06rem] leading-relaxed text-ink-2">
-              Ten logistics services, arranged by one desk in Mumbai. Tell us about the shipment and we choose the mode
-              that fits the cargo, the deadline and the budget.
+              We handle international courier, air and sea freight, imports, delivery within India and storage. Select a service below, or call us if you are not sure.
             </p>
           </div>
           <nav aria-label="Service groups" className="self-end lg:col-span-4 lg:col-start-9">
@@ -148,11 +147,10 @@ export default function ServicesPage() {
         <div className="wrap">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <h2 id="cmp-title" className="text-[1.8rem] leading-tight font-semibold sm:text-[2.3rem] lg:col-span-6">
-              Not sure which mode to choose?
+              Which service should you choose?
             </h2>
             <p className="leading-relaxed text-white/70 lg:col-span-5 lg:col-start-8 lg:self-end">
-              A rough guide to how the main modes compare. Actual transit and cost depend on the route and the cargo —
-              we confirm both when we quote.
+              This table gives a general idea. The actual time and price depend on the route and cargo.
             </p>
           </div>
           <div className="mt-12 overflow-x-auto">
@@ -160,7 +158,7 @@ export default function ServicesPage() {
               <thead>
                 <tr className="border-b border-white/25 text-[0.72rem] tracking-[0.14em] text-white/55 uppercase">
                   <th scope="col" className="py-3 pr-4 font-semibold">Service</th>
-                  <th scope="col" className="py-3 pr-4 font-semibold">Scope</th>
+                  <th scope="col" className="py-3 pr-4 font-semibold">Area</th>
                   <th scope="col" className="py-3 pr-4 font-semibold">Speed</th>
                   <th scope="col" className="py-3 pr-4 font-semibold">Cargo size</th>
                   <th scope="col" className="py-3 font-semibold">Best for</th>
@@ -192,7 +190,7 @@ export default function ServicesPage() {
           </div>
           <div className="mt-10">
             <ButtonLink href="/request-a-quote?service=not-sure" tone="white">
-              Ask us to recommend a mode <ArrowRight width={18} height={18} />
+              Ask us which one to use <ArrowRight width={18} height={18} />
             </ButtonLink>
           </div>
         </div>

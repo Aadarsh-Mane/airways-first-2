@@ -56,7 +56,7 @@ export default async function ArticlePage({ params }: Params) {
             <p className="mt-10 text-[0.75rem] font-semibold tracking-[0.14em] text-brand uppercase">{a.category}</p>
             <h1 className="mt-4 max-w-4xl text-[2.1rem] leading-[1.1] font-semibold sm:text-[3rem]">{a.title}</h1>
             <p className="mt-6 text-[0.88rem] text-ink-3">
-              <time dateTime={a.date}>{fmtDate(a.date)}</time> · {a.minutes} min read · {company.name} logistics desk
+              <time dateTime={a.date}>{fmtDate(a.date)}</time> · {a.minutes} min read · {company.name}
             </p>
           </div>
         </header>
@@ -109,7 +109,7 @@ export default async function ArticlePage({ params }: Params) {
                   ))}
                 </ul>
                 <Link href="/resources" className="mt-4 inline-flex items-center gap-2 text-[0.9rem] font-semibold text-brand hover:text-brand-dark">
-                  Shipping resources <ArrowRight width={16} height={16} />
+                  Shipping help <ArrowRight width={16} height={16} />
                 </Link>
               </div>
             </div>

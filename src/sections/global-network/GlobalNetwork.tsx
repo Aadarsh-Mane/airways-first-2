@@ -13,16 +13,15 @@ export function GlobalNetwork() {
         <div className="reveal grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
             <SectionLabel index="04" light>
-              Global Network
+              Countries
             </SectionLabel>
             <h2 id="network-title" className="mt-5 text-[1.9rem] leading-tight font-semibold sm:text-[2.5rem]">
-              Shipping Connections Across the World.
+              Countries we ship to
             </h2>
           </div>
           <div className="lg:col-span-6 lg:self-end">
             <p className="leading-relaxed text-white/70">
-              Exports from India to every major trade region, and import shipments brought in from{" "}
-              {company.importCountries} countries. Below are the destinations our customers ship to most often.
+              We export from India to most countries and bring imports from {company.importCountries} countries. The map shows where our customers send most often.
             </p>
           </div>
         </div>
@@ -70,7 +69,7 @@ export function GlobalNetwork() {
             </span>
           </div>
           <figcaption className="mt-4 text-[0.78rem] text-white/45">
-            Map shows frequently served destinations. Contact us for any country not listed.
+            Your country is not on the map? Call us and we will check.
           </figcaption>
         </figure>
 
@@ -95,13 +94,13 @@ export function GlobalNetwork() {
 
         <div className="mt-12 flex flex-col gap-4 rounded-[var(--radius-panel)] bg-charcoal-2 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
           <p className="font-display text-[1.1rem] font-medium">
-            Shipping somewhere else? <span className="text-white/60">We ship to most countries worldwide.</span>
+            Sending to another country? <span className="text-white/60">We cover most countries.</span>
           </p>
           <Link
             href="#quote"
             className="inline-flex shrink-0 items-center gap-2 font-semibold text-white hover:text-white/80"
           >
-            Check your destination <ArrowRight width={18} height={18} className="text-brand" />
+            Check your country <ArrowRight width={18} height={18} className="text-brand" />
           </Link>
         </div>
       </div>

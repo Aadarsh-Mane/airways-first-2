@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SectionLabel } from "@/components/ui/Button";
 import { ArrowRight, Check } from "@/components/ui/icons";
+import { expressRate } from "@/data/express-rate";
 
 function MoreLink({ href, children, light = false }: { href: string; children: React.ReactNode; light?: boolean }) {
   return (
@@ -22,14 +23,13 @@ export function DomesticNetwork() {
       <div className="wrap">
         <div className="reveal grid grid-cols-1 gap-6 border-t border-line pt-20 lg:grid-cols-12 lg:gap-10 lg:pt-28">
           <div className="lg:col-span-7">
-            <SectionLabel index="03">Across India</SectionLabel>
+            <SectionLabel index="03">Domestic</SectionLabel>
             <h2 id="domestic-title" className="mt-5 text-[1.9rem] leading-tight font-semibold sm:text-[2.5rem]">
-              Road, rail and same‑day delivery across India.
+              Delivery within India
             </h2>
           </div>
           <p className="leading-relaxed text-ink-2 lg:col-span-5 lg:self-end">
-            Domestic services connect factories, warehouses, airports and ports — and carry international shipments
-            the last mile to their destination within India.
+            We move cargo between Indian cities by road, rail and air. We also carry export cargo to the port or airport and deliver imports to your address.
           </p>
         </div>
 
@@ -49,9 +49,9 @@ export function DomesticNetwork() {
             <div className="grid gap-4 border-t border-charcoal/10 p-6 sm:grid-cols-[1fr_auto] sm:items-end sm:p-8">
               <div>
                 <p className="text-[0.75rem] font-semibold tracking-[0.12em] text-brand uppercase">Road Freight</p>
-                <h3 className="mt-2 font-display text-[1.35rem] font-semibold">City-to-city cargo by road</h3>
+                <h3 className="mt-2 font-display text-[1.35rem] font-semibold">Cargo by truck</h3>
                 <p className="mt-2 max-w-md text-[0.93rem] leading-relaxed text-ink-2">
-                  Cargo moved by road between industrial areas, warehouses and customers across India.
+                  Between cities, factories, warehouses and ports across India.
                 </p>
               </div>
               <MoreLink href="/services/road-freight">Road Freight</MoreLink>
@@ -62,9 +62,9 @@ export function DomesticNetwork() {
           <article className="reveal grid grid-cols-1 overflow-hidden rounded-[var(--radius-panel)] bg-mist sm:grid-cols-[1fr_1.1fr] lg:col-span-5">
             <div className="order-2 p-6 sm:order-1 sm:p-7">
               <p className="text-[0.75rem] font-semibold tracking-[0.12em] text-brand uppercase">Railway Freight</p>
-              <h3 className="mt-2 font-display text-[1.2rem] font-semibold">Long-haul by rail</h3>
+              <h3 className="mt-2 font-display text-[1.2rem] font-semibold">Cargo by train</h3>
               <p className="mt-2 text-[0.9rem] leading-relaxed text-ink-2">
-                Cost-efficient transportation for longer domestic routes.
+                Costs less for heavy cargo over long distances.
               </p>
               <div className="mt-4">
                 <MoreLink href="/services/railway-freight">Railway Freight</MoreLink>
@@ -86,12 +86,11 @@ export function DomesticNetwork() {
             <div>
               <p className="text-[0.75rem] font-semibold tracking-[0.12em] text-white/60 uppercase">Pan India</p>
               <h3 className="mt-2 font-display text-[1.6rem] leading-tight font-semibold">
-                Same-Day <span className="text-brand">Delivery</span>
+                Same Day Delivery
               </h3>
             </div>
             <p className="mt-4 max-w-sm text-[0.92rem] leading-relaxed text-white/75">
-              Urgent documents and parcels collected and delivered within the same day, on routes where it is
-              possible.
+              Urgent documents and parcels in 6-10 hours, airport to airport only. From {expressRate.price} + GST for 1 kg.
             </p>
             <div className="mt-5">
               <MoreLink href="/services/same-day-delivery" light>
@@ -115,21 +114,20 @@ export function DomesticNetwork() {
           <div className="p-6 sm:p-10 lg:col-span-7">
             <p className="text-[0.75rem] font-semibold tracking-[0.12em] text-brand uppercase">Warehousing</p>
             <h3 className="mt-2 font-display text-[1.6rem] leading-tight font-semibold">
-              Storage that keeps your supply chain moving.
+              Storage for your cargo
             </h3>
             <p className="mt-3 max-w-xl leading-relaxed text-ink-2">
-              Secure space for cargo awaiting export, consolidation, customs clearance or onward delivery — so stock is
-              ready when the next leg is booked.
+              Keep your goods with us before export, after import or until you need delivery. We arrange the transport when you are ready.
             </p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-              {["Short & long-term storage", "Consolidation before dispatch", "Onward domestic delivery"].map((t) => (
+              {["Short and long period storage", "Combine goods before dispatch", "Delivery within India"].map((t) => (
                 <li key={t} className="flex items-start gap-2.5 text-[0.92rem] font-medium text-charcoal">
                   <Check width={18} height={18} className="mt-0.5 shrink-0 text-brand" /> {t}
                 </li>
               ))}
             </ul>
             <div className="mt-7">
-              <MoreLink href="/services/warehousing">Explore Warehousing</MoreLink>
+              <MoreLink href="/services/warehousing">Warehousing details</MoreLink>
             </div>
           </div>
         </article>

@@ -35,7 +35,7 @@ export function ShipmentConsole() {
     if (!data.destination) next.destination = "Choose a destination country.";
     const w = Number(data.weight);
     if (!data.weight || Number.isNaN(w) || w <= 0) next.weight = "Enter the weight in kg.";
-    else if (w > 100000) next.weight = "For cargo above 100 tonnes, contact our team.";
+    else if (w > 100000) next.weight = "For cargo above 100 tonnes, please call us.";
     const m = mobileError(data.mobile);
     if (m) next.mobile = m;
     setErrors(next);
@@ -228,8 +228,7 @@ export function ShipmentConsole() {
               </button>
             </div>
             <p className="mt-4 text-[0.8rem] text-ink-3">
-              <span className="text-brand">*</span> Mobile number is required so our team can call you with the
-              quote. Prices depend on actual and volumetric weight, service level and contents.
+              <span className="text-brand">*</span> Mobile number is required so that we can call you with the price. Actual or volume weight, whichever is higher, is charged.
             </p>
           </form>
         ) : (
@@ -239,11 +238,9 @@ export function ShipmentConsole() {
                 <Check width={20} height={20} />
               </span>
               <div>
-                <p className="font-display text-lg font-semibold text-charcoal">Enquiry received — we&apos;ll call you</p>
+                <p className="font-display text-lg font-semibold text-charcoal">Enquiry received. We will call you.</p>
                 <p className="mt-1 text-[0.92rem] text-ink-2">
-                  {submitted.type} · {submitted.origin} → {submitted.destination} · {submitted.weight} kg. Our team will
-                  call you on <strong className="text-charcoal">{submitted.mobile}</strong> with the price, service and
-                  transit time. For a faster reply, send the details on WhatsApp too.
+                  {submitted.type} · {submitted.origin} → {submitted.destination} · {submitted.weight} kg. We will call you on <strong className="text-charcoal">{submitted.mobile}</strong> with the price and delivery time. For a faster reply, send the details on WhatsApp also.
                 </p>
                 <button
                   type="button"
@@ -265,7 +262,7 @@ export function ShipmentConsole() {
               </a>
               <a
                 href={`mailto:${company.email}?subject=${encodeURIComponent(
-                  `Quotation request — ${submitted.destination}`,
+                  `Quotation request: ${submitted.destination}`,
                 )}&body=${encodeURIComponent(summary)}`}
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-[7px] border border-charcoal/25 px-6 font-semibold text-charcoal hover:border-charcoal"
               >
@@ -313,7 +310,7 @@ export function ShipmentConsole() {
           </button>
         </form>
         <p className="mt-4 text-[0.8rem] text-ink-3">
-          Your AWB number is on the booking receipt we share at the time of pickup.
+          Your AWB number is on the booking receipt.
         </p>
       </div>
     </div>

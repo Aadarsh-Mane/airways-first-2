@@ -4,15 +4,15 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRight, Pin } from "@/components/ui/icons";
 import { COUNTRY_COUNT } from "@/data/countries";
-import { company, differentiators, offices } from "@/data/site";
+import { company, offices, yearsInBusiness } from "@/data/site";
 import { legalEntity } from "@/data/legal";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { CorporateCta } from "@/sections/contact/CorporateCta";
 import { ShippingProcess } from "@/sections/process/ShippingProcess";
 
 export const metadata = pageMetadata(
-  "About Us — International Courier & Freight Forwarding, Mumbai",
-  "AIRWAYS FIRST is a Mumbai-based international courier and freight-forwarding company arranging courier, air, sea, road and rail logistics from offices in Andheri East and Dombivli.",
+  `About Us, ${yearsInBusiness} Years in International Courier and Cargo`,
+  "Airways International Private Limited started in 2000 as Airways Logistics. International courier, air and sea freight, road, rail, import, export and same day delivery from Mumbai.",
   "/about-us",
 );
 
@@ -25,10 +25,33 @@ const lineup = [
   { src: "/images/rail.webp", w: 1800, h: 826, label: "Rail", href: "/services/railway-freight", width: "w-[21%]" },
 ];
 
-/*
- * Company history: the previous website mentions logistics services since 2001.
- * Add a "Since …" line here only after the client confirms it for the new brand.
- */
+// Company history and services below were supplied by the client on 24 Dec 2026.
+const whatWeDo = [
+  { title: "International courier and express", href: "/services/international-courier" },
+  { title: "Air freight and sea freight", href: "/services/air-freight" },
+  { title: "Road and rail transport", href: "/services/road-freight" },
+  { title: "Import and export", href: "/services/import-shipment" },
+  { title: "Same day delivery, PAN India", note: "6-10 hours, airport to airport", href: "/services/same-day-delivery" },
+];
+
+const speciality = [
+  {
+    title: "Airport to airport express",
+    text: "Delivery in 6-10 hours on selected routes. This depends on flight availability and operational conditions.",
+  },
+  {
+    title: "Urgent and critical shipments",
+    text: "We take special care of urgent parcels, documents and shipments that have a fixed time.",
+  },
+  {
+    title: "All major Indian airports",
+    text: "Fast and reliable service between the major airports in India.",
+  },
+  {
+    title: "Service as per your need",
+    text: "We work with companies, exporters and individuals, and plan the shipment as per their requirement.",
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -38,13 +61,12 @@ export default function AboutPage() {
           <Breadcrumbs items={[{ label: "About Us", href: "/about-us" }]} />
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
             <h1 className="text-[2.3rem] leading-[1.06] font-semibold sm:text-[3.6rem] lg:col-span-9">
-              We move documents, parcels and cargo between <span className="text-brand">India and the world.</span>
+              {yearsInBusiness} years of experience in international courier and cargo
             </h1>
           </div>
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
             <p className="max-w-xl text-[1.08rem] leading-relaxed text-ink-2 lg:col-span-6">
-              {company.name} is an international courier and freight-forwarding company based in Mumbai. We arrange
-              the movement of shipments by air, sea, road and rail — and handle the paperwork that goes with them.
+              We started in {company.foundedYear} as Airways Logistics. In 2024 we became Airways International Private Limited. We send courier and cargo from India to countries all over the world.
             </p>
             <p className="max-w-md text-[0.95rem] leading-relaxed text-ink-2 lg:col-span-5 lg:col-start-8">
               {legalEntity.brand} is a brand owned and operated by{" "}
@@ -59,7 +81,7 @@ export default function AboutPage() {
 
         {/* Fleet line-up */}
         <div className="wrap mt-14 lg:mt-20">
-          <ul className="flex items-end justify-between gap-3 sm:gap-6" aria-label="Transport modes we arrange">
+          <ul className="flex items-end justify-between gap-3 sm:gap-6" aria-label="Our services">
             {lineup.map((m) => (
               <li key={m.label} className={m.width}>
                 <Link href={m.href} className="group block">
@@ -86,7 +108,7 @@ export default function AboutPage() {
             <dl className="grid grid-cols-2 gap-px border-t border-line-dark bg-line-dark lg:grid-cols-4">
               {[
                 ["Offices", offices.map((o) => o.city).join(" · ")],
-                ["Destinations", `${COUNTRY_COUNT} countries`],
+                ["We ship to", `${COUNTRY_COUNT} countries`],
                 ["Imports from", `${company.importCountries} countries`],
                 ["Office hours", company.hours],
               ].map(([k, v]) => (
@@ -100,52 +122,74 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* What we do */}
-      <section className="bg-mist py-20 lg:py-28" aria-labelledby="what-title">
-        <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
-            <p className="text-[0.75rem] font-semibold tracking-[0.14em] text-brand uppercase">What we do</p>
-            <h2 id="what-title" className="mt-3 text-[1.8rem] leading-tight font-semibold sm:text-[2.4rem]">
-              One desk for every way a shipment can travel.
-            </h2>
-          </div>
-          <div className="space-y-5 text-[1.03rem] leading-relaxed text-ink-2 lg:col-span-6 lg:col-start-7">
-            <p>
-              Customers come to us with very different shipments: a student&apos;s documents for a university abroad, a
-              carton of samples for a buyer in Europe, a pallet of spare parts that has to reach a plant overseas by
-              Friday, a container of engineering goods leaving from an Indian port.
-            </p>
-            <p>
-              What they have in common is that someone needs to choose the right mode, prepare the paperwork and stay
-              with the shipment until it arrives. That is the job we do — international courier, air freight, sea
-              freight and airport-to-airport cargo, import shipments into India, and road, rail and same-day transport
-              within the country, with warehousing in between.
-            </p>
-            <p>
-              Because every mode is arranged by the same team, the recommendation is based on your cargo and your
-              deadline, not on the one service we happen to sell.
-            </p>
-            <Link href="/services" className="inline-flex items-center gap-2 font-semibold text-brand hover:text-brand-dark">
-              See all ten services <ArrowRight width={18} height={18} />
-            </Link>
-          </div>
+      {/* History */}
+      <section className="bg-white py-16 lg:py-24" aria-labelledby="history-title">
+        <div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <h2 id="history-title" className="text-[1.8rem] leading-tight font-semibold sm:text-[2.4rem] lg:col-span-4">
+            Our company
+          </h2>
+          <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-0 lg:col-span-8">
+            <li className="border-t-[3px] border-charcoal pt-5 sm:pr-8">
+              <p className="font-display text-[2.4rem] leading-none font-semibold text-charcoal tabular-nums">{company.foundedYear}</p>
+              <p className="mt-4 font-display text-[1.15rem] font-semibold">Airways Logistics</p>
+              <p className="mt-2 leading-relaxed text-ink-2">We started the business under this name.</p>
+            </li>
+            <li className="border-t-[3px] border-brand pt-5 sm:pl-8">
+              <p className="font-display text-[2.4rem] leading-none font-semibold text-brand tabular-nums">2024</p>
+              <p className="mt-4 font-display text-[1.15rem] font-semibold">{legalEntity.name}</p>
+              <p className="mt-2 leading-relaxed text-ink-2">
+                We registered as a private limited company. {legalEntity.brand} is our brand.
+              </p>
+            </li>
+          </ol>
         </div>
       </section>
 
-      {/* How we work */}
-      <section className="bg-white py-20 lg:py-28" aria-labelledby="how-title">
-        <div className="wrap">
-          <h2 id="how-title" className="max-w-2xl text-[1.8rem] leading-tight font-semibold sm:text-[2.4rem]">
-            How we work with customers
-          </h2>
-          <ul className="mt-14 grid grid-cols-1 gap-x-12 md:grid-cols-2">
-            {differentiators.map((d) => (
-              <li key={d.title} className="grid grid-cols-1 gap-2 border-t border-line py-7 sm:grid-cols-[14rem_1fr] sm:gap-8">
-                <h3 className="font-display text-[1.08rem] font-semibold text-charcoal">{d.title}</h3>
-                <p className="text-[0.95rem] leading-relaxed text-ink-2">{d.text}</p>
+      {/* What we do */}
+      <section className="bg-mist py-16 lg:py-24" aria-labelledby="what-title">
+        <div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 id="what-title" className="text-[1.8rem] leading-tight font-semibold sm:text-[2.4rem]">
+              What we do
+            </h2>
+            <p className="mt-4 max-w-sm leading-relaxed text-ink-2">
+              With {yearsInBusiness} years of experience, we provide reliable courier and cargo service from India to other
+              countries.
+            </p>
+          </div>
+          <ul className="border-t-2 border-charcoal lg:col-span-8">
+            {whatWeDo.map((w) => (
+              <li key={w.title} className="border-b border-charcoal/15">
+                <Link href={w.href} className="group flex items-center justify-between gap-6 py-5">
+                  <span>
+                    <span className="block font-display text-[1.15rem] font-semibold group-hover:text-brand sm:text-[1.3rem]">{w.title}</span>
+                    {w.note && <span className="mt-1 block text-ink-2">{w.note}</span>}
+                  </span>
+                  <ArrowRight width={20} height={20} className="shrink-0 text-ink-3 group-hover:text-brand" />
+                </Link>
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Speciality */}
+      <section className="bg-charcoal py-16 text-white lg:py-24" aria-labelledby="special-title">
+        <div className="wrap">
+          <h2 id="special-title" className="text-[1.8rem] leading-tight font-semibold sm:text-[2.4rem]">
+            Our speciality
+          </h2>
+          <ul className="mt-10 grid grid-cols-1 gap-x-12 md:grid-cols-2">
+            {speciality.map((d) => (
+              <li key={d.title} className="border-t border-white/25 py-7">
+                <h3 className="font-display text-[1.2rem] font-semibold">{d.title}</h3>
+                <p className="mt-2 max-w-md leading-relaxed text-white/75">{d.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 border-t border-white/25 pt-8 font-display text-[1.15rem] font-medium">
+            {legalEntity.name}, Connecting India to the World Since {company.foundedYear}.
+          </p>
         </div>
       </section>
 
@@ -158,9 +202,9 @@ export default function AboutPage() {
         <div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="o-title" className="text-[1.8rem] leading-tight font-semibold sm:text-[2.3rem]">
-              Where to find us
+              Our offices
             </h2>
-            <p className="mt-4 leading-relaxed text-ink-2">Two offices in the Mumbai region, both open {company.hours}.</p>
+            <p className="mt-4 leading-relaxed text-ink-2">We have two offices, in Andheri East and Dombivli East. Both are open {company.hours}.</p>
             <ButtonLink href="/contact-us" tone="outline" className="mt-7">
               Contact &amp; directions
             </ButtonLink>

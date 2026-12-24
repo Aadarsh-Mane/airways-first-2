@@ -46,7 +46,7 @@ export function LogoLockup({ variant = "default", className = "" }: { variant?: 
 
 export function Logo({ variant = "default", className = "" }: { variant?: Variant; className?: string }) {
   return (
-    <Link href="/" className={`inline-flex shrink-0 items-center ${className}`} aria-label="AIRWAYS FIRST — Home">
+    <Link href="/" className={`inline-flex shrink-0 items-center ${className}`} aria-label="AIRWAYS FIRST, Home">
       <LogoLockup variant={variant} className={variant === "on-dark" ? "h-14" : "h-12 lg:h-[54px]"} />
     </Link>
   );

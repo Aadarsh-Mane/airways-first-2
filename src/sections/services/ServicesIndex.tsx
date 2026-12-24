@@ -9,13 +9,12 @@ export function ServicesIndex() {
       <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <SectionLabel>Services</SectionLabel>
+            <SectionLabel>What we do</SectionLabel>
             <h2 id="services-title" className="mt-5 text-[1.9rem] leading-tight font-semibold sm:text-[2.5rem]">
-              Logistics Solutions Across Every Mile.
+              Our services
             </h2>
             <p className="mt-5 max-w-sm leading-relaxed text-ink-2">
-              Ten services, one point of contact. Choose a service below, or tell us about the shipment and we will
-              recommend the right one.
+              Select a service to see the details. If you are not sure which one you need, call us or send the shipment details.
             </p>
             <ButtonLink href="#quote" tone="primary" className="mt-8">
               Request a quote <ArrowRight width={18} height={18} />

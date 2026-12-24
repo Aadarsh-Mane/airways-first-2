@@ -11,10 +11,10 @@ const MAX_MS = 4000; // never hold the visitor longer than this
 const KEY = "af-splash-seen";
 
 function stage(p: number) {
-  if (p < 34) return "Labelling";
-  if (p < 68) return "Loading";
-  if (p < 100) return "Departing";
-  return "Cleared";
+  if (p < 34) return "Loading";
+  
+  if (p < 100) return "Loading";
+  return "Ready";
 }
 
 /**

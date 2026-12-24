@@ -7,7 +7,7 @@ import { whatsappLink } from "@/lib/constants/navigation";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata(
-  "International Shipping Documents — Invoice, Packing List, KYC, MSDS",
+  "Shipping Documents: Invoice, Packing List, KYC, MSDS",
   "The documents needed for international courier and cargo from India: commercial and proforma invoice, packing list, KYC, import booking form, MSDS, Non-DG and DG declarations.",
   "/documents",
 );
@@ -22,8 +22,7 @@ export default function DocumentsPage() {
             <Breadcrumbs items={[{ label: "Resources", href: "/resources" }, { label: "Documents", href: "/documents" }]} />
             <h1 className="mt-8 text-[2.1rem] leading-[1.1] font-semibold sm:text-[3rem]">Shipping documents</h1>
             <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-ink-2">
-              The paperwork that travels with international shipments, what each document is for, and when you need
-              it. We confirm the exact set for your shipment when we quote.
+              This is the list of documents used for international shipments and when you need each one. We confirm the exact list for your shipment with the quote.
             </p>
           </div>
           <nav aria-label="Document groups" className="self-end lg:col-span-4 lg:col-start-9">
@@ -102,8 +101,7 @@ export default function DocumentsPage() {
           <div>
             <h2 className="font-display text-[1.3rem] font-semibold">Not sure which documents your shipment needs?</h2>
             <p className="mt-2 max-w-2xl text-ink-2">
-              Tell us what you are sending and where. We list every document required with your quotation and check
-              them before the shipment leaves.
+              Tell us what you are sending and where. We will send you the list with the quote.
             </p>
           </div>
           <Link href="/request-a-quote" className="inline-flex h-12 items-center gap-2 rounded-[7px] bg-brand px-6 font-semibold text-white hover:bg-brand-dark">

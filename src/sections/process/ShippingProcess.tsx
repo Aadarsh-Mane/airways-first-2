@@ -6,9 +6,9 @@ export function ShippingProcess() {
     <section aria-labelledby="process-title" className="bg-white py-20 lg:py-28">
       <div className="wrap">
         <div className="reveal max-w-2xl">
-          <SectionLabel>How it works</SectionLabel>
+          <SectionLabel>Booking</SectionLabel>
           <h2 id="process-title" className="mt-5 text-[1.9rem] leading-tight font-semibold sm:text-[2.5rem]">
-            From enquiry to delivery in five steps.
+            How to book a shipment
           </h2>
         </div>
 

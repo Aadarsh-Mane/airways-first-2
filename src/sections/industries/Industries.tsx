@@ -11,12 +11,11 @@ export function Industries() {
           <div className="lg:col-span-6">
             <SectionLabel>Industries &amp; Cargo</SectionLabel>
             <h2 id="industries-title" className="mt-5 text-[1.9rem] leading-tight font-semibold sm:text-[2.5rem]">
-              Cargo we move for Indian industry.
+              Types of cargo we handle
             </h2>
           </div>
           <p className="leading-relaxed text-ink-2 lg:col-span-5 lg:col-start-8 lg:self-end">
-            Every category comes with its own packaging, documentation and carrier rules. We plan the shipment around
-            them before it is booked.
+            Each type of cargo needs different packing and documents. We tell you what is needed before you book.
           </p>
         </div>
 
@@ -32,13 +31,13 @@ export function Industries() {
           <li className="border-r border-b border-line bg-brand p-6 text-white sm:p-8">
             <p className="text-[0.75rem] font-semibold text-white/70">Other cargo</p>
             <h3 className="mt-6 font-display text-[1.2rem] font-semibold sm:mt-10">
-              Don&apos;t see your cargo listed?
+              Your cargo is not in the list?
             </h3>
             <Link
               href="#quote"
               className="mt-3 inline-flex items-center gap-2 text-[0.92rem] font-semibold hover:text-white/80"
             >
-              Ask our team <ArrowRight width={17} height={17} />
+              Ask us <ArrowRight width={17} height={17} />
             </Link>
           </li>
         </ul>

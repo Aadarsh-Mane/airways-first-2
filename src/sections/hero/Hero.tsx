@@ -16,7 +16,7 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative bg-white">
       <h1 id="hero-title" className="sr-only">
-        AIRWAYS FIRST — International Courier, Air &amp; Sea Freight and Same-Day Delivery from India
+        AIRWAYS FIRST: International Courier, Air and Sea Freight and Same Day Delivery from India
       </h1>
 
       <HeroCarousel slides={slides} interval={6000} />

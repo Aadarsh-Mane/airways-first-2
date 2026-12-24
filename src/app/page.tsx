@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/sections/hero/Hero";
+import { UrgentShipmentBand } from "@/sections/express/ExpressRate";
 import { Destinations } from "@/sections/destinations/Destinations";
 import { CompanyProfile } from "@/sections/about/CompanyProfile";
 import { ServicesIndex } from "@/sections/services/ServicesIndex";
@@ -16,13 +17,13 @@ import { CorporateCta } from "@/sections/contact/CorporateCta";
 import { faqJsonLd, jsonLdScript, organizationJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = {
-  title: { absolute: "International Courier & Freight Forwarding from India | AIRWAYS FIRST" },
+  title: { absolute: "International Courier and Cargo Services from India | AIRWAYS FIRST" },
   description:
-    "International courier, air freight, sea freight, import shipments and domestic logistics from Mumbai. Door-to-door delivery to the USA, UK, Canada, UAE and worldwide. Get a quote today.",
+    "International courier, air freight, sea freight, imports and same day delivery within India. Offices in Mumbai and Dombivli. In business since 2000.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "AIRWAYS FIRST — International Courier & Freight Forwarding",
-    description: "Air, sea, road and rail logistics from Mumbai to the world.",
+    title: "AIRWAYS FIRST | International Courier and Cargo",
+    description: "Courier, air, sea, road and rail services from Mumbai. In business since 2000.",
     url: "/",
   },
 };
@@ -33,6 +34,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(organizationJsonLd())} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd())} />
       <Hero />
+      <UrgentShipmentBand />
       <Destinations />
       <CompanyProfile />
       <ServicesIndex />

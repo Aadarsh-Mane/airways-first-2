@@ -11,7 +11,7 @@ import { CountryDirectory } from "@/sections/countries/CountryDirectory";
 
 export const metadata = pageMetadata(
   `International Courier to ${COUNTRY_COUNT} Countries from India`,
-  `Courier, air freight and sea freight from India to ${COUNTRY_COUNT} countries — USA, UK, Canada, UAE, Australia, Europe, Africa and more. Search every destination and request a quote.`,
+  `Courier, air freight and sea freight from India to ${COUNTRY_COUNT} countries:  USA, UK, Canada, UAE, Australia, Europe, Africa and more. Find your country and get a quote.`,
   "/countries",
 );
 
@@ -28,15 +28,14 @@ export default function CountriesPage() {
           <div className="lg:col-span-7">
             <Breadcrumbs light items={[{ label: "Countries", href: "/countries" }]} />
             <h1 className="mt-10 text-[2.2rem] leading-[1.08] font-semibold sm:text-[3.1rem]">
-              Shipping from India to {COUNTRY_COUNT} countries.
+              We ship from India to {COUNTRY_COUNT} countries
             </h1>
             <p className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-white/70">
-              Find your destination below, open a country guide, or go straight to a quotation. Every route is
-              confirmed with the carrier, the goods and current regulations before you book.
+              Find your country below and ask for a price. We confirm the service and rules for your goods before you book.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <ButtonLink href="#directory">
-                Find your destination <ArrowRight width={18} height={18} className="rotate-90" />
+                Find your country <ArrowRight width={18} height={18} className="rotate-90" />
               </ButtonLink>
               <ButtonLink href="/request-a-quote" tone="outline-light">
                 Get a quote
@@ -58,7 +57,7 @@ export default function CountriesPage() {
                 <span className="pb-2 text-[0.95rem] leading-snug text-white/70">
                   countries
                   <br />
-                  on our list
+                  from India
                 </span>
               </p>
               <dl className="mt-6 grid grid-cols-4 border-t border-white/10 pt-4 text-center">
@@ -81,11 +80,10 @@ export default function CountriesPage() {
         <div className="wrap">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <h2 id="guides-title" className="text-[1.8rem] leading-tight font-semibold sm:text-[2.3rem] lg:col-span-6">
-              Destination guides
+              Country details
             </h2>
             <p className="leading-relaxed text-ink-2 lg:col-span-5 lg:col-start-8 lg:self-end">
-              The countries our customers ship to most, with notes on customs, duties and the items to check before you
-              pack.
+              Our customers send most to these countries. See customs rules, duty and items to check before packing.
             </p>
           </div>
           <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-4">
@@ -112,15 +110,13 @@ export default function CountriesPage() {
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-4 pt-16 pb-8">
             <h2 id="dir-title" className="text-[1.8rem] leading-tight font-semibold sm:text-[2.3rem]">
-              Every destination, A–Z
+              All countries, A to Z
             </h2>
-            <p className="max-w-md text-[0.92rem] text-ink-2">Select a country to request a quote for it.</p>
+            <p className="max-w-md text-[0.92rem] text-ink-2">Select a country to get a quote.</p>
           </div>
           <CountryDirectory guides={guides} />
           <p className="mt-10 max-w-3xl border-t border-line pt-6 text-[0.82rem] leading-relaxed text-ink-3">
-            Service to every destination is subject to carrier availability, the nature of the goods, and international
-            sanctions and import restrictions in force at the time of shipping. Our team confirms what is possible
-            before you book.
+            Service depends on carrier availability, type of goods, and the sanctions and import rules at the time of shipping. We confirm before you book.
           </p>
         </div>
       </section>
@@ -129,9 +125,9 @@ export default function CountriesPage() {
       <section className="bg-brand text-white">
         <div className="wrap grid grid-cols-1 items-center gap-8 py-14 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <p className="eyebrow text-white/75">Inbound</p>
+            <p className="eyebrow text-white/75">Imports</p>
             <h2 className="mt-3 text-[1.7rem] leading-tight font-semibold sm:text-[2.2rem]">
-              Importing into India? We bring shipments in from {company.importCountries} countries.
+              We also bring imports into India from {company.importCountries} countries
             </h2>
           </div>
           <div className="lg:col-span-4 lg:text-right">

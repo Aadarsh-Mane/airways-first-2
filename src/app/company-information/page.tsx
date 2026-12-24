@@ -7,7 +7,7 @@ import { legalDocuments, legalEntity, ownershipLine } from "@/data/legal";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata(
-  "Company Information — Airways International Private Limited",
+  "Company Information, Airways International Private Limited",
   `${ownershipLine} Registered company details, CIN, GSTIN, registered office and registration certificates.`,
   "/company-information",
 );
@@ -78,13 +78,12 @@ export default function CompanyInformationPage() {
                 <p className="text-[0.72rem] font-semibold tracking-[0.14em] text-brand uppercase">Brand · owned and operated</p>
                 <p className="mt-1 font-display text-[1.3rem] font-semibold">{legalEntity.brand}</p>
                 <p className="mt-1 text-[0.93rem] text-ink-2">
-                  International courier, freight forwarding and domestic logistics services.
+                  International courier, cargo and domestic transport services.
                 </p>
               </li>
             </ol>
             <p className="mt-10 max-w-2xl leading-relaxed text-ink-2">
-              The {legalEntity.brand} name, the AF monogram and logo, this website and all of its content — text,
-              photographs, graphics and design — are the property of {legalEntity.name}. Apart from the limited
+              The {legalEntity.brand} name, the AF monogram and logo, this website and all of its content (text, photographs, graphics and design) are the property of {legalEntity.name}. Apart from the limited
               non-commercial use allowed in our{" "}
               <Link href="/terms-and-conditions#copyright" className="underline underline-offset-2 hover:text-charcoal">
                 terms

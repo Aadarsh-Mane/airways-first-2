@@ -15,50 +15,49 @@ export type Article = {
 export const articles: Article[] = [
   {
     slug: "air-freight-vs-sea-freight",
-    title: "Air freight vs sea freight: how to choose for your cargo",
-    description:
-      "Cost, speed, cargo size and risk — a practical comparison of air and sea freight for exporters and importers in India.",
+    title: "Air freight or sea freight: which one should you use?",
+    description: "How to choose between air and sea for your export or import cargo, based on time, weight, value and type of goods.",
     category: "Freight",
     date: "2026-12-21",
-    minutes: 6,
+    minutes: 3,
     intro:
-      "Most commercial shipments leaving India could travel either by air or by sea. The right choice is rarely about which mode is “better” — it comes down to how heavy the cargo is, how quickly it has to arrive, and what a delay would cost you.",
+      "Customers ask us this question often. The answer depends on how heavy the cargo is, when it must reach and what kind of goods you are sending.",
     sections: [
       {
-        h: "Start with the deadline",
+        h: "Check the delivery date first",
         p: [
-          "Air freight moves cargo between airports in days. Sea freight moves it between ports in weeks, and the sailing schedule, port handling and inland transport all add time at each end.",
-          "If a late shipment means a stopped production line, a missed launch or a cancelled order, the higher air freight cost is often the cheaper outcome. If the cargo is replenishment stock planned months ahead, paying for speed you don't need rarely makes sense.",
+          "Air freight takes days. Sea freight takes weeks, and you also have to add time for the port and for transport at both ends.",
+          "If a delay will stop your production or cancel an order, use air. If you are sending regular stock and have time, sea will save you money.",
         ],
       },
       {
-        h: "Then look at weight and volume",
+        h: "Then check weight and size",
         p: [
-          "Air freight is charged on chargeable weight: the higher of the actual weight and the volumetric weight (length × width × height in cm ÷ 6,000). Light but bulky cargo gets expensive quickly.",
-          "Sea freight is charged on volume (cubic metres) or by the container. As cargo gets heavier and larger, the cost per kilo by sea falls far below air.",
+          "For air, we charge on actual weight or volume weight, whichever is higher. Volume weight is length × width × height in cm ÷ 5,000. A big but light box can therefore cost more than you expect.",
+          "Sea freight becomes much cheaper per kilo when the cargo is heavy or large.",
         ],
         list: [
-          "Small, light, high-value consignments usually suit air.",
-          "Heavy, bulky or palletised cargo usually suits sea.",
-          "In between, compare both — the answer depends on the route.",
+          "Small, light and costly goods: air.",
+          "Heavy goods or full pallets: sea.",
+          "If you are not sure, ask for both prices.",
         ],
       },
       {
-        h: "Consider the value of the goods",
+        h: "Think about the value of the goods",
         p: [
-          "High-value goods tie up working capital while they are in transit. Moving them by air shortens that period, which can offset part of the freight cost. Lower-value bulk goods rarely justify the premium.",
+          "When costly goods are at sea for weeks, your money is stuck for that time. Air reduces this period. For low value goods in bulk, air is usually too expensive.",
         ],
       },
       {
-        h: "Check the cargo's restrictions",
+        h: "Some goods cannot go by air",
         p: [
-          "Some goods are restricted in the air. Many chemicals, lithium batteries, aerosols and other dangerous goods face tighter limits on aircraft than on ships, and some cannot fly at all. Share the MSDS before deciding on a mode.",
+          "Many chemicals, lithium batteries and aerosols have strict limits on aircraft, and some are not allowed at all. Send us the MSDS before you decide.",
         ],
       },
       {
-        h: "You don't have to choose blind",
+        h: "Ask us for a price",
         p: [
-          "When you request a quotation with the weight, dimensions, cargo type and deadline, we compare the realistic options for your route and explain the trade-off before you book.",
+          "Send us the weight, box size, type of goods and delivery date. We will give you the options for your route.",
         ],
       },
     ],
@@ -66,49 +65,48 @@ export const articles: Article[] = [
   },
   {
     slug: "international-shipping-documents",
-    title: "The documents you need to ship internationally from India",
-    description:
-      "Invoice, packing list, KYC and the declarations some goods need — what each shipping document is for and when you need it.",
+    title: "Documents required for international shipping from India",
+    description: "Invoice, packing list, KYC and other declarations. What each document is and when you need it.",
     category: "Customs",
     date: "2026-12-21",
-    minutes: 5,
+    minutes: 3,
     intro:
-      "Most delays at customs come down to paperwork: a missing invoice, a vague description, or a declaration that should have travelled with the goods. Here is what each document does, so you can prepare it before pickup.",
+      "Many shipments get delayed at customs because a document is missing or the invoice is not clear. Keep these papers ready before pickup.",
     sections: [
       {
-        h: "Invoice: commercial or proforma",
+        h: "Invoice",
         p: [
-          "Every non-document shipment needs an invoice. A commercial invoice is used when goods are sold; a proforma invoice is used for gifts, samples and personal items where no sale takes place.",
-          "Customs uses the invoice to assess duty, so describe each item plainly — what it is, what it is made of, how many, and its value. “Gift items” or “personal goods” on their own invite questions.",
+          "Every shipment other than documents needs an invoice. Use a commercial invoice when you have sold the goods. Use a proforma invoice for gifts, samples and personal items.",
+          "Write what each item is, what it is made of, the quantity and the value. Do not write only “gift items” or “personal goods”. Customs will ask questions.",
         ],
       },
       {
         h: "Packing list",
         p: [
-          "For multi-box and commercial shipments, the packing list tells customs and the carrier what is in each package, with weights and dimensions. It should match the invoice exactly.",
+          "This is needed when you send more than one box or commercial goods. It shows what is in each box with weight and size. It should match the invoice.",
         ],
       },
       {
         h: "KYC of the sender",
         p: [
-          "International shipments from India need the sender's KYC. Individuals typically provide Aadhaar, PAN or passport details; businesses provide their GST registration and Importer Exporter Code (IEC) for commercial exports.",
+          "Individuals can give Aadhaar, PAN or passport. Companies give their GST registration, and IEC for commercial exports.",
         ],
       },
       {
-        h: "Declarations for special cargo",
-        p: ["Some goods need additional paperwork before they can be accepted:"],
+        h: "Extra papers for some goods",
+        p: ["Some goods are accepted only with additional documents:"],
         list: [
-          "MSDS (material safety data sheet) for chemicals, liquids and powders",
-          "Non-DG declaration for chemicals that are not classified as dangerous",
-          "Dangerous goods declaration for classified hazardous materials",
-          "Battery declarations for electronics with lithium batteries",
-          "Licences or certificates for controlled goods such as medicines or some food products",
+          "MSDS for chemicals, liquids and powders",
+          "Non-DG declaration for chemicals that are not dangerous",
+          "Dangerous goods declaration for hazardous items",
+          "Battery declaration for electronics with lithium batteries",
+          "Licence or certificate for controlled goods, such as healthcare products and some food items",
         ],
       },
       {
-        h: "Destination requirements",
+        h: "Rules of the destination country",
         p: [
-          "Destination countries add their own rules — food registration for the United States, EORI numbers for business recipients in the UK, approvals for certain medicines in the UAE. We confirm the destination-specific requirements with every quotation.",
+          "Some countries have their own rules. The USA needs FDA notice for food. UK companies need an EORI number. The UAE needs approval for certain healthcare products. We tell you what applies when we send the quote.",
         ],
       },
     ],
@@ -116,43 +114,42 @@ export const articles: Article[] = [
   },
   {
     slug: "volumetric-weight-explained",
-    title: "Volumetric weight explained: why a light parcel can cost more",
-    description:
-      "How couriers and airlines calculate volumetric and chargeable weight, with worked examples and tips to reduce your shipping cost.",
+    title: "What is volumetric weight and how is it calculated?",
+    description: "How courier and cargo companies calculate volumetric weight, with examples and ways to reduce your cost.",
     category: "Guides",
     date: "2026-12-21",
-    minutes: 4,
+    minutes: 2,
     intro:
-      "If a large box of clothes has ever cost more to ship than you expected, volumetric weight is the reason. Carriers sell space as well as weight, so a light but bulky parcel is charged for the room it takes up.",
+      "A big box takes up space in the aircraft or truck even if it is light. That is why courier and cargo companies check the size as well as the weight.",
     sections: [
       {
         h: "The formula",
         p: [
-          "Volumetric weight is the box's length × width × height in centimetres, divided by a standard divisor. Express couriers commonly use 5,000; air cargo commonly uses 6,000.",
-          "The carrier then charges the higher of the actual weight and the volumetric weight. That higher figure is the chargeable weight.",
+          "Volumetric weight = length × width × height in cm ÷ 5,000. We use the same formula for all our services.",
+          "We compare this with the actual weight and charge whichever is higher. This is called the chargeable weight.",
         ],
       },
       {
-        h: "A worked example",
+        h: "Example",
         p: [
-          "A box measuring 50 × 40 × 40 cm weighs 6 kg. Its volumetric weight for express courier is 50 × 40 × 40 ÷ 5,000 = 16 kg. You pay for 16 kg, not 6.",
-          "Pack the same contents into a 40 × 30 × 30 cm box and the volumetric weight drops to 7.2 kg — less than half.",
+          "Your box is 50 × 40 × 40 cm and weighs 6 kg. The volumetric weight is 50 × 40 × 40 ÷ 5,000 = 16 kg. You pay for 16 kg.",
+          "If the same items fit in a 40 × 30 × 30 cm box, the volumetric weight is 7.2 kg. You pay for 7.2 kg.",
         ],
       },
       {
-        h: "How to keep it down",
+        h: "How to reduce it",
         p: [],
         list: [
-          "Use the smallest sturdy box the contents fit in.",
-          "Vacuum-pack clothing and soft items.",
-          "Avoid excess void fill, but keep enough to protect fragile items.",
-          "Combine several small boxes into one where it reduces total volume.",
+          "Use the smallest strong box that fits your items.",
+          "Vacuum pack clothes and soft items.",
+          "Do not use more filling than you need, but protect fragile items properly.",
+          "If you have many small boxes, check if one box takes less space.",
         ],
       },
       {
-        h: "Check before you book",
+        h: "Use our calculator",
         p: [
-          "Our weight calculator shows the volumetric and chargeable weight for your box in seconds. Share the dimensions when you request a quote and we will confirm the final figure.",
+          "Enter your box size in our weight calculator to see the chargeable weight. We confirm the final weight at booking.",
         ],
       },
     ],

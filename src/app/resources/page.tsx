@@ -6,18 +6,18 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { WeightCalculator } from "@/sections/resources/WeightCalculator";
 
 export const metadata = pageMetadata(
-  "Shipping Resources — Weight Calculator, Packing Guide & Glossary",
-  "Practical guides for shipping internationally from India: volumetric weight calculator, packing guidelines, prohibited and restricted items, and a glossary of logistics terms.",
+  "Weight Calculator, Packing Guide and Shipping Terms",
+  "Volumetric weight calculator, packing guide, items not allowed and common shipping terms for sending shipments from India.",
   "/resources",
 );
 
 const packing = [
-  ["Use a strong, rigid box", "Double-wall cartons for anything heavy or fragile. Avoid reusing boxes that have lost their strength."],
-  ["Fill every gap", "Contents should not move when the box is shaken. Use bubble wrap, foam or crumpled paper."],
-  ["Wrap items separately", "Fragile items wrapped individually and kept away from the box walls."],
-  ["Seal liquids twice", "Tape the cap, place in a sealed bag, then pack upright with absorbent material."],
-  ["Tape the H", "Seal the centre seam and both edges, top and bottom, with strong packing tape."],
-  ["Remove old labels", "Old barcodes and addresses confuse scanners. Leave only the new shipping label."],
+  ["Use a strong, rigid box", "Use a double-wall carton for heavy or fragile items. Do not use old, weak boxes."],
+  ["Fill the empty space", "Items should not move when you shake the box. Use bubble wrap, foam or paper."],
+  ["Wrap items separately", "Wrap each fragile item and keep it away from the sides of the box."],
+  ["Pack liquids carefully", "Tape the cap, put the bottle in a sealed bag and keep it upright."],
+  ["Tape the box well", "Use strong tape on the centre and both sides, top and bottom."],
+  ["Remove old labels", "Remove old barcodes and addresses. Keep only the new label."],
 ];
 
 const prohibited = [
@@ -29,7 +29,7 @@ const prohibited = [
   "Items banned by the destination country",
 ];
 const restricted = [
-  "Medicines and supplements",
+  "Healthcare products and supplements",
   "Food, spices and homemade items",
   "Lithium batteries and electronics",
   "Perfumes, aerosols and flammables",
@@ -38,19 +38,19 @@ const restricted = [
 ];
 
 const glossary: [string, string][] = [
-  ["AWB", "Air waybill — the transport document and tracking number for an air or courier shipment."],
-  ["B/L", "Bill of lading — the transport document for sea freight, also a document of title for the goods."],
-  ["Bill of entry", "The declaration filed with Indian customs to clear imported goods."],
-  ["CBM", "Cubic metre — the unit used to measure cargo volume for sea, road and rail freight."],
-  ["Chargeable weight", "The higher of actual and volumetric weight; the figure the price is based on."],
-  ["DG", "Dangerous goods — materials classified as hazardous for transport."],
-  ["EORI", "Economic Operators Registration and Identification number, used by businesses importing into the UK and EU."],
-  ["FCL / LCL", "Full container load (one shipper's cargo fills a container) / less than container load (cargo shares a container)."],
-  ["HS code", "Harmonised System code — the international number that classifies a product for customs and duty."],
-  ["IEC", "Importer Exporter Code — the registration Indian businesses need to import and export commercially."],
-  ["Incoterms", "Standard trade terms (such as EXW, FOB, CIF, DAP, DDP) that set who pays for and is responsible for each leg."],
-  ["MSDS / SDS", "Material safety data sheet — the manufacturer's document describing a product's hazards and handling."],
-  ["Shipping bill", "The declaration filed with Indian customs for exported goods."],
+  ["AWB", "Air waybill. The document and tracking number for an air or courier shipment."],
+  ["B/L", "Bill of lading. The document for sea freight. It also shows who has the right to the goods."],
+  ["Bill of entry", "The document filed with Indian customs for imports."],
+  ["CBM", "Cubic metre. Used to measure the volume of cargo."],
+  ["Chargeable weight", "Actual or volume weight (L×W×H in cm ÷ 5,000), whichever is higher. The price is based on this."],
+  ["DG", "Dangerous goods. Items that are hazardous to transport."],
+  ["EORI", "Registration number that companies need to import into the UK and EU."],
+  ["FCL / LCL", "Full container load: your cargo uses the whole container. Less than container load: your cargo shares a container."],
+  ["HS code", "International code number of a product, used by customs to decide duty."],
+  ["IEC", "Importer Exporter Code. Indian companies need it for commercial import and export."],
+  ["Incoterms", "Trade terms such as EXW, FOB, CIF, DAP and DDP. They decide who pays for which part of the shipment."],
+  ["MSDS / SDS", "Safety data sheet from the manufacturer. Shows the hazards and how to handle the product."],
+  ["Shipping bill", "The document filed with Indian customs for exports."],
 ];
 
 export default function ResourcesPage() {
@@ -60,10 +60,9 @@ export default function ResourcesPage() {
         <div className="wrap grid grid-cols-1 gap-10 pt-12 pb-14 lg:grid-cols-12 lg:pt-16 lg:pb-16">
           <div className="lg:col-span-7">
             <Breadcrumbs items={[{ label: "Resources", href: "/resources" }]} />
-            <h1 className="mt-8 text-[2.1rem] leading-[1.1] font-semibold sm:text-[3rem]">Ship with fewer surprises.</h1>
+            <h1 className="mt-8 text-[2.1rem] leading-[1.1] font-semibold sm:text-[3rem]">Shipping help and tools</h1>
             <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-ink-2">
-              Tools and plain-language guidance for sending documents, parcels and cargo abroad — before you pack, not
-              after the shipment is held.
+              Check the weight, packing and documents before you send your shipment.
             </p>
           </div>
           <nav aria-label="On this page" className="self-end lg:col-span-4 lg:col-start-9">
@@ -72,7 +71,7 @@ export default function ResourcesPage() {
                 ["#calculator", "Weight calculator"],
                 ["#packing", "Packing guidelines"],
                 ["#items", "Prohibited & restricted items"],
-                ["#glossary", "Glossary"],
+                ["#glossary", "Shipping terms"],
                 ["/documents", "Shipping documents"],
                 ["/blog", "Articles"],
               ].map(([href, t]) => (
@@ -95,10 +94,9 @@ export default function ResourcesPage() {
               Volumetric weight calculator
             </h2>
             <p className="leading-relaxed text-ink-2 lg:col-span-5 lg:col-start-8">
-              Carriers charge for space as well as weight. Enter your box size to see the weight you will be charged
-              for.{" "}
+              Actual or volume weight, whichever is higher, is charged. Enter the box size to check.{" "}
               <Link href="/blog/volumetric-weight-explained" className="font-semibold text-brand hover:text-brand-dark">
-                How it works
+                See an example
               </Link>
             </p>
           </div>
@@ -129,8 +127,7 @@ export default function ResourcesPage() {
               Prohibited &amp; restricted items
             </h2>
             <p className="leading-relaxed text-ink-2 lg:col-span-5 lg:col-start-8">
-              Lists differ by carrier and destination. These are the common categories — tell us exactly what you are
-              sending and we will confirm.
+              Rules are different for each country and carrier. This is a general list. Tell us what you are sending and we will confirm.
             </p>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -172,7 +169,7 @@ export default function ResourcesPage() {
         <div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="g-title" className="text-[1.7rem] leading-tight font-semibold sm:text-[2.2rem] lg:sticky lg:top-32">
-              Glossary of shipping terms
+              Shipping terms
             </h2>
           </div>
           <dl className="lg:col-span-8">
@@ -190,7 +187,7 @@ export default function ResourcesPage() {
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="art-title" className="text-[1.7rem] leading-tight font-semibold sm:text-[2.2rem]">
-              Read next
+              Articles
             </h2>
             <Link href="/blog" className="inline-flex items-center gap-2 font-semibold text-brand hover:text-brand-dark">
               All articles <ArrowRight width={18} height={18} />

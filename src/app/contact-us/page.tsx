@@ -8,22 +8,22 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { ContactForm } from "@/sections/contact/ContactForm";
 
 export const metadata = pageMetadata(
-  "Contact Us — Mumbai & Dombivli Offices",
+  "Contact Us, Mumbai and Dombivli Offices",
   "Contact AIRWAYS FIRST in Andheri East, Mumbai and Dombivli East by phone, WhatsApp or email for international courier, freight and shipment enquiries.",
   "/contact-us",
 );
 
 const channels = [
-  { k: "Call", v: company.phoneDisplay, href: company.phoneHref, Icon: Phone, note: "Quotes, bookings and urgent shipments" },
+  { k: "Call", v: company.phoneDisplay, href: company.phoneHref, Icon: Phone, note: "For price, booking and urgent shipments" },
   {
     k: "WhatsApp",
-    v: "Message our desk",
+    v: "Send a message",
     href: whatsappLink(company.whatsappNumber, "Hello AIRWAYS FIRST, I need help with a shipment."),
     Icon: WhatsApp,
-    note: "Send documents, photos and AWB numbers",
+    note: "Send documents, photos or AWB number",
     external: true,
   },
-  { k: "Email", v: company.email, href: `mailto:${company.email}`, Icon: Mail, note: "Detailed enquiries and business accounts" },
+  { k: "Email", v: company.email, href: `mailto:${company.email}`, Icon: Mail, note: "For detailed enquiries" },
 ];
 
 const embed = (o: (typeof offices)[number]) =>
@@ -36,10 +36,9 @@ export default function ContactPage() {
         <div className="wrap grid grid-cols-1 gap-14 pt-12 pb-20 lg:grid-cols-12 lg:gap-10 lg:pt-16 lg:pb-24">
           <div className="lg:col-span-6">
             <Breadcrumbs items={[{ label: "Contact", href: "/contact-us" }]} />
-            <h1 className="mt-8 text-[2.1rem] leading-[1.12] font-semibold sm:text-[2.9rem]">Talk to our logistics desk.</h1>
+            <h1 className="mt-8 text-[2.1rem] leading-[1.12] font-semibold sm:text-[2.9rem]">Contact us</h1>
             <p className="mt-5 max-w-lg text-[1.05rem] leading-relaxed text-ink-2">
-              Every call, message and email is answered by the team that books and follows your shipment — not a call
-              centre.
+              Call, WhatsApp or email us. You can also visit our Andheri East or Dombivli office.
             </p>
 
             <ul className="mt-10 border-t-2 border-charcoal">
@@ -96,11 +95,11 @@ export default function ContactPage() {
             <div className="rounded-[var(--radius-panel)] bg-white p-6 shadow-[0_30px_60px_-34px_rgb(31_35_40/0.45)] ring-1 ring-line sm:p-8">
               <h2 className="font-display text-[1.3rem] font-semibold">Send us a message</h2>
               <p className="mt-2 mb-7 text-[0.92rem] text-ink-2">
-                For a shipping price, the{" "}
+                For a price, please fill the{" "}
                 <Link href="/request-a-quote" className="font-semibold text-brand hover:text-brand-dark">
-                  quotation form
-                </Link>{" "}
-                collects everything we need in one go.
+                  quote form
+                </Link>
+                .
               </p>
               <ContactForm />
             </div>
@@ -115,7 +114,7 @@ export default function ContactPage() {
             <h2 id="offices-title" className="text-[1.8rem] leading-tight font-semibold sm:text-[2.3rem]">
               Our offices
             </h2>
-            <p className="text-ink-2">Walk-ins welcome for parcel drop-off and document submission.</p>
+            <p className="text-ink-2">You can come to the office to drop parcels and documents.</p>
           </div>
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
             {offices.map((o, i) => (
@@ -165,7 +164,7 @@ export default function ContactPage() {
       <section className="bg-white py-16">
         <div className="wrap grid grid-cols-1 border-t border-line sm:grid-cols-3">
           {[
-            ["Get a price", "Full quotation form", "/request-a-quote"],
+            ["Get a price", "Fill the quote form", "/request-a-quote"],
             ["Track a shipment", "Enter your AWB number", "/track-shipment"],
             ["Shipping documents", "Invoices, declarations, KYC", "/documents"],
           ].map(([t, s, href], i) => (

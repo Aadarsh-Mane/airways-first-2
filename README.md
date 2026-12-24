@@ -55,7 +55,7 @@ Every route is built and indexable, and listed in `src/app/sitemap.ts`:
 
 **Country list:** `src/data/countries.ts` holds the 197 countries (193 UN members + Vatican City, Palestine, Kosovo, Taiwan; Hong Kong is listed but not counted). The searchable `CountrySelect` is used in the homepage Quick Quote and the quotation form; it also matches cities and short names (Dubai, UK, Toronto).
 
-**Prices:** the only price shown is the client's airport-to-airport rate on `/terms-and-conditions` (`airportRate` in that page). To show real prices, the client must supply a rate card (e.g. per-kg rates by zone and weight slab); the country data is ready to be mapped to zones.
+**Prices:** the only price shown is the client's same day airport-to-airport rate. It lives in `src/data/express-rate.ts` and appears on the homepage, `/services/same-day-delivery`, `/services/airport-to-airport` and the terms page. To show real prices, the client must supply a rate card (e.g. per-kg rates by zone and weight slab); the country data is ready to be mapped to zones.
 
 **Before launch:** have the privacy policy and terms reviewed by the client's legal advisor; add approved PDFs to `public/documents/` and set `file` in `src/data/documents.ts` to switch "Request template" to "Download".
 
@@ -69,10 +69,13 @@ All business content is in **`src/data/site.ts`**. It was taken from the existin
 - [ ] The Google rating ("Excellent", 174 reviews) and the review link (currently a Google search URL)
 - [ ] Destination list and the industry and cargo categories, especially Dangerous Goods and Oil & Petroleum
 - [x] Social media URLs (Instagram, LinkedIn and Facebook supplied by the client, set in `src/data/site.ts`)
-- [ ] Terms: the PAN India airport-to-airport rate (0.5 kg, ₹6,900 + 18% GST, within 6 hours), the “AL” trademark, and whether the ₹1,000 liability limit should cover the website only
+- [ ] Same day rate: the client wrote both ₹8,999 and ₹8,990 for 1 kg (site uses ₹8,990), and both 6-10 and 5-10 hours (site uses 6-10)
+- [ ] Terms: the “AL” trademark, and whether the ₹1,000 liability limit should cover the website only
 - [ ] Individual testimonials: none are shown until approved quotes are supplied
 
-No company history, years of experience, shipment counts, prices or certifications are claimed anywhere on the site.
+Company history (Airways Logistics, 2000; Airways International Private Limited, 2024) was supplied by the client on 24 Dec 2026. Years in business are counted from `company.foundedYear`.
+
+Volumetric weight uses ÷ 5,000 for every service (`src/lib/utils/weight.ts`).
 
 ## Project structure
 
