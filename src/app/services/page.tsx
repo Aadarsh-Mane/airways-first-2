@@ -24,7 +24,7 @@ const groupInfo: Record<ServiceGroup, { slug: string; title: string; text: strin
     slug: "freight",
     title: "Air & sea freight",
     text: "Air for urgent cargo. Sea for heavy cargo.",
-    img: { src: "/images/ship.webp", w: 1749, h: 859, alt: "Container ship carrying cargo" },
+    img: { src: "/images/ship-red.webp", w: 3000, h: 1473, alt: "Container ship carrying cargo" },
   },
   Domestic: {
     slug: "domestic",

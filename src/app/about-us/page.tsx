@@ -5,14 +5,13 @@ import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRight, Pin } from "@/components/ui/icons";
 import { COUNTRY_COUNT } from "@/data/countries";
 import { company, offices, yearsInBusiness } from "@/data/site";
-import { legalEntity } from "@/data/legal";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { CorporateCta } from "@/sections/contact/CorporateCta";
 import { ShippingProcess } from "@/sections/process/ShippingProcess";
 
 export const metadata = pageMetadata(
   `About Us, ${yearsInBusiness} Years in International Courier and Cargo`,
-  "Airways International Private Limited started in 2000 as Airways Logistics. International courier, air and sea freight, road, rail, import, export and same day delivery from Mumbai.",
+  "AIRWAYS FIRST, in courier and cargo since 2000. International courier, air and sea freight, road, rail, import, export and same day delivery from Mumbai.",
   "/about-us",
 );
 
@@ -20,7 +19,7 @@ export const metadata = pageMetadata(
 const lineup = [
   { src: "/images/courier.webp", w: 883, h: 1048, label: "Courier", href: "/services/international-courier", width: "w-[9%]" },
   { src: "/images/plane-right.webp", w: 2117, h: 672, label: "Air", href: "/services/air-freight", width: "w-[27%]" },
-  { src: "/images/ship.webp", w: 1749, h: 859, label: "Sea", href: "/services/sea-freight", width: "w-[24%]" },
+  { src: "/images/ship-red.webp", w: 3000, h: 1473, label: "Sea", href: "/services/sea-freight", width: "w-[24%]" },
   { src: "/images/road.webp", w: 1629, h: 779, label: "Road", href: "/services/road-freight", width: "w-[19%]" },
   { src: "/images/rail.webp", w: 1800, h: 826, label: "Rail", href: "/services/railway-freight", width: "w-[21%]" },
 ];
@@ -65,16 +64,8 @@ export default function AboutPage() {
             </h1>
           </div>
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <p className="max-w-xl text-[1.08rem] leading-relaxed text-ink-2 lg:col-span-6">
-              We started in {company.foundedYear} as Airways Logistics. In 2024 we became Airways International Private Limited. We send courier and cargo from India to countries all over the world.
-            </p>
-            <p className="max-w-md text-[0.95rem] leading-relaxed text-ink-2 lg:col-span-5 lg:col-start-8">
-              {legalEntity.brand} is a brand owned and operated by{" "}
-              <strong className="font-semibold text-charcoal">{legalEntity.name}</strong>, incorporated in India on{" "}
-              {legalEntity.incorporated} (CIN {legalEntity.cin}).{" "}
-              <Link href="/company-information" className="font-semibold whitespace-nowrap text-brand hover:text-brand-dark">
-                Company information →
-              </Link>
+            <p className="max-w-2xl text-[1.08rem] leading-relaxed text-ink-2 lg:col-span-7">
+              We started in {company.foundedYear} as Airways Logistics. We send courier and cargo from India to countries all over the world.
             </p>
           </div>
         </div>
@@ -135,10 +126,10 @@ export default function AboutPage() {
               <p className="mt-2 leading-relaxed text-ink-2">We started the business under this name.</p>
             </li>
             <li className="border-t-[3px] border-brand pt-5 sm:pl-8">
-              <p className="font-display text-[2.4rem] leading-none font-semibold text-brand tabular-nums">2024</p>
-              <p className="mt-4 font-display text-[1.15rem] font-semibold">{legalEntity.name}</p>
+              <p className="font-display text-[2.4rem] leading-none font-semibold text-brand ">Today</p>
+              <p className="mt-4 font-display text-[1.15rem] font-semibold">AIRWAYS FIRST</p>
               <p className="mt-2 leading-relaxed text-ink-2">
-                We registered as a private limited company. {legalEntity.brand} is our brand.
+                Courier, air, sea, road and rail service from Mumbai, Navi Mumbai, Thane and Pune.
               </p>
             </li>
           </ol>
@@ -188,7 +179,7 @@ export default function AboutPage() {
             ))}
           </ul>
           <p className="mt-6 border-t border-white/25 pt-8 font-display text-[1.15rem] font-medium">
-            {legalEntity.name}, Connecting India to the World Since {company.foundedYear}.
+            AIRWAYS FIRST, Connecting India to the World Since {company.foundedYear}.
           </p>
         </div>
       </section>

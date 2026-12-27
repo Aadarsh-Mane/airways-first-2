@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 import { CountrySelect } from "@/components/forms/CountrySelect";
+import { OriginCity } from "@/components/forms/OriginCity";
 import { ArrowRight, Box, Check, Document, Mail, Search, WhatsApp } from "@/components/ui/icons";
 import { company } from "@/data/site";
 import { whatsappLink } from "@/lib/constants/navigation";
@@ -20,7 +21,7 @@ export function ShipmentConsole() {
   const id = useId();
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("quote");
-  const [data, setData] = useState<QuoteData>({ type: "Parcel", origin: "Mumbai, India", destination: "", weight: "", mobile: "" });
+  const [data, setData] = useState<QuoteData>({ type: "Parcel", origin: "Mumbai", destination: "", weight: "", mobile: "" });
   const [sending, setSending] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof QuoteData, string>>>({});
   const [submitted, setSubmitted] = useState<QuoteData | null>(null);
@@ -139,14 +140,13 @@ export function ShipmentConsole() {
                 <label htmlFor={`${id}-origin`} className={label}>
                   Origin
                 </label>
-                <input
+                <OriginCity
                   id={`${id}-origin`}
                   className={field}
                   value={data.origin}
-                  onChange={(e) => setData({ ...data, origin: e.target.value })}
-                  aria-invalid={!!errors.origin}
-                  aria-describedby={errors.origin ? `${id}-origin-err` : undefined}
-                  autoComplete="address-level2"
+                  onChange={(origin) => setData({ ...data, origin })}
+                  invalid={!!errors.origin}
+                  describedBy={errors.origin ? `${id}-origin-err` : undefined}
                 />
                 {errors.origin && (
                   <p id={`${id}-origin-err`} className="mt-1 text-[0.78rem] text-brand">

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
-import { legalEntity } from "@/data/legal";
+import { RussiaMenuCard, RussiaStrip, RussiaTicket } from "@/components/navigation/RussiaTicket";
 import { buttonClass } from "@/components/ui/Button";
 import { ArrowRight, ChevronDown, Close, Menu, Phone, Search, WhatsApp } from "@/components/ui/icons";
 import { SocialLinks } from "@/components/ui/SocialLinks";
@@ -79,11 +79,7 @@ export function SiteHeader() {
       <div className="hidden bg-charcoal text-[0.8rem] text-white/75 md:block">
         <div className="wrap flex h-10 items-center justify-between gap-6">
           <p className="truncate">
-            A brand of{" "}
-            <Link href="/company-information" className="font-medium text-white hover:underline hover:underline-offset-4">
-              {legalEntity.name}
-            </Link>
-            <span className="hidden xl:inline"> · International courier and cargo since {company.foundedYear}</span>
+            International courier and cargo since {company.foundedYear}
           </p>
           <ul className="flex shrink-0 items-center gap-6">
             <li>
@@ -121,7 +117,7 @@ export function SiteHeader() {
         }`}
       >
         <div className="h-[3px] bg-brand" aria-hidden="true" />
-        <div className="wrap flex h-[72px] items-center justify-between gap-6 lg:h-[78px]">
+        <div className="wrap flex h-[72px] items-center justify-between gap-4 lg:h-[78px]">
           <Logo />
 
           <nav aria-label="Primary" className="hidden xl:block">
@@ -135,7 +131,7 @@ export function SiteHeader() {
                       aria-expanded={megaOpen}
                       aria-controls="services-menu"
                       onClick={() => setMegaOpen((v) => !v)}
-                      className={`relative inline-flex h-[78px] items-center gap-1 px-2.5 text-[0.9rem] whitespace-nowrap font-medium transition-colors ${
+                      className={`relative inline-flex h-[78px] items-center gap-1 px-2 text-[0.88rem] whitespace-nowrap 2xl:px-2.5 2xl:text-[0.9rem] font-medium transition-colors ${
                         megaOpen || isActive(item.href) ? "text-brand" : "text-charcoal hover:text-brand"
                       }`}
                     >
@@ -157,7 +153,7 @@ export function SiteHeader() {
                     <Link
                       href={item.href}
                       aria-current={isActive(item.href) ? "page" : undefined}
-                      className={`relative inline-flex h-[78px] items-center px-2.5 text-[0.9rem] whitespace-nowrap font-medium transition-colors ${
+                      className={`relative inline-flex h-[78px] items-center px-2 text-[0.88rem] whitespace-nowrap 2xl:px-2.5 2xl:text-[0.9rem] font-medium transition-colors ${
                         isActive(item.href) ? "text-brand" : "text-charcoal hover:text-brand"
                       }`}
                     >
@@ -172,9 +168,10 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <RussiaTicket active={isActive("/mumbai-to-russia")} />
             <Link
               href="/track-shipment"
-              className="hidden h-11 items-center gap-2 rounded-[var(--radius-btn)] px-3 text-[0.9rem] font-semibold whitespace-nowrap text-charcoal hover:bg-mist md:inline-flex xl:hidden"
+              className="hidden h-11 items-center gap-2 rounded-[var(--radius-btn)] px-3 text-[0.9rem] font-semibold whitespace-nowrap text-charcoal hover:bg-mist lg:inline-flex xl:hidden"
             >
               <Search width={18} height={18} className="text-brand" /> Track Shipment
             </Link>
@@ -193,6 +190,8 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
+
+        <RussiaStrip />
 
         {/* Services mega menu */}
         <div
@@ -285,6 +284,7 @@ export function SiteHeader() {
           </div>
 
           <div className="flex-1 overflow-y-auto px-5 py-4">
+            <RussiaMenuCard className="mb-3" />
             <Link
               href="/track-shipment"
               className="mb-4 flex items-center justify-between rounded-[var(--radius-panel)] bg-mist px-4 py-3.5 font-semibold"

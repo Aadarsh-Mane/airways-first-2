@@ -26,6 +26,6 @@ export const expressTerms: { label: string; text: string }[] = [
   { label: "Weight", text: "Actual / Volume weight, whichever is higher will be charged." },
   {
     label: "Packing",
-    text: "Airways International Pvt Ltd will not be responsible for any damages on the way. Therefore, packing should be done by the customer according to his own.",
+    text: "We will not be responsible for any damages on the way. Therefore, packing should be done by the customer according to his own.",
   },
 ];

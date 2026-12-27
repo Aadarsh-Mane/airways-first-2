@@ -3,18 +3,17 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ArrowRight } from "@/components/ui/icons";
 import { company } from "@/data/site";
-import { legalDocuments, legalEntity, ownershipLine } from "@/data/legal";
+import { legalDocuments, legalEntity } from "@/data/legal";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata(
-  "Company Information, Airways International Private Limited",
-  `${ownershipLine} Registered company details, CIN, GSTIN, registered office and registration certificates.`,
+  "Company Information and Certificates",
+  "Registered company details, CIN, GSTIN, registered office and registration certificates.",
   "/company-information",
 );
 
 const registration: [string, string, string?][] = [
   ["Legal name", legalEntity.name],
-  ["Brand", `${legalEntity.brand} (owned and operated by ${legalEntity.shortName})`],
   ["Corporate Identity Number (CIN)", legalEntity.cin, "mono"],
   ["GST Identification Number (GSTIN)", legalEntity.gstin, "mono"],
   ["Constitution", legalEntity.constitution],
@@ -34,12 +33,10 @@ export default function CompanyInformationPage() {
             <div className="lg:col-span-8">
               <p className="eyebrow text-brand">Company information</p>
               <h1 className="mt-4 text-[2.1rem] leading-[1.08] font-semibold sm:text-[3rem]">
-                {legalEntity.brand} is a brand of <span className="text-brand">{legalEntity.name}.</span>
+                Company details and certificates
               </h1>
               <p className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-ink-2">
-                All services offered under the {legalEntity.brand} name are provided by {legalEntity.name}, a private
-                limited company incorporated in India. Quotations, bookings, invoices and contracts are issued by
-                {" "}{legalEntity.name}.
+                Registration numbers, registered office and copies of our certificates.
               </p>
             </div>
             <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-panel)] bg-line ring-1 ring-line lg:col-span-4">
@@ -53,43 +50,6 @@ export default function CompanyInformationPage() {
                 </div>
               ))}
             </dl>
-          </div>
-        </div>
-      </section>
-
-      {/* Brand relationship */}
-      <section className="bg-white py-16 lg:py-20" aria-labelledby="structure-title">
-        <div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 id="structure-title" className="text-[1.6rem] leading-tight font-semibold sm:text-[2rem]">
-              Ownership &amp; brand
-            </h2>
-          </div>
-          <div className="lg:col-span-8">
-            <ol className="relative border-l-2 border-charcoal pl-8">
-              <li className="relative pb-8">
-                <span className="absolute top-1 -left-[41px] size-4 rounded-full border-[3px] border-white bg-charcoal ring-2 ring-charcoal" aria-hidden="true" />
-                <p className="text-[0.72rem] font-semibold tracking-[0.14em] text-ink-3 uppercase">Parent company · legal owner</p>
-                <p className="mt-1 font-display text-[1.3rem] font-semibold">{legalEntity.name}</p>
-                <p className="mt-1 text-[0.93rem] text-ink-2">CIN {legalEntity.cin} · GSTIN {legalEntity.gstin}</p>
-              </li>
-              <li className="relative">
-                <span className="absolute top-1 -left-[41px] size-4 rounded-full border-[3px] border-white bg-brand ring-2 ring-brand" aria-hidden="true" />
-                <p className="text-[0.72rem] font-semibold tracking-[0.14em] text-brand uppercase">Brand · owned and operated</p>
-                <p className="mt-1 font-display text-[1.3rem] font-semibold">{legalEntity.brand}</p>
-                <p className="mt-1 text-[0.93rem] text-ink-2">
-                  International courier, cargo and domestic transport services.
-                </p>
-              </li>
-            </ol>
-            <p className="mt-10 max-w-2xl leading-relaxed text-ink-2">
-              The {legalEntity.brand} name, the AF monogram and logo, this website and all of its content (text, photographs, graphics and design) are the property of {legalEntity.name}. Apart from the limited
-              non-commercial use allowed in our{" "}
-              <Link href="/terms-and-conditions#copyright" className="underline underline-offset-2 hover:text-charcoal">
-                terms
-              </Link>
-              , they may not be copied, reproduced or used without the company&apos;s prior written permission.
-            </p>
           </div>
         </div>
       </section>

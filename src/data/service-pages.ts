@@ -29,7 +29,7 @@ const img = {
   planeFront: { src: "/images/plane-front.webp", w: 2145, h: 681 },
   planeRight: { src: "/images/plane-right.webp", w: 2117, h: 672 },
   planeLeft: { src: "/images/plane-left.webp", w: 2145, h: 692 },
-  ship: { src: "/images/ship.webp", w: 1749, h: 859 },
+  ship: { src: "/images/ship-red.webp", w: 3000, h: 1473 },
   road: { src: "/images/road.webp", w: 1629, h: 779 },
   rail: { src: "/images/rail.webp", w: 1800, h: 826 },
   warehouse: { src: "/images/warehouse.webp", w: 1500, h: 1500 },
@@ -109,7 +109,7 @@ export const servicePages: ServicePage[] = [
     faqs: [
       {
         q: "Do you collect from outside Mumbai?",
-        a: "We collect in Mumbai, Thane and nearby areas. For other cities, send us the address and we will confirm.",
+        a: "We collect in Mumbai, Navi Mumbai, Thane and Pune. For other cities, send us the address and we will confirm.",
       },
       {
         q: "What does the receiver have to do?",

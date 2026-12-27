@@ -2,7 +2,7 @@
  * Legal entity behind the AIRWAYS FIRST brand.
  *
  * Source: Certificate of Incorporation (MCA, 02 Mar 2024) and GST Registration
- * Certificate REG-06 (02 Apr 2026) supplied by the client.
+ * Certificate REG-06 (02 Apr 2026) supplied by the client (GST copy replaced 28 Dec 2026).
  *
  * Deliberately NOT published: PAN card image, TAN and bank / cheque details.
  * (The PAN is already embedded in the GSTIN, characters 3–12.)
@@ -67,9 +67,9 @@ export const legalDocuments: LegalDocument[] = [
     reference: `GSTIN ${legalEntity.gstin}`,
     file: "/legal/gst-registration-certificate.pdf",
     preview: "/legal/gst-registration-certificate.webp",
-    sizeLabel: "PDF · 225 KB",
+    sizeLabel: "PDF · 26 KB",
   },
 ];
 
-/** One-line ownership statement used across the site. */
+/** Ownership statement. The client wants it in ONE place only: the last line of the footer. */
 export const ownershipLine = `${legalEntity.brand} is a brand owned and operated by ${legalEntity.name}.`;

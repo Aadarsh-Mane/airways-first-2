@@ -54,7 +54,7 @@ export function CompanyProfile() {
           </h2>
           <div className="mt-6 max-w-2xl space-y-4 text-[1.02rem] leading-relaxed text-ink-2">
             <p>
-              We started in {company.foundedYear} as Airways Logistics. In 2024 we became Airways International Private Limited. AIRWAYS FIRST is our brand.
+              We started in {company.foundedYear} as Airways Logistics and have worked in courier and cargo ever since.
             </p>
             <p>
               We send documents, parcels and commercial cargo from India to other countries, bring imports into India and move goods within India by air, road and rail.

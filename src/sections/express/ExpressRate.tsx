@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRight, Phone, WhatsApp } from "@/components/ui/icons";
 import { expressRate, expressTerms } from "@/data/express-rate";
-import { legalEntity } from "@/data/legal";
 import { company } from "@/data/site";
 import { whatsappLink } from "@/lib/constants/navigation";
 
@@ -127,15 +126,6 @@ export function ExpressRateCard() {
                 </div>
               ))}
             </dl>
-            <p className="px-6 py-5 leading-relaxed text-ink-2 sm:px-8">
-              Regards
-              <br />
-              <span className="font-semibold text-charcoal">{legalEntity.shortName.replace(/\./g, "")}</span>
-              <br />
-              <a href="https://www.airwaysindia.in" target="_blank" rel="noopener noreferrer" className="text-brand hover:text-brand-dark">
-                www.airwaysindia.in
-              </a>
-            </p>
           </div>
         </div>
       </div>

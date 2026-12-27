@@ -16,7 +16,7 @@ export const metadata = pageMetadata(
 );
 
 export default function CountriesPage() {
-  const guides = Object.fromEntries(countryPages.map((c) => [c.code, `/countries/${c.slug}`]));
+  const guides = { ...Object.fromEntries(countryPages.map((c) => [c.code, `/countries/${c.slug}`])), RU: "/mumbai-to-russia" };
   const digits = String(COUNTRY_COUNT).split("");
 
   return (

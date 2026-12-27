@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { RussiaMenuCard } from "@/components/navigation/RussiaTicket";
 import { ArrowRight, ArrowUpRight, Close, Phone, Search, WhatsApp } from "@/components/ui/icons";
 import { company } from "@/data/site";
 import { serviceMenu, whatsappLink } from "@/lib/constants/navigation";
@@ -101,6 +102,7 @@ export function MobileActionBar() {
           </div>
         </div>
         <div className="px-5">
+          <RussiaMenuCard className="mb-5" />
           {serviceMenu.map((g) => (
             <div key={g.group} className="mb-4">
               <p className="mb-1 text-[0.68rem] font-semibold tracking-[0.14em] text-brand uppercase">{g.group}</p>

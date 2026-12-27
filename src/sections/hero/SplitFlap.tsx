@@ -45,24 +45,12 @@ function Tile({ target, delay }: { target: string; delay: number }) {
   );
 }
 
-export function SplitFlap({ words, hold = 2600, tiles = 9 }: { words: string[]; hold?: number; tiles?: number }) {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Rest a little longer on the first word ("the world") each cycle.
-    const id = window.setTimeout(
-      () => setIndex((i) => (i + 1) % words.length),
-      index === 0 ? hold + 1800 : hold,
-    );
-    return () => clearTimeout(id);
-  }, [index, words.length, hold]);
-
-  const letters = pad(words[index], tiles);
+/** A short code or word on split-flap tiles. Flips whenever `word` changes. */
+export function FlapWord({ word, tiles }: { word: string; tiles: number }) {
   return (
-    <span className={`flap-board${index === 0 ? " is-home" : ""}`} aria-hidden="true">
-      {letters.map((ch, i) => (
-        <Tile key={i} target={ch} delay={i * 45} />
+    <span className="flap-board flap-light" aria-hidden="true">
+      {pad(word, tiles).map((ch, i) => (
+        <Tile key={i} target={ch} delay={i * 60} />
       ))}
     </span>
   );

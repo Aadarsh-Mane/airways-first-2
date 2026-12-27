@@ -9,9 +9,8 @@ export function organizationJsonLd() {
       {
         "@type": "Organization",
         "@id": `${siteUrl}/#organization`,
-        name: legalEntity.name,
+        name: company.name,
         legalName: legalEntity.name,
-        alternateName: company.name,
         brand: { "@type": "Brand", name: company.name },
         foundingDate: legalEntity.incorporatedIso,
         taxID: legalEntity.gstin,
@@ -124,6 +123,6 @@ export function serviceJsonLd(s: { title: string; description: string; path: str
     description: s.description,
     url: `${siteUrl}${s.path}`,
     areaServed: s.areaServed ?? "Worldwide",
-    provider: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: legalEntity.name, url: siteUrl },
+    provider: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: company.name, url: siteUrl },
   };
 }

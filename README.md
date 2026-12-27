@@ -111,9 +111,9 @@ public/images/         brand imagery (optimised WebP) + world-dots.svg
 
 ## Legal entity & lead capture (added 21 Dec 2026)
 
-- **Ownership:** AIRWAYS FIRST is a brand owned and operated by **Airways International Private Limited**
-  (CIN U52292MH2024PTC420505, GSTIN 27ABACA2753Q1ZB). All legal details live in `src/data/legal.ts` and are shown
-  in the header strip, footer, About Us, Terms, Privacy Policy, structured data and `/company-information`.
+- **Ownership line** ("AIRWAYS FIRST is a brand owned and operated by Airways International Private Limited") appears in
+  **one place only**, the last line of the footer (client request, 28 Dec 2026). Legal details live in
+  `src/data/legal.ts` and are shown on `/company-information`. Terms and Privacy still name the legal company.
 - **Certificates:** `public/legal/` (Certificate of Incorporation, GST REG-06). PAN card, TAN and bank/cheque
   details are deliberately **not** published.
 - **Mandatory mobile number** on every enquiry form (home quick quote, service quick enquiry, request-a-quote,
@@ -123,3 +123,11 @@ public/images/         brand imagery (optimised WebP) + world-dots.svg
   - `LEAD_WEBHOOK_URL` — receives each lead as JSON (Google Apps Script → Google Sheet, Zapier, CRM)
   - `RESEND_API_KEY` + `LEAD_EMAIL_TO` (+ optional `LEAD_EMAIL_FROM`) — emails each lead
   Without them, leads are only written to the server logs.
+
+## Update, 28 Dec 2026
+
+- **Hero banners** (`src/sections/hero/banners.tsx`): 1 courier, 2 PAN India same day airport to airport, 3 air & sea,
+  4 Mumbai to Russia. Text is live HTML and backgrounds are vectors. Only the cut-outs are pictures (`public/images/*-hd.webp`, `ship-red.webp`).
+- **Mumbai to Russia:** `/mumbai-to-russia`, content in `src/data/russia.ts`, navbar ticket in
+  `src/components/navigation/RussiaTicket.tsx`. Client to confirm services, cities and goods accepted for Russia.
+- **Origin cities:** `src/data/origin-cities.ts` (Mumbai, Navi Mumbai, Thane, Pune, plus "Other city").

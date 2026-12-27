@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 import { CountrySelect } from "@/components/forms/CountrySelect";
+import { OriginCity } from "@/components/forms/OriginCity";
 import { ArrowRight } from "@/components/ui/icons";
 import { submitLead } from "@/lib/leads";
 import { cleanMobileInput, mobileError, normaliseMobile } from "@/lib/utils/phone";
@@ -14,11 +15,11 @@ const field =
 const lbl = "mb-1.5 block text-[0.75rem] font-semibold text-ink-2";
 
 /** Short first step of a quote: passes route + weight on to /request-a-quote. */
-export function QuickEnquiry({ service, kind, title }: { service: string; kind: Kind; title: string }) {
+export function QuickEnquiry({ service, kind, title, heading, defaultCountry = "" }: { service: string; kind: Kind; title: string; heading?: string; defaultCountry?: string }) {
   const id = useId();
   const router = useRouter();
-  const [country, setCountry] = useState("");
-  const [fromCity, setFromCity] = useState(kind === "domestic" ? "Mumbai" : "");
+  const [country, setCountry] = useState(defaultCountry);
+  const [fromCity, setFromCity] = useState(kind === "import" ? "" : "Mumbai");
   const [toCity, setToCity] = useState("");
   const [weight, setWeight] = useState("");
   const [mobile, setMobile] = useState("");
@@ -48,12 +49,14 @@ export function QuickEnquiry({ service, kind, title }: { service: string; kind: 
       service,
       direction: kind,
       ...(kind === "domestic" ? { route: `${fromCity.trim()} → ${toCity.trim()}` } : { [kind === "import" ? "originCountry" : "destination"]: country }),
+      ...(kind === "export" && fromCity.trim() ? { origin: fromCity.trim() } : {}),
       ...(Number(weight) > 0 ? { weightKg: weight } : {}),
     });
     const q = new URLSearchParams({ service });
     if (kind === "import") q.set("direction", "import");
     if (kind === "domestic") q.set("direction", "domestic");
     if (kind === "export" && country) q.set("to", country);
+    if (kind === "export" && fromCity.trim()) q.set("fromCity", fromCity.trim());
     if (kind === "import" && country) q.set("from", country);
     if (kind === "domestic") {
       q.set("fromCity", fromCity.trim());
@@ -73,12 +76,12 @@ export function QuickEnquiry({ service, kind, title }: { service: string; kind: 
         </span>
       </div>
       <div className="space-y-4 p-5">
-        <p className="font-display text-[1.05rem] leading-snug font-semibold">Get a price for {title.toLowerCase()}</p>
+        <p className="font-display text-[1.05rem] leading-snug font-semibold">{heading ?? `Get a price for ${title.toLowerCase()}`}</p>
         {kind === "domestic" ? (
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label htmlFor={`${id}-f`} className={lbl}>From city</label>
-              <input id={`${id}-f`} className={field} value={fromCity} onChange={(e) => setFromCity(e.target.value)} />
+              <OriginCity id={`${id}-f`} className={field} value={fromCity} onChange={setFromCity} />
             </div>
             <div>
               <label htmlFor={`${id}-t`} className={lbl}>To city</label>
@@ -86,9 +89,17 @@ export function QuickEnquiry({ service, kind, title }: { service: string; kind: 
             </div>
           </div>
         ) : (
-          <div>
+          <div className={kind === "export" ? "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-3 lg:grid-cols-1 lg:gap-4" : ""}>
+            {kind === "export" && (
+              <div>
+                <label htmlFor={`${id}-f`} className={lbl}>Pickup city</label>
+                <OriginCity id={`${id}-f`} className={field} value={fromCity} onChange={setFromCity} />
+              </div>
+            )}
+            <div>
             <label htmlFor={`${id}-c`} className={lbl}>{kind === "import" ? "Shipping from" : "Shipping to"}</label>
             <CountrySelect id={`${id}-c`} value={country} onChange={setCountry} invalid={!!err && !country} />
+            </div>
           </div>
         )}
         <div>

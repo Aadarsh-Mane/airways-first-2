@@ -1,16 +1,17 @@
 import { ShipmentConsole } from "@/sections/quick-quote/ShipmentConsole";
+import { RussiaFlag } from "@/components/ui/RussiaArt";
 import { HeroCarousel, type BannerSlide } from "@/sections/hero/HeroCarousel";
-import { ImageBanner, imageBanners } from "@/sections/hero/banners";
+import { AirSeaBanner, CourierBanner, PanIndiaBanner, RussiaBanner } from "@/sections/hero/banners";
 
 const modes = ["International Courier", "Air Freight", "Sea Freight", "Road & Rail", "Import Shipments", "Warehousing"];
 
-// Same-Day Delivery and Airport-to-Airport lead, as the client asked to highlight them.
-const slides: BannerSlide[] = imageBanners.map((b, i) => ({
-  id: b.id,
-  label: b.label,
-  tone: "light",
-  content: <ImageBanner b={b} priority={i === 0} />,
-}));
+// Order set by the client on 28 Dec 2026.
+const slides: BannerSlide[] = [
+  { id: "courier", label: "Courier Service", content: <CourierBanner /> },
+  { id: "pan-india", label: "PAN India Same Day", content: <PanIndiaBanner /> },
+  { id: "air-sea", label: "Air & Sea Freight", content: <AirSeaBanner /> },
+  { id: "mumbai-russia", label: "Mumbai to Russia", icon: <RussiaFlag className="h-[11px] self-center" />, content: <RussiaBanner /> },
+];
 
 export function Hero() {
   return (
@@ -19,9 +20,9 @@ export function Hero() {
         AIRWAYS FIRST: International Courier, Air and Sea Freight and Same Day Delivery from India
       </h1>
 
-      <HeroCarousel slides={slides} interval={6000} />
+      <HeroCarousel slides={slides} interval={7000} />
 
-      <div className="relative z-20 bg-[linear-gradient(to_bottom,var(--color-mist)_50%,#fff_50%)] pt-8 lg:pt-10">
+      <div className="relative z-20 bg-white pt-6 lg:pt-8">
         <div className="wrap">
           <ShipmentConsole />
         </div>

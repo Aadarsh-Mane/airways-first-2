@@ -21,10 +21,10 @@ export function SeaFreight() {
         <div className="reveal relative max-lg:order-2 lg:col-span-7">
           <div className="relative -ml-5 md:-ml-8 lg:-ml-[max(2.5rem,calc((100vw-1360px)/2+2.5rem))]">
             <Image
-              src="/images/ship.webp"
-              alt="Container vessel with a red hull loaded with shipping containers"
-              width={1749}
-              height={859}
+              src="/images/ship-red.webp"
+              alt="Red AIRWAYS FIRST container ship loaded with red, white and grey containers"
+              width={3000}
+              height={1473}
               sizes="(min-width: 1024px) 60vw, 100vw"
               className="h-auto w-full"
             />

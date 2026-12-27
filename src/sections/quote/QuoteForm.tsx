@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { CountrySelect } from "@/components/forms/CountrySelect";
+import { OriginCity } from "@/components/forms/OriginCity";
 import { ArrowRight, Check, Mail, WhatsApp } from "@/components/ui/icons";
 import { company } from "@/data/site";
 import { whatsappLink } from "@/lib/constants/navigation";
@@ -389,13 +390,24 @@ export function QuoteForm({ initial }: { initial: QuoteInitial }) {
               <label htmlFor={`${id}-originCity`} className={lbl}>
                 City
               </label>
-              <input
-                {...errProps("originCity")}
-                className={field}
-                placeholder={d.direction === "import" ? "e.g. Dubai" : "e.g. Mumbai"}
-                value={d.originCity}
-                onChange={(e) => set("originCity", e.target.value)}
-              />
+              {d.direction === "import" ? (
+                <input
+                  {...errProps("originCity")}
+                  className={field}
+                  placeholder="e.g. Dubai"
+                  value={d.originCity}
+                  onChange={(e) => set("originCity", e.target.value)}
+                />
+              ) : (
+                <OriginCity
+                  id={`${id}-originCity`}
+                  className={field}
+                  value={d.originCity}
+                  onChange={(v) => set("originCity", v)}
+                  invalid={!!errors.originCity}
+                  describedBy={errors.originCity ? `${id}-originCity-err` : undefined}
+                />
+              )}
               <Err id={`${id}-originCity-err`} msg={errors.originCity} />
             </div>
             <div>
