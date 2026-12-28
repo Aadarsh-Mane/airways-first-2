@@ -4,17 +4,39 @@
  * list and that monthly billing is offered to approved companies.
  */
 export const accountCompare = [
-  { topic: "Company details", without: "Given again for every booking", with: "Given once, when you open the account" },
-  { topic: "Price", without: "Asked for each shipment", with: "Rates for the routes you use regularly" },
-  { topic: "GST, IEC and KYC", without: "Sent again when needed", with: "Kept on file with us" },
-  { topic: "Booking", without: "Full enquiry form", with: "Call or WhatsApp with the weight and address" },
+  {
+    topic: "Company details",
+    without: "Given again for every booking",
+    with: "Given once, when you open the account",
+  },
+  {
+    topic: "Price",
+    without: "Asked for each shipment",
+    with: "Rates for the routes you use regularly",
+  },
+  {
+    topic: "GST, IEC and KYC",
+    without: "Sent again when needed",
+    with: "Kept on file with us",
+  },
+  {
+    topic: "Booking",
+    without: "Full enquiry form",
+    with: "Call or WhatsApp with the weight and address",
+  },
 ];
 
 export const accountPapers = [
   { name: "GST certificate", when: "If your company is registered for GST" },
-  { name: "PAN card", when: "Of the company, or of the owner for a proprietorship" },
+  {
+    name: "PAN card",
+    when: "Of the company, or of the owner for a proprietorship",
+  },
   { name: "IEC", when: "If you export or import goods" },
-  { name: "Address proof", when: "If the pickup address is not on the GST certificate" },
+  {
+    name: "Address proof",
+    when: "If the pickup address is not on the GST certificate",
+  },
 ];
 
 export const natureOfBusiness = [
@@ -44,12 +66,17 @@ export const paymentOptions = [
   { id: "Monthly bill", note: "Only after our approval" },
 ];
 
-export const startOptions = ["This week", "This month", "In 1 to 3 months", "Only checking rates now"];
+export const startOptions = [
+  "This week",
+  "This month",
+  "In 1 to 3 months",
+  "Only checking rates now",
+];
 
 export const accountFaqs = [
   {
     q: "Which companies can open an account?",
-    a: "Any company that sends or receives parcels, documents or cargo. This includes manufacturers, exporters, importers, traders, online sellers and offices.",
+    a: "Any company that send or receives parcels, documents or cargo. This includes manufacturers, exporters, importers, traders, online sellers and offices.",
   },
   {
     q: "We do not have a GST number. Can we still apply?",
