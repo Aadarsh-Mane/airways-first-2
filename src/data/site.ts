@@ -18,7 +18,7 @@ export const company = {
   phoneDisplay: "+91 98209 50235", // verify
   phoneHref: "tel:+919820950235",
   whatsappNumber: "919820950235", // verify
-  email: "india@airwaysindia.in", // verify: new-brand email address
+  email: "airwaysfirst@gmail.com", // Main email, confirmed by the client 28 Dec 2026. Used everywhere on the site.
   hours: "Mon – Sat, 10:00 – 19:00", // verify: office timings
   social: {
     // Supplied by the client, 23 Dec 2026

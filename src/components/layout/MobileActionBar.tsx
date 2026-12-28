@@ -119,6 +119,8 @@ export function MobileActionBar() {
           ))}
           <div className="grid grid-cols-2 gap-2 pt-1">
             {[
+              ["Business account", "/business-account"],
+              ["Investors", "/investors"],
               ["Countries", "/countries"],
               ["Industries", "/industries"],
               ["Documents", "/documents"],

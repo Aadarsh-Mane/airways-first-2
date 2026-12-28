@@ -81,7 +81,17 @@ export function SiteHeader() {
           <p className="truncate">
             International courier and cargo since {company.foundedYear}
           </p>
-          <ul className="flex shrink-0 items-center gap-6">
+          <ul className="flex shrink-0 items-center gap-5 xl:gap-6">
+            <li>
+              <Link href="/business-account" className="font-medium text-white hover:text-white/80">
+                Business Account
+              </Link>
+            </li>
+            <li className="hidden lg:block">
+              <Link href="/investors" className="hover:text-white">
+                Investors
+              </Link>
+            </li>
             <li>
               <Link href="/track-shipment" className="inline-flex items-center gap-2 font-medium text-white hover:text-white/80">
                 <Search width={15} height={15} className="text-brand" /> Track Shipment
@@ -295,6 +305,14 @@ export function SiteHeader() {
               <ArrowRight width={18} height={18} />
             </Link>
 
+            <Link href="/business-account" className="mb-4 flex items-center justify-between rounded-[var(--radius-panel)] bg-charcoal px-4 py-3.5 text-white">
+              <span>
+                <span className="block font-semibold">Open a business account</span>
+                <span className="block text-[0.85rem] text-white/70">For companies that ship regularly</span>
+              </span>
+              <ArrowRight width={18} height={18} />
+            </Link>
+
             <ul className="divide-y divide-line border-y border-line">
               {primaryNav
                 .filter((n) => n.label !== "Services")
@@ -311,6 +329,11 @@ export function SiteHeader() {
                     </Link>
                   </li>
                 ))}
+              <li>
+                <Link href="/investors" className={`flex items-center py-3.5 text-[1rem] font-medium ${isActive("/investors") ? "text-brand" : "text-charcoal"}`}>
+                  Investors
+                </Link>
+              </li>
             </ul>
 
             <p className="eyebrow mt-7 text-ink-3">Services</p>

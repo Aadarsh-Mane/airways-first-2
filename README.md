@@ -48,6 +48,8 @@ Set `NEXT_PUBLIC_SITE_URL` (for example `https://www.airwaysfirst.com`) so canon
 Every route is built and indexable, and listed in `src/app/sitemap.ts`:
 
 - `/request-a-quote`: export / import / domestic enquiry form with a live consignment label and volumetric / chargeable weight. Accepts `?service=`, `?to=` and `?from=` (ISO code) to prefill. Sends the enquiry by WhatsApp or email (no backend yet).
+- `/business-account`: account opening form for companies. The GST number is checked and fills the state and company type (`src/lib/utils/gstin.ts`); routes add up to a monthly total. Content in `src/data/business-account.ts`.
+- `/investors`: company facts with links to verify them, how the business earns, and a private enquiry form. Content in `src/data/investors.ts`.
 - `/track-shipment`: AWB search (plain GET form), honest status-on-request panel, "where to find your AWB" receipt and a status glossary. Connect the carrier API here when it is supplied.
 - `/services` and 10 `/services/[slug]` pages (content in `src/data/service-pages.ts`)
 - `/countries` with a searchable, filterable directory of all 197 countries, plus guides for the USA, UK, Canada and UAE (`src/data/country-pages.ts`)
@@ -63,7 +65,10 @@ Every route is built and indexable, and listed in `src/app/sitemap.ts`:
 
 All business content is in **`src/data/site.ts`**. It was taken from the existing airwaysindia.in site and must be confirmed under the new brand:
 
-- [ ] Final domain (`company.url`), phone, WhatsApp number and **new-brand email** (currently `india@airwaysindia.in`)
+- [ ] Final domain (`company.url`), phone and WhatsApp number
+- [x] Main email: `airwaysfirst@gmail.com` (client, 28 Dec 2026; set once in `src/data/site.ts`)
+- [ ] `/business-account`: the benefits in the comparison table, the document list, and whether monthly billing is offered
+- [ ] `/investors`: the contact steps (management call, office meeting, confidentiality agreement) and the notice, to be read by the client's CS or lawyer. The company is private limited, so do not add share prices, returns or an invitation to invest
 - [ ] Office addresses (Andheri East, Dombivli East) and office timings (currently a placeholder: Mon–Sat 10:00–19:00)
 - [ ] The "imports from 220 countries" claim
 - [ ] The Google rating ("Excellent", 174 reviews) and the review link (currently a Google search URL)
@@ -121,7 +126,7 @@ public/images/         brand imagery (optimised WebP) + world-dots.svg
   captured even if the customer never presses send.
 - **Set at least one of these on the host (e.g. Vercel → Environment Variables):**
   - `LEAD_WEBHOOK_URL` — receives each lead as JSON (Google Apps Script → Google Sheet, Zapier, CRM)
-  - `RESEND_API_KEY` + `LEAD_EMAIL_TO` (+ optional `LEAD_EMAIL_FROM`) — emails each lead
+  - `RESEND_API_KEY`, optional `LEAD_EMAIL_TO` (default `airwaysfirst@gmail.com`) and `LEAD_EMAIL_FROM` — emails each lead
   Without them, leads are only written to the server logs.
 
 ## Update, 28 Dec 2026

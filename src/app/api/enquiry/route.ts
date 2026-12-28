@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { legalEntity } from "@/data/legal";
+import { company } from "@/data/site";
 import { normaliseMobile } from "@/lib/utils/phone";
 
 /**
@@ -9,11 +10,12 @@ import { normaliseMobile } from "@/lib/utils/phone";
  * Delivery is configured with environment variables (set at least one):
  *   LEAD_WEBHOOK_URL   – POSTs the lead as JSON (e.g. Google Apps Script → Sheet, Zapier, a CRM)
  *   RESEND_API_KEY     – emails the lead via Resend…
- *   LEAD_EMAIL_TO      – …to this address (comma-separated for several)
+ *   LEAD_EMAIL_TO      – …to this address (comma-separated for several). Defaults to company.email
  *   LEAD_EMAIL_FROM    – verified sender, e.g. "AIRWAYS FIRST <leads@airwaysfirst.com>"
  */
 
-const SOURCES = new Set(["home-quick-quote", "request-a-quote", "service-quick-enquiry", "contact"]);
+const SOURCES = new Set(["home-quick-quote", "request-a-quote", "service-quick-enquiry", "contact", "business-account", "investor"]);
+const SUBJECT: Record<string, string> = { "business-account": "Business account request", investor: "Investor enquiry" };
 const clip = (v: unknown, n = 600) => (typeof v === "string" ? v.slice(0, n).trim() : "");
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
@@ -56,7 +58,7 @@ export async function POST(req: Request) {
       }),
     );
   }
-  if (process.env.RESEND_API_KEY && process.env.LEAD_EMAIL_TO) {
+  if (process.env.RESEND_API_KEY) {
     const rows = Object.entries(lead)
       .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${esc(k)}</td><td style="padding:4px 0"><b>${esc(String(v))}</b></td></tr>`)
       .join("");
@@ -66,9 +68,9 @@ export async function POST(req: Request) {
         headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({
           from: process.env.LEAD_EMAIL_FROM ?? `${legalEntity.brand} Website <onboarding@resend.dev>`,
-          to: process.env.LEAD_EMAIL_TO.split(",").map((s) => s.trim()),
-          subject: `New enquiry · ${mobile}${details.destination || details.route ? ` · ${details.destination || details.route}` : ""}`,
-          html: `<h2 style="font-family:sans-serif">New website enquiry</h2><table style="font-family:sans-serif;font-size:14px">${rows}</table>`,
+          to: (process.env.LEAD_EMAIL_TO || company.email).split(",").map((s) => s.trim()),
+          subject: `${SUBJECT[source] ?? "New enquiry"}${details.company ? ` · ${details.company}` : ""} · ${mobile}${details.destination || details.route ? ` · ${details.destination || details.route}` : ""}`,
+          html: `<h2 style="font-family:sans-serif">${SUBJECT[source] ?? "New website enquiry"}</h2><table style="font-family:sans-serif;font-size:14px">${rows}</table>`,
         }),
       }),
     );

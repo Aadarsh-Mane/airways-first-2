@@ -13,11 +13,13 @@ const companyLinks = [
   { label: "Resources", href: "/resources" },
   { label: "Blog", href: "/blog" },
   { label: "Mumbai to Russia", href: "/mumbai-to-russia" },
+  { label: "Investors", href: "/investors" },
   { label: "Contact", href: "/contact-us" },
 ];
 const supportLinks = [
   { label: "Track Shipment", href: "/track-shipment" },
   { label: "Get a Quote", href: "/request-a-quote" },
+  { label: "Business Account", href: "/business-account" },
   { label: "Shipping Documents", href: "/documents" },
   { label: "FAQ", href: "/#faq" },
 ];

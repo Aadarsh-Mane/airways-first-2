@@ -37,6 +37,11 @@ const manifest = [
     why: "To meet customs and legal requirements",
   },
   {
+    item: "Business account and investor forms",
+    what: "Company name, GST number, IEC, billing and pickup address, monthly shipments, and the details you give in the investor form",
+    why: "To open and manage your account, give you rates, and reply to your enquiry",
+  },
+  {
     item: "Messages",
     what: "What you send us by phone, WhatsApp, email or the forms on this website",
     why: "To answer you and improve our service",
@@ -91,7 +96,7 @@ export default function PrivacyPage() {
           <p className="max-w-md leading-relaxed text-white/75 lg:col-span-4 lg:col-start-9 lg:self-end">
             It applies when you visit this website, ask for a quotation or ship with {company.name}, a brand of{" "}
             {legalEntity.name} (“we”, “us”). We process personal data in line with India&apos;s Digital Personal Data
-            Protection Act, 2023 and other applicable law. Last updated 23 December 2026.
+            Protection Act, 2023 and other applicable law. Last updated 28 December 2026.
           </p>
         </div>
       </section>
@@ -185,7 +190,7 @@ export default function PrivacyPage() {
             </Note>
             <Note title="On this website">
               <p>
-                When you send a quotation or contact form, your details come to our team, who may follow up by phone,
+                When you send a quotation, contact, business account or investor form, your details come to our team, who may follow up by phone,
                 WhatsApp or email. If you choose to send them through WhatsApp or email, that provider&apos;s own privacy
                 policy applies too.
               </p>
