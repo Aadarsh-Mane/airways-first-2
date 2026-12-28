@@ -14,6 +14,7 @@ import { ShippingProcess } from "@/sections/process/ShippingProcess";
 import { Reviews } from "@/sections/testimonials/Reviews";
 import { Faq } from "@/sections/faq/Faq";
 import { CorporateCta } from "@/sections/contact/CorporateCta";
+import { shareDefaults } from "@/lib/seo/metadata";
 import { faqJsonLd, jsonLdScript, organizationJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     "International courier, air freight, sea freight, imports and same day delivery within India. Offices in Mumbai and Dombivli. In business since 2000.",
   alternates: { canonical: "/" },
   openGraph: {
+    ...shareDefaults,
     title: "AIRWAYS FIRST | International Courier and Cargo",
     description: "Courier, air, sea, road and rail services from Mumbai. In business since 2000.",
     url: "/",

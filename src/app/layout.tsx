@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { Splash } from "@/components/layout/Splash";
 import { company } from "@/data/site";
-import { siteUrl } from "@/lib/seo/metadata";
+import { shareDefaults, siteUrl } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -19,12 +19,7 @@ export const metadata: Metadata = {
   },
   description: company.description,
   applicationName: company.name,
-  openGraph: {
-    type: "website",
-    siteName: company.name,
-    locale: "en_IN",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "AIRWAYS FIRST: send parcels worldwide" }],
-  },
+  openGraph: shareDefaults,
   twitter: { card: "summary_large_image" },
 };
 

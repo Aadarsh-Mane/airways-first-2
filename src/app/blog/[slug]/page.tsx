@@ -6,7 +6,7 @@ import { ArrowRight, Check } from "@/components/ui/icons";
 import { articles, fmtDate, getArticle } from "@/data/blog";
 import { company, services } from "@/data/site";
 import { jsonLdScript } from "@/lib/seo/jsonld";
-import { siteUrl } from "@/lib/seo/metadata";
+import { shareDefaults, siteUrl } from "@/lib/seo/metadata";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Params) {
     title: a.title,
     description: a.description,
     alternates: { canonical: `/blog/${a.slug}` },
-    openGraph: { type: "article", title: a.title, description: a.description, url: `/blog/${a.slug}`, publishedTime: a.date },
+    openGraph: { ...shareDefaults, type: "article", title: a.title, description: a.description, url: `/blog/${a.slug}`, publishedTime: a.date },
   };
 }
 
