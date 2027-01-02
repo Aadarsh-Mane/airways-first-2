@@ -72,7 +72,7 @@ export const startOptions = [
   "In 1 to 3 months",
   "Only checking rates now",
 ];
-
+// ok
 export const accountFaqs = [
   {
     q: "Which companies can open an account?",
