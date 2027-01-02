@@ -79,7 +79,11 @@ export default async function ServicePage({ params }: Params) {
                   height={p.image.h}
                   priority
                   sizes="(min-width: 1024px) 60vw, 100vw"
-                  className="absolute top-[72%] left-0 h-auto w-[112%] max-w-none -translate-y-[86%] drop-shadow-[0_24px_24px_rgb(0_0_0/0.18)] lg:w-[128%]"
+                  className={`absolute top-[72%] h-auto max-w-none ${
+                    p.image.cargo
+                      ? "left-[-4%] w-[108%] -translate-y-[92%] lg:left-[-3%] lg:w-[116%]"
+                      : "left-0 w-[112%] -translate-y-[86%] drop-shadow-[0_24px_24px_rgb(0_0_0/0.18)] lg:w-[128%]"
+                  }`}
                 />
               </div>
             ) : (

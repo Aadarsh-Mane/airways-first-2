@@ -13,7 +13,8 @@ export type ServicePage = {
   metaTitle: string;
   metaDescription: string;
   lead: string;
-  image: { src: string; w: number; h: number; alt: string };
+  /** Set `cargo` for ground scenes that must be seen whole, not run off the page edge. */
+  image: { src: string; w: number; h: number; alt: string; cargo?: boolean };
   spec: { label: string; value: string }[];
   body: string[];
   includes: { title: string; text: string }[];
@@ -27,8 +28,9 @@ const img = {
   courierHero: { src: "/images/courier-hero.webp", w: 883, h: 1048 },
   courier: { src: "/images/courier.webp", w: 883, h: 1048 },
   planeFront: { src: "/images/plane-front.webp", w: 2145, h: 681 },
-  planeRight: { src: "/images/plane-right.webp", w: 2117, h: 672 },
-  planeLeft: { src: "/images/plane-left.webp", w: 2145, h: 692 },
+  sameDayAir: { src: "/images/same-day-air.webp", w: 2200, h: 1120, cargo: true },
+  importCargo: { src: "/images/import-cargo.webp", w: 2100, h: 1000, cargo: true },
+  criticalCargo: { src: "/images/critical-cargo.webp", w: 2100, h: 1000, cargo: true },
   ship: { src: "/images/ship-red.webp", w: 3000, h: 1473 },
   road: { src: "/images/road.webp", w: 1629, h: 779 },
   rail: { src: "/images/rail.webp", w: 1800, h: 826 },
@@ -213,7 +215,7 @@ export const servicePages: ServicePage[] = [
     metaDescription:
       "Airport to airport cargo service within India and to other countries. Urgent shipments within India in 6-10 hours. Book at the airport and collect at the destination airport.",
     lead: "You hand over the cargo at one airport. Your receiver collects it at the destination airport.",
-    image: { ...img.planeRight, alt: "AIRWAYS FIRST cargo aircraft in flight" },
+    image: { ...img.criticalCargo, alt: "Air cargo container, flight cases and cartons marked urgent, ready for the flight" },
     spec: [
       { label: "Service", value: "Airport to airport only" },
       { label: "Not included", value: "Pickup from home and final delivery" },
@@ -255,7 +257,7 @@ export const servicePages: ServicePage[] = [
     metaDescription:
       "Import shipments into India from your supplier or family abroad. Pickup abroad, customs documents and delivery in India.",
     lead: "We bring shipments into India from your supplier, business partner or family abroad.",
-    image: { ...img.planeLeft, alt: "Cargo aircraft in red and white" },
+    image: { ...img.importCargo, alt: "Import cargo: pallets of cartons, wooden crates and drums in front of an AIRWAYS FIRST container" },
     spec: [
       { label: "From", value: "Suppliers, partners and family abroad" },
       { label: "Sent by", value: "Courier, air or sea" },
@@ -295,8 +297,8 @@ export const servicePages: ServicePage[] = [
     h1: "Same Day Delivery, PAN India",
     metaTitle: "Same Day Delivery PAN India, 6-10 Hours Airport to Airport",
     metaDescription: `Same day delivery within 6-10 hours PAN India, airport to airport only. Starting rate ${expressRate.price} + GST for 1 kg. Urgent documents and parcels.`,
-    lead: "Same day delivery within 6-10 hours PAN India. This service is airport to airport only.",
-    image: { ...img.road, alt: "AIRWAYS FIRST delivery truck" },
+    lead: "Same day delivery within 6-10 hours PAN India. This service is by air only, airport to airport.",
+    image: { ...img.sameDayAir, alt: "AIRWAYS FIRST aircraft with urgent parcels for same day delivery by air" },
     spec: [
       { label: "Starting rate", value: `${expressRate.price} + GST for 1 kg` },
       { label: "Transit time", value: "6-10 hours" },

@@ -55,6 +55,10 @@ Every route is built and indexable, and listed in `src/app/sitemap.ts`:
 - `/countries` with a searchable, filterable directory of all 197 countries, plus guides for the USA, UK, Canada and UAE (`src/data/country-pages.ts`)
 - `/contact-us`, `/about-us`, `/industries`, `/resources` (weight calculator, packing, prohibited items, glossary), `/documents`, `/blog` + 3 articles, `/privacy-policy`, `/terms-and-conditions`
 
+**Logo:** `src/components/brand/Logo.tsx` holds both logos as vectors. Set `ACTIVE_LOGO` to `"airways"` (round emblem, sent by the client on 30 Dec 2026) or `"af"` (red AF tile) to switch the header, footer and loading screen. The browser tab icon (`src/app/icon.svg`) uses the emblem. The link preview image (`public/og-image.jpg`) still shows the AF tile.
+
+**About page:** the scroll effects on `/about-us` are CSS only (`.yard`, `.year-stack` and `.shed` in `globals.css`) and switch off for reduced motion. The container stack adds one box per year from `company.foundedYear`.
+
 **Country list:** `src/data/countries.ts` holds the 197 countries (193 UN members + Vatican City, Palestine, Kosovo, Taiwan; Hong Kong is listed but not counted). The searchable `CountrySelect` is used in the homepage Quick Quote and the quotation form; it also matches cities and short names (Dubai, UK, Toronto).
 
 **Prices:** the only price shown is the client's same day airport-to-airport rate. It lives in `src/data/express-rate.ts` and appears on the homepage, `/services/same-day-delivery`, `/services/airport-to-airport` and the terms page. To show real prices, the client must supply a rate card (e.g. per-kg rates by zone and weight slab); the country data is ready to be mapped to zones.
@@ -70,6 +74,7 @@ All business content is in **`src/data/site.ts`**. It was taken from the existin
 - [ ] `/business-account`: the benefits in the comparison table, the document list, and whether monthly billing is offered
 - [ ] `/investors`: the contact steps (management call, office meeting, confidentiality agreement) and the notice, to be read by the client's CS or lawyer. The company is private limited, so do not add share prices, returns or an invitation to invest
 - [ ] Office addresses (Andheri East, Dombivli East) and office timings (currently a placeholder: Mon–Sat 10:00–19:00)
+- [ ] `/about-us`: GSTIN, CIN and "registered in 2024" are shown under Business details
 - [ ] The "imports from 220 countries" claim
 - [ ] The Google rating ("Excellent", 174 reviews) and the review link (currently a Google search URL)
 - [ ] Destination list and the industry and cargo categories, especially Dangerous Goods and Oil & Petroleum
